@@ -41,11 +41,19 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initContactForm();
 
-  // Setup Admin Shortcut: Ctrl + Shift + A
+  // Show Owner Portal link only if running locally on owner's computer
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    const adminLink = document.getElementById('owner-portal-link');
+    if (adminLink) adminLink.classList.remove('hidden');
+  }
+
+  // Setup Admin Shortcut: Ctrl + Shift + A (Active on owner's machine)
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-      e.preventDefault();
-      window.location.href = 'admin.html';
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        e.preventDefault();
+        window.location.href = 'admin.html';
+      }
     }
   });
 
