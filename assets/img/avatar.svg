@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="200" cy="200" r="195" fill="url(#avatarGrad)" stroke="#60a5fa" stroke-width="6"/>
+  <circle cx="200" cy="180" r="140" fill="url(#glow)" />
+
+  <!-- Stylized Person Avatar -->
+  <!-- Shoulders & Torso -->
+  <path d="M90,360 C100,280 140,260 200,260 C260,260 300,280 310,360 Z" fill="url(#shirtGrad)" />
+  <!-- Collar / Tie -->
+  <path d="M175,260 L200,310 L225,260 Z" fill="#3b82f6" />
+  <path d="M190,260 L200,280 L210,260 Z" fill="#ffffff" />
+  
+  <!-- Neck -->
+  <rect x="180" y="210" width="40" height="60" rx="10" fill="#fcd34d" />
+
+  <!-- Head -->
+  <ellipse cx="200" cy="170" rx="60" ry="70" fill="#fde68a" />
+  
+  <!-- Hair -->
+  <path d="M140,165 C135,115 165,100 200,100 C235,100 265,115 260,165 C250,130 230,120 200,120 C170,120 150,130 140,165 Z" fill="#1e293b" />
+
+  <!-- Glasses -->
+  <rect x="155" y="155" width="35" height="24" rx="6" fill="none" stroke="#0f172a" stroke-width="4"/>
+  <rect x="210" y="155" width="35" height="24" rx="6" fill="none" stroke="#0f172a" stroke-width="4"/>
+  <line x1="190" y1="167" x2="210" y2="167" stroke="#0f172a" stroke-width="4"/>
+  
+  <!-- Eyes -->
+  <circle cx="172" cy="167" r="4" fill="#0f172a" />
+  <circle cx="228" cy="167" r="4" fill="#0f172a" />
+
+  <!-- Smile -->
+  <path d="M185,205 Q200,218 215,205" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,10 @@
+# Admin local secrets
+admin-config.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS metadata
+Thumbs.db
+.DS_Store

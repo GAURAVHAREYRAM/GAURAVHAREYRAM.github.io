@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gaurav Singh Yadav - B.Tech Computer Science and Engineering, Minor in AI & Machine Learning, Indian Institute of Technology Madras (IIT Madras). Portfolio, Research Papers, Resume/CV, and Highlights." />
+  <title>Gaurav Singh Yadav | IIT Madras | CSE & AI/ML</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- =======================================================================
+       PRINT-ONLY HEADER (Visible only when user clicks Print CV / Ctrl+P)
+       ======================================================================= -->
+  <header class="hidden print:block print-header">
+    <h1 class="text-3xl font-bold text-slate-900">GAURAV SINGH YADAV</h1>
+    <p class="text-base font-semibold text-slate-700">Computer Science and Engineering / Minor in AI & Machine Learning</p>
+    <p class="text-sm text-slate-600">Indian Institute of Technology Madras (IIT Madras) • Roll No: CS22B027 • Email: cs22b027@smail.iitm.ac.in</p>
+  </header>
+
+  <!-- =======================================================================
+       NAVIGATION BAR
+       ======================================================================= -->
+  <nav class="sticky top-0 z-50 glass-nav bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo / Name -->
+        <a href="#hero" class="flex items-center gap-2.5 font-bold text-lg text-slate-900 dark:text-white tracking-tight hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+            G
+          </div>
+          <span id="logo-name">Gaurav Singh Yadav</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+          <a href="#news" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">News</a>
+          <a href="#publications" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Papers</a>
+          <a href="#resume" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Resume/CV</a>
+          <a href="#gallery" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Photos</a>
+          <a href="#contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Toggle Dark/Light Mode">
+            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button id="theme-toggle-mobile" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+          </button>
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#news" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">News</a>
+      <a href="#publications" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Papers & Publications</a>
+      <a href="#resume" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Resume / CV</a>
+      <a href="#gallery" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Photos</a>
+      <a href="#contact" class="nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       HERO SECTION
+       ======================================================================= -->
+  <section id="hero" class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-14">
+        
+        <!-- Left: Intro & CTAs -->
+        <div class="flex-1 text-center md:text-left">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/60 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Open for Research Collaboration & Roles
+          </div>
+
+          <h1 id="hero-name" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+            Gaurav Hareyram
+          </h1>
+
+          <p id="hero-title" class="text-lg sm:text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2">
+            Researcher & Software Engineer
+          </p>
+
+          <p id="hero-affiliation" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1.5 mb-1">
+            Department of Computer Science & Engineering
+          </p>
+
+          <p id="hero-location" class="text-sm text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1.5 mb-6">
+            <i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>
+            <span>India</span>
+          </p>
+
+          <p id="hero-bio" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-8">
+            Passionate researcher and software engineer focusing on Artificial Intelligence, Machine Learning, and Distributed Systems.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3.5 mb-8">
+            <!-- Download CV -->
+            <a id="download-resume-btn" href="assets/docs/resume.pdf" download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download CV (PDF)</span>
+            </a>
+
+            <!-- View Publications -->
+            <a href="#publications" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+              <i data-lucide="book-open" class="w-4 h-4 text-blue-500"></i>
+              <span>View Papers</span>
+            </a>
+
+            <!-- Contact -->
+            <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <!-- Social Links Bar -->
+          <div class="flex items-center justify-center md:justify-start gap-2.5">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Connect:</span>
+            <div id="hero-social-links" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: Profile Picture / Avatar -->
+        <div class="shrink-0 flex justify-center">
+          <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-3xl p-2 bg-gradient-to-tr from-blue-600 via-indigo-500 to-sky-400 shadow-2xl">
+            <div class="w-full h-full rounded-[1.35rem] overflow-hidden bg-slate-900 border-2 border-white/20">
+              <img id="hero-avatar" src="assets/img/avatar.svg" alt="Profile Picture" class="w-full h-full object-cover" />
+            </div>
+            <!-- Decorative badge -->
+            <div class="absolute -bottom-3 -right-3 bg-white dark:bg-slate-800 px-3.5 py-1.5 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+              <span>Researcher</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ABOUT ME SECTION
+       ======================================================================= -->
+  <section id="about" class="py-16 md:py-20 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/50 dark:bg-slate-900/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex items-center gap-3 mb-8">
+        <div class="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400">
+          <i data-lucide="user" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">About Me</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Background, academic mission, and primary research pillars</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        
+        <!-- Long Narrative -->
+        <div class="lg:col-span-2 space-y-4 text-justify" id="about-text-container">
+          <!-- Populated from portfolio-data.js -->
+        </div>
+
+        <!-- Research Interests Pill Card -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-blue-500"></i>
+              Research Interests
+            </h3>
+            <div id="research-interests-container" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-700/60">
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Always eager to discuss new ideas, cross-disciplinary applications, and conference paper submissions.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       RECENT NEWS & UPDATES TICKER
+       ======================================================================= -->
+  <section id="news" class="py-14 border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Recent News & Highlights</h2>
+        </div>
+      </div>
+
+      <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated from portfolio-data.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SCHOLAR PAPERS & PUBLICATIONS SECTION
+       ======================================================================= -->
+  <section id="publications" class="py-16 md:py-20 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/40 dark:bg-slate-900/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Publications & Papers</h2>
+              <span id="publications-count" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">4 papers</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Peer-reviewed journals, international conference papers, and preprints</p>
+          </div>
+        </div>
+
+        <!-- Google Scholar Link -->
+        <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>View on Google Scholar</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Controls: Search & Category Filter Pills -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-8">
+        
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow" data-type="All">
+            All Papers
+          </button>
+          <button class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-type="Journal">
+            Journals
+          </button>
+          <button class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-type="Conference">
+            Conferences
+          </button>
+          <button class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-type="Preprint">
+            Preprints
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative min-w-[240px] sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="pub-search-input" placeholder="Search title, author, year..."
+                 class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+        </div>
+
+      </div>
+
+      <!-- Publication List -->
+      <div id="publications-list" class="space-y-4">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       RESUME / CV SECTION
+       ======================================================================= -->
+  <section id="resume" class="py-16 md:py-20 border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header with Print & Download Action -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400">
+            <i data-lucide="briefcase" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Curriculum Vitae / Resume</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Education, research appointments, technical skills & scholastic honours</p>
+          </div>
+        </div>
+
+        <!-- Resume Action Buttons -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition-colors cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print CV</span>
+          </button>
+          <a href="assets/docs/resume.pdf" download class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2-Column Grid: Timeline on left, Skills & Awards on right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left 7 cols: Education & Experience Timelines -->
+        <div class="lg:col-span-7 space-y-10">
+          
+          <!-- Experience -->
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-6">
+              <i data-lucide="briefcase" class="w-5 h-5 text-blue-500"></i>
+              Professional & Research Experience
+            </h3>
+            <div id="resume-experience-list" class="space-y-2">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-6">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-500"></i>
+              Education & Degrees
+            </h3>
+            <div id="resume-education-list" class="space-y-2">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 cols: Technical Skills & Honors/Awards -->
+        <div class="lg:col-span-5 space-y-8">
+          
+          <!-- Technical Skills -->
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+              <i data-lucide="cpu" class="w-5 h-5 text-blue-500"></i>
+              Skills & Expertise
+            </h3>
+            <div id="resume-skills-container" class="space-y-3.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Honors & Awards -->
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+              <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+              Honors & Scholastic Awards
+            </h3>
+            <div id="resume-awards-container" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       PHOTO GALLERY SECTION
+       ======================================================================= -->
+  <section id="gallery" class="py-16 md:py-20 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/40 dark:bg-slate-900/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400">
+            <i data-lucide="image" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Photo Gallery & Highlights</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Conference keynotes, lab brainstorming, thesis defense, and university moments</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-400 italic">Click any photo to open interactive lightbox</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="gallery-categories" class="flex flex-wrap items-center gap-2 mb-8">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Photo Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CONTACT SECTION
+       ======================================================================= -->
+  <section id="contact" class="py-16 md:py-20 border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-xl mx-auto text-center mb-12">
+        <div class="inline-flex p-3 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 mb-3">
+          <i data-lucide="mail-check" class="w-7 h-7"></i>
+        </div>
+        <h2 id="contact-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Get in Touch</h2>
+        <p id="contact-subheading" class="text-sm text-slate-500 dark:text-slate-400">Open to research collaborations, academic talks, mentoring, and exciting opportunities.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Contact Details Card -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+            
+            <div class="flex items-start gap-4">
+              <div class="p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 shrink-0">
+                <i data-lucide="building" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Office Location</h4>
+                <p id="contact-office" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Room 402, Computer Science Building</p>
+                <p id="contact-address" class="text-xs text-slate-500 dark:text-slate-400 whitespace-pre-line mt-0.5">Department of Computer Science</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Office Hours</h4>
+                <p id="contact-office-hours" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Tuesday & Thursday: 2:00 PM – 4:00 PM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Direct Email</h4>
+                <a id="contact-email" href="mailto:gaurav.hareyram@example.com" class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                  gaurav.hareyram@example.com
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="form-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+                <input type="text" id="form-name" required placeholder="Dr. Jane Doe"
+                       class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+              </div>
+              <div>
+                <label for="form-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Email</label>
+                <input type="email" id="form-email" required placeholder="jane.doe@university.edu"
+                       class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label for="form-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subject</label>
+              <input type="text" id="form-subject" required placeholder="Collaboration Inquiry / Research Paper Question"
+                     class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+            </div>
+
+            <div>
+              <label for="form-message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+              <textarea id="form-message" rows="4" required placeholder="Write your message here..."
+                        class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-md transition-all cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="py-10 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <div>
+        <p>© 2026 Gaurav Singh Yadav. All rights reserved.</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Indian Institute of Technology Madras (IIT Madras) • Built for academic & professional excellence</p>
+      </div>
+
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#hero" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Back to Top ↑</a>
+        <a href="admin.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors text-xs" title="Owner Admin Portal (Ctrl + Shift + A)">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Owner Portal</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       FULLSCREEN LIGHTBOX MODAL (PHOTO GALLERY)
+       ======================================================================= -->
+  <div id="lightbox-modal" class="lightbox-overlay" role="dialog" aria-modal="true">
+    <!-- Close Button -->
+    <button id="lightbox-close" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" aria-label="Close Lightbox">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Prev Button -->
+    <button id="lightbox-prev" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" aria-label="Previous Photo">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Next Button -->
+    <button id="lightbox-next" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" aria-label="Next Photo">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Modal Content Box -->
+    <div class="lightbox-content max-w-4xl w-full mx-4 bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10" onclick="event.stopPropagation()">
+      <div class="max-h-[70vh] bg-black flex items-center justify-center overflow-hidden">
+        <img id="lightbox-img" src="" alt="Gallery Image" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+      <div class="p-6 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="lightbox-meta" class="text-xs font-bold uppercase tracking-wider text-blue-400">Category • Date</span>
+          <h3 id="lightbox-title" class="text-lg font-bold mt-1">Photo Title</h3>
+          <p id="lightbox-caption" class="text-xs text-slate-300 mt-1">Photo description and narrative.</p>
+        </div>
+        <div id="lightbox-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-slate-300 shrink-0 self-start sm:self-auto">
+          1 / 6
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

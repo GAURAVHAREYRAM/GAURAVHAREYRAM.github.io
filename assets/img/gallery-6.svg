@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="serverRoom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#serverRoom)" />
+
+  <!-- Floor Grid Perspective -->
+  <line x1="100" y1="500" x2="350" y2="350" stroke="#1e293b" stroke-width="2" />
+  <line x1="250" y1="500" x2="380" y2="350" stroke="#1e293b" stroke-width="2" />
+  <line x1="400" y1="500" x2="400" y2="350" stroke="#1e293b" stroke-width="2" />
+  <line x1="550" y1="500" x2="420" y2="350" stroke="#1e293b" stroke-width="2" />
+  <line x1="700" y1="500" x2="450" y2="350" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Server Racks (Left, Center, Right) -->
+  <!-- Rack 1 (Left) -->
+  <rect x="180" y="80" width="120" height="360" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+  <!-- Server blades & LEDs -->
+  <g fill="#0284c7">
+    <rect x="195" y="105" width="90" height="15" rx="3" />
+    <rect x="195" y="130" width="90" height="15" rx="3" />
+    <rect x="195" y="155" width="90" height="15" rx="3" />
+    <rect x="195" y="180" width="90" height="15" rx="3" />
+    <rect x="195" y="205" width="90" height="15" rx="3" />
+    <rect x="195" y="230" width="90" height="15" rx="3" />
+    <rect x="195" y="255" width="90" height="15" rx="3" />
+    <rect x="195" y="280" width="90" height="15" rx="3" />
+    <rect x="195" y="305" width="90" height="15" rx="3" />
+    <rect x="195" y="330" width="90" height="15" rx="3" />
+    <rect x="195" y="355" width="90" height="15" rx="3" />
+    <rect x="195" y="380" width="90" height="15" rx="3" />
+  </g>
+  <!-- Blinking LEDs -->
+  <circle cx="205" cy="112" r="3" fill="#4ade80" />
+  <circle cx="215" cy="112" r="3" fill="#4ade80" />
+  <circle cx="205" cy="137" r="3" fill="#38bdf8" />
+  <circle cx="215" cy="137" r="3" fill="#4ade80" />
+  <circle cx="205" cy="162" r="3" fill="#facc15" />
+  <circle cx="205" cy="187" r="3" fill="#4ade80" />
+  <circle cx="205" cy="212" r="3" fill="#4ade80" />
+  <circle cx="205" cy="237" r="3" fill="#38bdf8" />
+
+  <!-- Rack 2 (Center) -->
+  <rect x="340" y="80" width="120" height="360" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="3" />
+  <g fill="#4338ca">
+    <rect x="355" y="105" width="90" height="15" rx="3" />
+    <rect x="355" y="130" width="90" height="15" rx="3" />
+    <rect x="355" y="155" width="90" height="15" rx="3" />
+    <rect x="355" y="180" width="90" height="15" rx="3" />
+    <rect x="355" y="205" width="90" height="15" rx="3" />
+    <rect x="355" y="230" width="90" height="15" rx="3" />
+    <rect x="355" y="255" width="90" height="15" rx="3" />
+    <rect x="355" y="280" width="90" height="15" rx="3" />
+    <rect x="355" y="305" width="90" height="15" rx="3" />
+    <rect x="355" y="330" width="90" height="15" rx="3" />
+    <rect x="355" y="355" width="90" height="15" rx="3" />
+    <rect x="355" y="380" width="90" height="15" rx="3" />
+  </g>
+  <circle cx="365" cy="112" r="3" fill="#a855f7" />
+  <circle cx="375" cy="112" r="3" fill="#4ade80" />
+  <circle cx="365" cy="162" r="3" fill="#4ade80" />
+  <circle cx="365" cy="212" r="3" fill="#818cf8" />
+  <circle cx="365" cy="287" r="3" fill="#4ade80" />
+
+  <!-- Rack 3 (Right) -->
+  <rect x="500" y="80" width="120" height="360" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+  <g fill="#0284c7">
+    <rect x="515" y="105" width="90" height="15" rx="3" />
+    <rect x="515" y="130" width="90" height="15" rx="3" />
+    <rect x="515" y="155" width="90" height="15" rx="3" />
+    <rect x="515" y="180" width="90" height="15" rx="3" />
+    <rect x="515" y="205" width="90" height="15" rx="3" />
+    <rect x="515" y="230" width="90" height="15" rx="3" />
+    <rect x="515" y="255" width="90" height="15" rx="3" />
+    <rect x="515" y="280" width="90" height="15" rx="3" />
+    <rect x="515" y="305" width="90" height="15" rx="3" />
+    <rect x="515" y="330" width="90" height="15" rx="3" />
+    <rect x="515" y="355" width="90" height="15" rx="3" />
+    <rect x="515" y="380" width="90" height="15" rx="3" />
+  </g>
+  <circle cx="525" cy="112" r="3" fill="#4ade80" />
+  <circle cx="535" cy="112" r="3" fill="#4ade80" />
+  <circle cx="525" cy="162" r="3" fill="#38bdf8" />
+  <circle cx="525" cy="237" r="3" fill="#4ade80" />
+
+  <!-- Badge Text -->
+  <rect x="30" y="30" width="200" height="36" rx="18" fill="rgba(255,255,255,0.15)" />
+  <text x="130" y="53" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">GPU COMPUTE CLUSTER</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="thesisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14532d" />
+      <stop offset="50%" stop-color="#166534" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#thesisGrad)" />
+
+  <!-- Presentation Board / Screen -->
+  <rect x="150" y="70" width="500" height="260" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="6" />
+  
+  <!-- Presentation Slides Content -->
+  <text x="400" y="125" fill="#0f172a" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">Master's Thesis Defense</text>
+  <text x="400" y="155" fill="#475569" font-family="sans-serif" font-size="15" text-anchor="middle">Architectures for Scalable Neural Computation</text>
+  <line x1="250" y1="175" x2="550" y2="175" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Diagrams on presentation slide -->
+  <rect x="220" y="200" width="90" height="70" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+  <text x="265" y="240" fill="#1d4ed8" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Encoder</text>
+
+  <line x1="310" y1="235" x2="350" y2="235" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)" />
+  <polyline points="345,230 355,235 345,240" fill="#64748b" />
+
+  <rect x="355" y="200" width="90" height="70" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" />
+  <text x="400" y="240" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Attention</text>
+
+  <line x1="445" y1="235" x2="485" y2="235" stroke="#64748b" stroke-width="3" />
+  <polyline points="480,230 490,235 480,240" fill="#64748b" />
+
+  <rect x="490" y="200" width="90" height="70" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="2" />
+  <text x="535" y="240" fill="#7e22ce" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Output</text>
+
+  <!-- Committee Table Silhouettes -->
+  <rect x="200" y="440" width="400" height="60" rx="6" fill="#0f172a" />
+  <circle cx="280" cy="405" r="22" fill="#0f172a" />
+  <circle cx="400" cy="400" r="24" fill="#0f172a" />
+  <circle cx="520" cy="405" r="22" fill="#0f172a" />
+
+  <!-- Badge Text -->
+  <rect x="30" y="30" width="160" height="36" rx="18" fill="rgba(255,255,255,0.2)" />
+  <text x="110" y="53" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">THESIS DEFENSE</text>
+</svg>
