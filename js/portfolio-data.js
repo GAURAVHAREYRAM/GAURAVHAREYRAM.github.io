@@ -14,7 +14,7 @@ const PORTFOLIO_DATA = {
     "institution": "Indian Institute of Technology Madras (IIT Madras)",
     "location": "Chennai, Tamil Nadu, India",
     "email": "cs22b027@smail.iitm.ac.in",
-    "avatar": "assets/img/gaurav image.jpg",
+    "avatar": "assets/img/gaurav-image.jpg",
     "resumePdf": "assets/docs/resume.pdf",
     "bioSummary": "Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI & ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.",
     "aboutLong": [
@@ -395,7 +395,7 @@ const PORTFOLIO_DATA = {
         "category": "DOT",
         "title": "Dot..😍",
         "caption": "",
-        "src": "assets/img/WhatsApp Image 2026-09-21 at 4.57.47 PM.jpeg",
+        "src": "assets/img/whatsapp-dot.jpeg",
         "date": "2023"
       },
       {
@@ -411,7 +411,7 @@ const PORTFOLIO_DATA = {
         "category": "Hostel",
         "title": "😁First day at Collage hostel...",
         "caption": "",
-        "src": "assets/img/WhatsApp Image 2026-09-21 at 4.56.48 PM.jpeg",
+        "src": "assets/img/whatsapp-hostel.jpeg",
         "date": "2022"
       },
       {
