@@ -6,6 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
+  "dataVersion": "2026-12-01-v2",
   "personal": {
     "name": "Gaurav Singh Yadav",
     "rollNumber": "CS22B027",

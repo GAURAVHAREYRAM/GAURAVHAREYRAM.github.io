@@ -7,26 +7,26 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Check for locally saved data updates from Admin Studio
-  try {
-    const customData = localStorage.getItem('custom_portfolio_data');
-    if (customData) {
-      const parsed = JSON.parse(customData);
-      // If old dummy name exists, clear it so authentic IIT Madras resume data loads
-      if (parsed.personal && parsed.personal.name && parsed.personal.name !== "Gaurav Singh Yadav") {
-        localStorage.removeItem('custom_portfolio_data');
-      } else {
-        // Sync updated default profile photo if localStorage still points to older avatar
-        const oldAvatars = ["assets/img/gaurav-image.jpg", "assets/img/gaurav image.jpg", "assets/img/avatar.svg"];
-        if (parsed.personal && oldAvatars.includes(parsed.personal.avatar)) {
-          parsed.personal.avatar = PORTFOLIO_DATA.personal.avatar;
-          localStorage.setItem('custom_portfolio_data', JSON.stringify(parsed));
+  // Only apply localStorage Admin Studio draft on localhost, and only if it matches the latest dataVersion
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocalHost) {
+    try {
+      const customData = localStorage.getItem('custom_portfolio_data');
+      if (customData) {
+        const parsed = JSON.parse(customData);
+        if (parsed.dataVersion && parsed.dataVersion === PORTFOLIO_DATA.dataVersion) {
+          Object.assign(PORTFOLIO_DATA, parsed);
+        } else {
+          localStorage.removeItem('custom_portfolio_data');
         }
-        Object.assign(PORTFOLIO_DATA, parsed);
       }
+    } catch (e) {
+      console.warn("Using default PORTFOLIO_DATA configuration", e);
     }
-  } catch (e) {
-    console.warn("Using default PORTFOLIO_DATA configuration", e);
+  } else {
+    try {
+      localStorage.removeItem('custom_portfolio_data');
+    } catch (e) {}
   }
 
   // Initialize Theme

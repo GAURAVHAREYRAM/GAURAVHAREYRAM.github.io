@@ -163,21 +163,16 @@ window.switchTab = function(tabName) {
    3. Load & Render Data into Forms
    ========================================================================= */
 function loadAdminData() {
-  // Check if user has saved changes in localStorage, otherwise use PORTFOLIO_DATA
+  // Check if user has saved changes in localStorage matching current dataVersion, otherwise use PORTFOLIO_DATA
   const saved = localStorage.getItem('custom_portfolio_data');
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (parsed.personal && parsed.personal.name && parsed.personal.name !== "Gaurav Singh Yadav") {
+      if (parsed.dataVersion && parsed.dataVersion === PORTFOLIO_DATA.dataVersion) {
+        adminData = parsed;
+      } else {
         localStorage.removeItem('custom_portfolio_data');
         adminData = JSON.parse(JSON.stringify(PORTFOLIO_DATA));
-      } else {
-        const oldAvatars = ["assets/img/gaurav-image.jpg", "assets/img/gaurav image.jpg", "assets/img/avatar.svg"];
-        if (parsed.personal && oldAvatars.includes(parsed.personal.avatar)) {
-          parsed.personal.avatar = PORTFOLIO_DATA.personal.avatar;
-          localStorage.setItem('custom_portfolio_data', JSON.stringify(parsed));
-        }
-        adminData = parsed;
       }
     } catch (e) {
       adminData = JSON.parse(JSON.stringify(PORTFOLIO_DATA));
