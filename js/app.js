@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (parsed.personal && parsed.personal.name && parsed.personal.name !== "Gaurav Singh Yadav") {
         localStorage.removeItem('custom_portfolio_data');
       } else {
+        // Sync updated default profile photo if localStorage still points to older avatar
+        const oldAvatars = ["assets/img/gaurav-image.jpg", "assets/img/gaurav image.jpg", "assets/img/avatar.svg"];
+        if (parsed.personal && oldAvatars.includes(parsed.personal.avatar)) {
+          parsed.personal.avatar = PORTFOLIO_DATA.personal.avatar;
+          localStorage.setItem('custom_portfolio_data', JSON.stringify(parsed));
+        }
         Object.assign(PORTFOLIO_DATA, parsed);
       }
     }

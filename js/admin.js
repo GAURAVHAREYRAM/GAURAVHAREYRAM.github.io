@@ -172,6 +172,11 @@ function loadAdminData() {
         localStorage.removeItem('custom_portfolio_data');
         adminData = JSON.parse(JSON.stringify(PORTFOLIO_DATA));
       } else {
+        const oldAvatars = ["assets/img/gaurav-image.jpg", "assets/img/gaurav image.jpg", "assets/img/avatar.svg"];
+        if (parsed.personal && oldAvatars.includes(parsed.personal.avatar)) {
+          parsed.personal.avatar = PORTFOLIO_DATA.personal.avatar;
+          localStorage.setItem('custom_portfolio_data', JSON.stringify(parsed));
+        }
         adminData = parsed;
       }
     } catch (e) {
