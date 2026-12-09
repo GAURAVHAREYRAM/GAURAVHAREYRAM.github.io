@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v3",
+  "dataVersion": "2026-12-09-v4",
   "personal": {
     "name": "Gaurav Singh Yadav",
     "rollNumber": "CS22B027",
@@ -350,22 +350,22 @@ const PORTFOLIO_DATA = {
         "detail": "Awarded by IIT Madras for outstanding teaching and mentoring as a Teaching Assistant in Calculus (MA 1101) and Linear Algebra (MA 2101)."
       },
       {
-        "title": "JEE Advanced – All India Rank 682",
-        "metric": "AIR 682 · OBC 117",
+        "title": "JEE Advanced – All India Rank 187",
+        "metric": "AIR 187 · OBC 117",
         "issuer": "IIT Joint Entrance Examination",
         "year": "2022",
         "color": "rose",
         "icon": "flame",
-        "detail": "Secured All India Rank 682 (CRL) & Rank 117 (OBC-NCL) among 150,000 shortlisted candidates nationwide."
+        "detail": "Secured All India Rank 187 (CRL) & Rank 117 (OBC-NCL) among 150,000 shortlisted candidates nationwide."
       },
       {
-        "title": "JEE Mains – All India Rank 412",
-        "metric": "Top 0.03% of 1.5M",
+        "title": "JEE Mains – All India Rank 117",
+        "metric": "Top 0.01% of 1.5M",
         "issuer": "National Testing Agency (NTA)",
         "year": "2022",
         "color": "emerald",
         "icon": "zap",
-        "detail": "Ranked 412 out of 1.5 million candidates across India (99.97+ percentile) in B.Tech entrance examination."
+        "detail": "Ranked 117 out of 1.5 million candidates across India (99.99+ percentile) in B.Tech entrance examination."
       },
       {
         "title": "KVPY Fellowship (SA Stream) – AIR 962",
