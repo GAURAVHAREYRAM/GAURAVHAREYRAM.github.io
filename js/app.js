@@ -594,11 +594,11 @@ function renderNews() {
   container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => {
     const theme = getColorTheme(newsPalette[idx % newsPalette.length], idx);
     return `
-      <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-zinc-900/[0.025] dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07] hover:border-zinc-300 dark:hover:border-white/15 transition-colors">
+      <div class="glass-tile flex items-start gap-3.5 p-4 rounded-2xl">
         <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
           ${item.date}
         </span>
-        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${item.text}</p>
+        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">${item.text}</p>
       </div>
     `;
   }).join('');
@@ -739,7 +739,7 @@ function renderPublications() {
         </div>
 
         <div id="abstract-${pub.id}" class="abstract-drawer mt-3">
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/[0.03] dark:bg-black/30 border border-slate-200/80 dark:border-white/10 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div class="glass-tile p-4 sm:p-5 rounded-2xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
             <h5 class="font-mono text-[11px] uppercase tracking-wider font-semibold text-indigo-600 dark:text-indigo-400 mb-2">Abstract</h5>
             <p>${pub.abstract}</p>
           </div>
@@ -959,21 +959,23 @@ function renderGallery() {
   visiblePhotos = g.photos.filter(p => currentGalleryCategory === "All" || p.category === currentGalleryCategory);
 
   grid.innerHTML = visiblePhotos.map((photo, index) => `
-    <div class="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-white/10 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 active:scale-[0.98]"
+    <div class="glass-frame group relative rounded-2xl sm:rounded-3xl cursor-pointer transition-all duration-500 hover:-translate-y-1.5 active:scale-[0.98]"
          onclick="openLightbox(${index})">
-      <div class="aspect-square sm:aspect-[4/3] overflow-hidden bg-slate-950">
-        <img src="${photo.src}" alt="${photo.title}" loading="lazy"
-             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-      </div>
+      <div class="relative rounded-[0.8rem] sm:rounded-[1.2rem] overflow-hidden bg-slate-950">
+        <div class="aspect-square sm:aspect-[4/3] overflow-hidden bg-slate-950">
+          <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+        </div>
 
-      <div class="hidden sm:flex absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-      </div>
+        <div class="hidden sm:flex absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+        </div>
 
-      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 pt-10 sm:p-5 sm:pt-14 text-white transition-all duration-300">
-        <span class="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-emerald-300">${photo.category} · ${photo.date}</span>
-        <h4 class="font-display text-xs sm:text-base font-bold leading-snug mt-0.5 line-clamp-2">${photo.title}</h4>
-        ${photo.caption ? `<p class="hidden sm:block text-xs text-slate-300 line-clamp-2 mt-1 opacity-85 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
+        <div class="absolute inset-x-2 bottom-2 sm:inset-x-2.5 sm:bottom-2.5 rounded-xl sm:rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-white transition-all duration-300 group-hover:bg-black/60">
+          <span class="font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-widest text-emerald-300">${photo.category} · ${photo.date}</span>
+          <h4 class="font-display text-[11px] sm:text-sm font-bold leading-snug mt-0.5 line-clamp-2">${photo.title}</h4>
+          ${photo.caption ? `<p class="hidden sm:block text-[11px] text-slate-200/90 line-clamp-2 mt-0.5 opacity-85 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
+        </div>
       </div>
     </div>
   `).join('');
