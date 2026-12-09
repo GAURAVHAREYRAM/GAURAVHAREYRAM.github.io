@@ -194,7 +194,8 @@ function initNav() {
   const navLinks = document.querySelectorAll('.nav-link');
 
   if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       mobileMenu.classList.toggle('hidden');
     });
 
@@ -202,6 +203,13 @@ function initNav() {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
       });
+    });
+
+    // Close mobile menu when tapping outside the nav
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.classList.contains('hidden') && !e.target.closest('nav')) {
+        mobileMenu.classList.add('hidden');
+      }
     });
   }
 
@@ -358,6 +366,13 @@ function initScrollColorMorph() {
     rootStyle.setProperty('--dyn-orb-2', `rgb(${orb2[0]}, ${orb2[1]}, ${orb2[2]})`);
     rootStyle.setProperty('--dyn-accent', `rgb(${accent[0]}, ${accent[1]}, ${accent[2]})`);
     rootStyle.setProperty('--dyn-accent-rgb', `${accent[0]}, ${accent[1]}, ${accent[2]}`);
+
+    // Dynamically tint the mobile browser address/status bar (Android Chrome & iOS Safari)
+    const themeMeta = document.getElementById('dynamic-theme-color');
+    if (themeMeta) {
+      const hex = '#' + bg.map(v => v.toString(16).padStart(2, '0')).join('');
+      themeMeta.setAttribute('content', hex);
+    }
 
     const activeIdx = t > 0.5 ? toIdx : fromIdx;
     currentMoodIndex = activeIdx;
@@ -900,7 +915,7 @@ function renderGallery() {
         : g.photos.filter(p => p.category === cat).length;
 
       return `
-        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
+        <button class="gallery-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.97] ${
           cat === currentGalleryCategory
             ? 'pill-gradient-active'
             : 'bg-white/75 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10'
@@ -915,21 +930,21 @@ function renderGallery() {
   visiblePhotos = g.photos.filter(p => currentGalleryCategory === "All" || p.category === currentGalleryCategory);
 
   grid.innerHTML = visiblePhotos.map((photo, index) => `
-    <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-white/10 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5"
+    <div class="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-white/10 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 active:scale-[0.98]"
          onclick="openLightbox(${index})">
-      <div class="aspect-[4/3] overflow-hidden bg-slate-950">
+      <div class="aspect-square sm:aspect-[4/3] overflow-hidden bg-slate-950">
         <img src="${photo.src}" alt="${photo.title}" loading="lazy"
              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
       </div>
 
-      <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div class="hidden sm:flex absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
       </div>
 
-      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-5 pt-14 text-white transition-all duration-300">
-        <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">${photo.category} · ${photo.date}</span>
-        <h4 class="font-display text-sm sm:text-base font-bold leading-snug mt-0.5">${photo.title}</h4>
-        ${photo.caption ? `<p class="text-xs text-slate-300 line-clamp-2 mt-1 opacity-85 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 pt-10 sm:p-5 sm:pt-14 text-white transition-all duration-300">
+        <span class="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-emerald-300">${photo.category} · ${photo.date}</span>
+        <h4 class="font-display text-xs sm:text-base font-bold leading-snug mt-0.5 line-clamp-2">${photo.title}</h4>
+        ${photo.caption ? `<p class="hidden sm:block text-xs text-slate-300 line-clamp-2 mt-1 opacity-85 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
       </div>
     </div>
   `).join('');
@@ -972,7 +987,29 @@ function initLightbox() {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeLightbox();
   });
+
+  // Mobile touch-swipe navigation (left/right swipe switches photos)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  overlay.addEventListener('touchstart', (e) => {
+    if (!overlay.classList.contains('active') || !e.changedTouches.length) return;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+
+  overlay.addEventListener('touchend', (e) => {
+    if (!overlay.classList.contains('active') || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      navigateLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 }
+
+window.navigateLightboxPublic = function(direction) {
+  navigateLightbox(direction);
+};
 
 window.openLightbox = function(index) {
   const overlay = document.getElementById('lightbox-modal');

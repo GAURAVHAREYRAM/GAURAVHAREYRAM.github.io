@@ -2,7 +2,8 @@
 <html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="dynamic-theme-color" content="#0b0f17" />
   <meta name="description" content="GAURAV HAREYRAM SINGH YADAV — B.Tech Computer Science and Engineering, Minor in AI & Machine Learning, Indian Institute of Technology Madras (IIT Madras). Achievements, Research Papers, Resume/CV, and Campus Diaries." />
   <title>GAURAV HAREYRAM SINGH YADAV · IIT Madras · CSE & AI/ML</title>
 
@@ -32,7 +33,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261209-v8" />
+  <link rel="stylesheet" href="css/style.css?v=20261209-v9" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -62,16 +63,16 @@
   <!-- =======================================================================
        FLOATING GLASS PILL NAVIGATION BAR
        ======================================================================= -->
-  <nav class="fixed top-4 inset-x-0 z-50 px-4">
+  <nav class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
     <div class="max-w-5xl mx-auto">
-      <div class="floating-nav rounded-full px-3 sm:px-4 h-14 flex items-center justify-between">
+      <div class="floating-nav rounded-full px-2.5 sm:px-4 h-13 sm:h-14 py-1.5 flex items-center justify-between gap-2">
 
         <!-- Monogram & Brand -->
-        <a href="#hero" class="flex items-center gap-2.5 pl-1 group min-w-0">
+        <a href="#hero" class="flex items-center gap-2 pl-1 group min-w-0 flex-1 md:flex-initial">
           <div class="w-8 h-8 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-display font-bold text-xs tracking-tight shadow-sm group-hover:scale-105 transition-transform shrink-0">
             GY
           </div>
-          <span id="logo-name" class="font-display font-semibold text-xs sm:text-[13px] tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:opacity-75 transition-opacity truncate max-w-[175px] sm:max-w-[240px] lg:max-w-none">
+          <span id="logo-name" class="font-display font-semibold text-[12px] sm:text-[13px] tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:opacity-75 transition-opacity truncate">
             GAURAV HAREYRAM SINGH YADAV
           </span>
         </a>
@@ -120,6 +121,12 @@
         <a href="#resume" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Curriculum Vitae</a>
         <a href="#gallery" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Campus Diaries</a>
         <a href="#contact" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Contact</a>
+        <div class="pt-2 mt-1 border-t border-zinc-200/70 dark:border-white/10">
+          <a href="assets/docs/resume.pdf" download class="btn-glow w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Resume (PDF)</span>
+          </a>
+        </div>
       </div>
     </div>
   </nav>
@@ -127,93 +134,93 @@
   <!-- =======================================================================
        HERO SECTION — APPLE-GRADE TYPOGRAPHY + COLORFUL BENTO STRIP
        ======================================================================= -->
-  <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-20">
+  <section id="hero" class="relative pt-24 pb-12 sm:pt-28 md:pt-36 md:pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
         <!-- Left 7 Cols: Editorial Introduction -->
         <div class="lg:col-span-7 text-center lg:text-left">
 
           <!-- Live Availability + IITM Tag -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 shadow-sm mb-6 backdrop-blur-md">
-            <span class="relative flex h-2 w-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-white/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 shadow-sm mb-5 sm:mb-6 backdrop-blur-md">
+            <span class="relative flex h-2 w-2 shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span class="font-mono text-[11px] tracking-wide uppercase text-indigo-600 dark:text-indigo-300 font-semibold">IIT Madras · CS22B027</span>
+            <span class="font-mono text-[10px] sm:text-[11px] tracking-wide uppercase dyn-accent-text font-semibold">IIT Madras · CS22B027</span>
             <span class="text-slate-300 dark:text-white/20">|</span>
-            <span>Open to Research &amp; Consultation</span>
+            <span>Open to Research</span>
           </div>
 
           <!-- Display Name -->
-          <h1 id="hero-name" class="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12] mb-4">
+          <h1 id="hero-name" class="font-display text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.14] mb-3 sm:mb-4">
             GAURAV HAREYRAM <span class="gradient-text">SINGH YADAV</span>
           </h1>
 
           <!-- Subtitle & Affiliation -->
-          <p id="hero-title" class="font-display text-base sm:text-lg font-semibold text-indigo-600 dark:text-indigo-300 mb-2">
+          <p id="hero-title" class="font-display text-sm sm:text-lg font-semibold dyn-accent-text mb-2">
             Computer Science &amp; Engineering | AI &amp; Machine Learning
           </p>
 
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5 sm:mb-6">
             <span id="hero-affiliation" class="inline-flex items-center gap-1.5">
               Department of Computer Science and Engineering • IIT Madras
             </span>
             <span class="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
             <span class="inline-flex items-center gap-1">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-indigo-500"></i>
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 dyn-accent-text"></i>
               <span id="hero-location">Chennai, Tamil Nadu, India</span>
             </span>
           </div>
 
           <!-- Bio Summary -->
-          <p id="hero-bio" class="text-sm sm:text-base text-slate-600 dark:text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+          <p id="hero-bio" class="text-[13.5px] sm:text-base text-slate-600 dark:text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8">
             Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI &amp; ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.
           </p>
 
           <!-- Tactile Action Row -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-7 sm:mb-8">
             <a id="download-resume-btn" href="assets/docs/resume.pdf" download
-               class="btn-glow inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white">
+               class="btn-glow inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold active:scale-[0.97]">
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Download CV</span>
             </a>
 
             <a href="#achievements"
-               class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-white/80 dark:bg-white/[0.06] hover:bg-white dark:hover:bg-white/[0.12] text-slate-800 dark:text-white border border-slate-200/90 dark:border-white/10 backdrop-blur-md transition-all hover:-translate-y-0.5">
+               class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white/85 dark:bg-white/[0.07] hover:bg-white dark:hover:bg-white/[0.12] text-slate-800 dark:text-white border border-slate-200/90 dark:border-white/10 backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-[0.97]">
               <i data-lucide="trophy" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
               <span>Achievements</span>
             </a>
 
             <a href="#contact"
-               class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
+               class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:opacity-80 transition-opacity">
               <span>Consultation &amp; Contact</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
 
           <!-- Social Glass Dock -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-500 mr-1">Connect</span>
-            <div id="hero-social-links" class="flex flex-wrap items-center gap-2"></div>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5">
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-500 sm:mr-1">Connect</span>
+            <div id="hero-social-links" class="flex flex-wrap items-center justify-center lg:justify-start gap-2"></div>
           </div>
         </div>
 
-        <!-- Right 5 Cols: Iconic Framed IITM Portrait -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="w-full max-w-md group">
+        <!-- Right 5 Cols: Iconic Framed IITM Portrait (Appears First on Mobile!) -->
+        <div class="lg:col-span-5 flex justify-center order-first lg:order-last">
+          <div class="w-full max-w-[330px] sm:max-w-md group">
             <div class="portrait-frame transition-transform duration-500 group-hover:-translate-y-1.5">
-              <div class="relative aspect-[4/3] w-full rounded-[1.55rem] overflow-hidden bg-slate-950">
+              <div class="relative aspect-[4/3] w-full rounded-[1.5rem] overflow-hidden bg-slate-950">
                 <img id="hero-avatar" src="assets/img/profile-iitm.jpg" alt="GAURAV HAREYRAM SINGH YADAV at IIT Madras"
                      class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
                 <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex items-center justify-between gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 text-white">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
-                    <span class="text-xs font-semibold truncate">IIT Madras · Dept Rank #3</span>
+                    <span class="dyn-accent-dot w-2 h-2 rounded-full shrink-0"></span>
+                    <span class="text-[11px] sm:text-xs font-semibold truncate">IIT Madras · Dept Rank #3</span>
                   </div>
-                  <span class="font-mono text-[11px] font-semibold text-indigo-200 shrink-0">9.66 CGPA</span>
+                  <span class="font-mono text-[10px] sm:text-[11px] font-semibold text-white/90 shrink-0">9.66 CGPA</span>
                 </div>
               </div>
             </div>
@@ -223,49 +230,49 @@
       </div>
 
       <!-- Vibrant Color-Coded Hero Bento Highlights Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-14 reveal-up">
-        <div class="color-card accent-indigo rounded-3xl p-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-14 reveal-up">
+        <div class="color-card accent-indigo rounded-2xl sm:rounded-3xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300 font-semibold">Academic</span>
-            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
-              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-blue-700 dark:text-blue-300 font-semibold">Academic</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500/12 flex items-center justify-center text-blue-700 dark:text-blue-300">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">9.66<span class="text-sm font-mono font-medium text-indigo-500/80">/10</span></p>
-          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">Rank 3 of 147 · SPI 10/10</p>
+          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">9.66<span class="text-xs sm:text-sm font-mono font-medium opacity-70">/10</span></p>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">Rank 3 / 147 · SPI 10/10</p>
         </div>
 
-        <div class="color-card accent-rose rounded-3xl p-5">
+        <div class="color-card accent-rose rounded-2xl sm:rounded-3xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-rose-600 dark:text-rose-300 font-semibold">National Ranks</span>
-            <div class="w-8 h-8 rounded-xl bg-rose-500/15 flex items-center justify-center text-rose-600 dark:text-rose-300">
-              <i data-lucide="flame" class="w-4 h-4"></i>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-semibold">JEE Ranks</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-500/12 flex items-center justify-center text-rose-700 dark:text-rose-300">
+              <i data-lucide="flame" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">AIR 117</p>
-          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">JEE Mains · AIR 187 Adv.</p>
+          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">AIR 117</p>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">JEE Mains · AIR 187 Adv.</p>
         </div>
 
-        <div class="color-card accent-cyan rounded-3xl p-5">
+        <div class="color-card accent-cyan rounded-2xl sm:rounded-3xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300 font-semibold">Research Lead</span>
-            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-600 dark:text-cyan-300">
-              <i data-lucide="radio-tower" class="w-4 h-4"></i>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-sky-700 dark:text-sky-300 font-semibold">Research</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-sky-500/12 flex items-center justify-center text-sky-700 dark:text-sky-300">
+              <i data-lucide="radio-tower" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">6G &amp; IISc</p>
-          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">Project Coord. &amp; Intern</p>
+          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">6G &amp; IISc</p>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">Project Coord. &amp; Intern</p>
         </div>
 
-        <div class="color-card accent-amber rounded-3xl p-5">
+        <div class="color-card accent-amber rounded-2xl sm:rounded-3xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-300 font-semibold">Mentorship</span>
-            <div class="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-600 dark:text-amber-300">
-              <i data-lucide="star" class="w-4 h-4"></i>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">Mentorship</span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-600/12 flex items-center justify-center text-amber-800 dark:text-amber-300">
+              <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </div>
           </div>
-          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">STAR TA</p>
-          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">2× IITM Teaching Award</p>
+          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">STAR TA</p>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">2× IITM Teaching Award</p>
         </div>
       </div>
 
@@ -410,30 +417,30 @@
         </a>
       </div>
 
-      <!-- Modern Command Bar: Segmented Filters + Translucent Search -->
-      <div class="bento-card rounded-3xl p-3 sm:p-4 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 reveal-up">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button class="pub-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer pill-gradient-active" data-type="All">
+      <!-- Modern Command Bar: Swipeable Filters + Translucent Search -->
+      <div class="bento-card rounded-3xl p-3 sm:p-4 mb-6 sm:mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 reveal-up">
+        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <button class="pub-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer pill-gradient-active" data-type="All">
             All
           </button>
-          <button class="pub-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Journal">
+          <button class="pub-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Journal">
             Journals
           </button>
-          <button class="pub-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Conference">
+          <button class="pub-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Conference">
             Conferences
           </button>
-          <button class="pub-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Preprint">
+          <button class="pub-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Preprint">
             Preprints
           </button>
-          <button class="pub-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Workshop">
+          <button class="pub-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10" data-type="Workshop">
             Workshops
           </button>
         </div>
 
         <div class="relative w-full lg:w-80">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input type="text" id="pub-search-input" placeholder="Filter by title, author, venue, year..."
-                 class="w-full pl-11 pr-4 py-2.5 rounded-full text-xs sm:text-sm bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
+          <input type="text" id="pub-search-input" placeholder="Search papers, venues, years..."
+                 class="w-full pl-11 pr-4 py-2.5 rounded-full text-base sm:text-sm bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
         </div>
       </div>
 
@@ -568,13 +575,13 @@
         <span class="font-mono text-[11px] text-slate-400 uppercase tracking-wider">Click any frame to expand</span>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div id="gallery-categories" class="flex flex-wrap items-center gap-2 mb-8 reveal-up">
+      <!-- Category Filter Pills (Swipeable Rail on Mobile) -->
+      <div id="gallery-categories" class="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 mb-6 sm:mb-8 reveal-up">
         <!-- Rendered dynamically -->
       </div>
 
-      <!-- Photo Grid -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Photo Grid (Sleek 2-Col Mobile / 3-Col Desktop) -->
+      <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
         <!-- Rendered dynamically -->
       </div>
 
@@ -687,25 +694,25 @@
               <div>
                 <label for="form-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
                 <input type="text" id="form-name" required placeholder="Dr. Jane Doe"
-                       class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
+                       class="w-full px-4 py-3 rounded-2xl text-base sm:text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
               </div>
               <div>
                 <label for="form-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Email</label>
                 <input type="email" id="form-email" required placeholder="jane.doe@university.edu"
-                       class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
+                       class="w-full px-4 py-3 rounded-2xl text-base sm:text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
               </div>
             </div>
 
             <div>
               <label for="form-subject" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject</label>
               <input type="text" id="form-subject" required placeholder="Consultation / Research Collaboration / Opportunity"
-                     class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
+                     class="w-full px-4 py-3 rounded-2xl text-base sm:text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
             </div>
 
             <div>
               <label for="form-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
               <textarea id="form-message" rows="4" required placeholder="Share details about your consultation, project, paper, or inquiry..."
-                        class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all resize-none"></textarea>
+                        class="w-full px-4 py-3 rounded-2xl text-base sm:text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all resize-none"></textarea>
             </div>
 
             <div class="pt-1">
@@ -725,7 +732,7 @@
   <!-- =======================================================================
        MINIMALIST FOOTER
        ======================================================================= -->
-  <footer class="py-10 border-t border-slate-200/70 dark:border-white/[0.08] text-xs text-slate-500 dark:text-slate-400 mt-auto">
+  <footer class="pt-10 pb-24 md:py-10 border-t border-slate-200/70 dark:border-white/[0.08] text-xs text-slate-500 dark:text-slate-400 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
         <p class="font-medium text-slate-700 dark:text-slate-300">© 2026 GAURAV HAREYRAM SINGH YADAV</p>
@@ -746,50 +753,61 @@
   </footer>
 
   <!-- =======================================================================
-       CINEMATIC FULLSCREEN LIGHTBOX MODAL
+       CINEMATIC FULLSCREEN SWIPEABLE LIGHTBOX MODAL
        ======================================================================= -->
   <div id="lightbox-modal" class="lightbox-overlay" role="dialog" aria-modal="true">
-    <button id="lightbox-close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Close Lightbox">
+    <button id="lightbox-close" class="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md" aria-label="Close Lightbox">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
 
-    <button id="lightbox-prev" class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Previous Photo">
+    <button id="lightbox-prev" class="hidden sm:flex absolute left-4 sm:left-6 z-20 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white items-center justify-center transition-all cursor-pointer" aria-label="Previous Photo">
       <i data-lucide="chevron-left" class="w-5 h-5"></i>
     </button>
 
-    <button id="lightbox-next" class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Next Photo">
+    <button id="lightbox-next" class="hidden sm:flex absolute right-4 sm:right-6 z-20 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white items-center justify-center transition-all cursor-pointer" aria-label="Next Photo">
       <i data-lucide="chevron-right" class="w-5 h-5"></i>
     </button>
 
-    <div class="lightbox-content max-w-4xl w-full mx-4 bg-[#0b0d15] rounded-3xl overflow-hidden shadow-2xl border border-white/15" onclick="event.stopPropagation()">
-      <div class="max-h-[72vh] bg-black flex items-center justify-center overflow-hidden">
-        <img id="lightbox-img" src="" alt="Gallery Image" class="max-h-[72vh] w-auto object-contain" />
+    <div class="lightbox-content max-w-4xl w-full mx-3 sm:mx-4 bg-[#0b0d15] rounded-3xl overflow-hidden shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="max-h-[65vh] sm:max-h-[72vh] bg-black flex items-center justify-center overflow-hidden">
+        <img id="lightbox-img" src="" alt="Gallery Image" class="max-h-[65vh] sm:max-h-[72vh] w-auto object-contain select-none" />
       </div>
-      <div class="p-6 bg-[#0b0d15] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
-        <div>
-          <span id="lightbox-meta" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-400">Category • Date</span>
-          <h3 id="lightbox-title" class="font-display text-lg font-bold mt-1">Photo Title</h3>
-          <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 mt-1">Photo description and narrative.</p>
+      <div class="p-4 sm:p-6 bg-[#0b0d15] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-t border-white/10">
+        <div class="min-w-0">
+          <span id="lightbox-meta" class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest dyn-accent-text">Category • Date</span>
+          <h3 id="lightbox-title" class="font-display text-base sm:text-lg font-bold mt-0.5 leading-snug">Photo Title</h3>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Photo description and narrative.</p>
         </div>
-        <div id="lightbox-counter" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-slate-200 shrink-0 self-start sm:self-auto">
-          1 / 18
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0">
+          <div class="flex sm:hidden items-center gap-1.5">
+            <button type="button" onclick="navigateLightboxPublic(-1)" class="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 border border-white/15 text-white flex items-center justify-center" aria-label="Previous">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="navigateLightboxPublic(1)" class="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 border border-white/15 text-white flex items-center justify-center" aria-label="Next">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="lightbox-counter" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-slate-200">
+            1 / 18
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Interactive Scroll-Driven Mood Indicator Pill -->
-  <button id="scroll-mood-pill" type="button" onclick="scrollToNextChapter()" title="Click to jump to next section"
-          class="scroll-mood-pill hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-medium text-zinc-700 dark:text-zinc-200 cursor-pointer">
+  <!-- Interactive Scroll-Driven Mood Indicator Pill (Visible on Mobile & Desktop) -->
+  <button id="scroll-mood-pill" type="button" onclick="scrollToNextChapter()" title="Tap to jump to next chapter"
+          class="scroll-mood-pill inline-flex fixed left-4 sm:left-5 z-40 items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium text-zinc-800 dark:text-zinc-100 cursor-pointer">
     <span class="dyn-accent-dot w-2.5 h-2.5 rounded-full shrink-0 transition-colors"></span>
-    <span id="scroll-mood-label" class="font-mono text-[11px] tracking-wide">Glacier · Intro</span>
+    <span id="scroll-mood-label" class="font-mono text-[10.5px] sm:text-[11px] tracking-wide">Glacier · Intro</span>
+    <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
   </button>
 
   <!-- Toast Notification Container -->
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261209-v8"></script>
-  <script src="js/app.js?v=20261209-v8"></script>
+  <script src="js/portfolio-data.js?v=20261209-v9"></script>
+  <script src="js/app.js?v=20261209-v9"></script>
 </body>
 </html>

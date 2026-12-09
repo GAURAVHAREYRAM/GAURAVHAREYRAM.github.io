@@ -42,6 +42,55 @@ body {
   background-color: var(--dyn-bg);
   overflow-x: hidden;
   transition: background-color 0.2s linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars on horizontal swipeable pill rails (mobile) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile-tuned ambient orbs & safe areas */
+@media (max-width: 767px) {
+  .ambient-orb {
+    filter: blur(85px);
+    opacity: 0.38;
+  }
+  html.dark .ambient-orb {
+    opacity: 0.26;
+  }
+  .orb-1 {
+    width: 340px;
+    height: 340px;
+    top: -110px;
+    left: -100px;
+  }
+  .orb-2 {
+    width: 320px;
+    height: 320px;
+    top: 22%;
+    right: -120px;
+  }
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    left: 10%;
+  }
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .toast {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 /* Dynamic Scroll-Synchronized Accent Helpers */
@@ -55,22 +104,27 @@ body {
 }
 
 .scroll-mood-pill {
-  background: rgba(255, 255, 255, 0.76);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(var(--dyn-accent-rgb), 0.24);
   box-shadow: 0 10px 28px -12px rgba(var(--dyn-accent-rgb), 0.28);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
 
 html.dark .scroll-mood-pill {
-  background: rgba(18, 22, 30, 0.78);
-  border: 1px solid rgba(var(--dyn-accent-rgb), 0.28);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), 0 0 20px -8px rgba(var(--dyn-accent-rgb), 0.3);
+  background: rgba(18, 22, 30, 0.84);
+  border: 1px solid rgba(var(--dyn-accent-rgb), 0.3);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 20px -8px rgba(var(--dyn-accent-rgb), 0.32);
 }
 
 .scroll-mood-pill:hover {
   transform: translateY(-2px);
+}
+
+.scroll-mood-pill:active {
+  transform: scale(0.96);
 }
 
 /* Apple SF Pro + Google Outfit Display Typography */
