@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v14",
+  "dataVersion": "2026-12-09-v15",
   "personal": {
     "name": "GAURAV HAREYRAM SINGH YADAV",
     "rollNumber": "CS22B027",
@@ -17,7 +17,7 @@ const PORTFOLIO_DATA = {
     "email": "gauravhareyramsinghyadav@gmail.com",
     "collegeEmail": "cs22b027@smail.iitm.ac.in",
     "avatar": "assets/img/profile-iitm.jpg",
-    "resumePdf": "assets/docs/resume.pdf",
+    "resumePdf": "assets/docs/resume.pdf?v=20261209-v15",
     "bioSummary": "Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI & ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.",
     "aboutLong": [
       "Hello! I am Gaurav Hareyram Singh Yadav, an undergraduate researcher and software engineer in the Department of Computer Science and Engineering at the Indian Institute of Technology Madras (IIT Madras), concurrently pursuing a Minor in Artificial Intelligence & Machine Learning. I currently rank 3rd amongst 147 students in the Computer Science department with a cumulative GPA of 9.66/10.0, having earned a perfect 10/10 Semester Performance Index (SPI) in Semester 4 and S grades (top 1%) in Machine Learning and Mathematics.",
