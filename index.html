@@ -33,7 +33,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261209-v10" />
+  <link rel="stylesheet" href="css/style.css?v=20261209-v12" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -229,51 +229,251 @@
 
       </div>
 
-      <!-- Vibrant Color-Coded Hero Bento Highlights Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-14 reveal-up">
-        <div class="color-card accent-indigo rounded-2xl sm:rounded-3xl p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-blue-700 dark:text-blue-300 font-semibold">Academic</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500/12 flex items-center justify-center text-blue-700 dark:text-blue-300">
-              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+      <!-- Luminous Frosted-Glass Hero Showcase Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 sm:mt-14 reveal-up">
+
+        <!-- 1. ACADEMIC (Sapphire Royal Blue + Laurel Wreath) -->
+        <div class="luxe-card luxe-blue p-5 flex flex-col justify-between min-h-[164px]">
+          <!-- Flowing Blue Silk Wave -->
+          <svg class="luxe-wave w-full h-full" viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="waveBlue1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.16" />
+              </linearGradient>
+              <linearGradient id="waveBlue2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.32" />
+              </linearGradient>
+            </defs>
+            <path d="M0,152 C70,136 145,164 225,134 C268,118 298,128 320,136 L320,170 L0,170 Z" fill="url(#waveBlue1)" />
+            <path d="M0,162 C95,148 180,126 260,148 C288,155 306,150 320,145 L320,170 L0,170 Z" fill="url(#waveBlue2)" />
+          </svg>
+          <!-- Translucent Laurel Wreath Watermark -->
+          <svg class="luxe-watermark right-3 top-8 w-[74px] h-[74px] text-blue-400/35" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 62 C14 52 12 34 22 18" />
+              <path d="M54 62 C66 52 68 34 58 18" />
+              <path d="M30 65 L40 60 L50 65" />
+            </g>
+            <g fill="currentColor" opacity="0.72">
+              <ellipse cx="19" cy="24" rx="4.2" ry="2" transform="rotate(-35 19 24)" />
+              <ellipse cx="15.5" cy="33" rx="4.5" ry="2.1" transform="rotate(-18 15.5 33)" />
+              <ellipse cx="15" cy="43" rx="4.5" ry="2.1" transform="rotate(6 15 43)" />
+              <ellipse cx="18" cy="52" rx="4.3" ry="2" transform="rotate(28 18 52)" />
+              <ellipse cx="24" cy="59" rx="4" ry="1.9" transform="rotate(48 24 59)" />
+              <ellipse cx="24.5" cy="29" rx="3.8" ry="1.8" transform="rotate(22 24.5 29)" />
+              <ellipse cx="22.5" cy="39" rx="3.9" ry="1.9" transform="rotate(36 22.5 39)" />
+              <ellipse cx="24" cy="48.5" rx="3.8" ry="1.8" transform="rotate(52 24 48.5)" />
+              <ellipse cx="61" cy="24" rx="4.2" ry="2" transform="rotate(35 61 24)" />
+              <ellipse cx="64.5" cy="33" rx="4.5" ry="2.1" transform="rotate(18 64.5 33)" />
+              <ellipse cx="65" cy="43" rx="4.5" ry="2.1" transform="rotate(-6 65 43)" />
+              <ellipse cx="62" cy="52" rx="4.3" ry="2" transform="rotate(-28 62 52)" />
+              <ellipse cx="56" cy="59" rx="4" ry="1.9" transform="rotate(-48 56 59)" />
+              <ellipse cx="55.5" cy="29" rx="3.8" ry="1.8" transform="rotate(-22 55.5 29)" />
+              <ellipse cx="57.5" cy="39" rx="3.9" ry="1.9" transform="rotate(-36 57.5 39)" />
+              <ellipse cx="56" cy="48.5" rx="3.8" ry="1.8" transform="rotate(-52 56 48.5)" />
+            </g>
+          </svg>
+          <!-- Card Content -->
+          <div class="luxe-content flex flex-col justify-between h-full gap-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/25 border border-blue-400/50 shadow-[0_0_18px_rgba(59,130,246,0.45)] flex items-center justify-center text-blue-100 shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-100/95">Academic</span>
+                <div class="luxe-underline" style="background: linear-gradient(90deg, #60a5fa, #38bdf8, transparent); box-shadow: 0 0 10px rgba(96, 165, 250, 0.75);"></div>
+              </div>
+            </div>
+            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-blue-50 to-blue-200 bg-clip-text text-transparent">
+              9.66<span class="text-lg sm:text-xl font-bold text-blue-200/90">/10</span>
+            </p>
+            <div class="flex items-center gap-1.5 text-xs font-medium text-blue-100/90">
+              <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-blue-300 shrink-0"></i>
+              <span>Rank 3 / 147 · SPI 10/10</span>
             </div>
           </div>
-          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">9.66<span class="text-xs sm:text-sm font-mono font-medium opacity-70">/10</span></p>
-          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">Rank 3 / 147 · SPI 10/10</p>
         </div>
 
-        <div class="color-card accent-rose rounded-2xl sm:rounded-3xl p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-semibold">JEE Ranks</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-500/12 flex items-center justify-center text-rose-700 dark:text-rose-300">
-              <i data-lucide="flame" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        <!-- 2. JEE RANKS (Royal Magenta / Rose + Summit Mountain Peak) -->
+        <div class="luxe-card luxe-magenta p-5 flex flex-col justify-between min-h-[164px]">
+          <!-- Flowing Magenta Silk Wave -->
+          <svg class="luxe-wave w-full h-full" viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wavePink1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.22" />
+                <stop offset="55%" stop-color="#ec4899" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#c084fc" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="wavePink2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path d="M0,154 C80,140 160,164 238,136 C276,122 302,132 320,140 L320,170 L0,170 Z" fill="url(#wavePink1)" />
+            <path d="M0,164 C110,148 185,130 272,152 C295,158 310,152 320,146 L320,170 L0,170 Z" fill="url(#wavePink2)" />
+          </svg>
+          <!-- Translucent Mountain Peak & Summit Flag Watermark -->
+          <svg class="luxe-watermark right-0 bottom-0 w-[124px] h-[112px]" viewBox="0 0 130 118" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mtnFill" x1="65" y1="30" x2="65" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#a21caf" stop-opacity="0.06" />
+              </linearGradient>
+            </defs>
+            <!-- Flag at summit -->
+            <line x1="88" y1="16" x2="88" y2="42" stroke="#f5d0fe" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M88 17 L104 21.5 L88 26.5 Z" fill="#f0abfc" fill-opacity="0.65" />
+            <!-- Mountain silhouette -->
+            <path d="M12 118 L48 76 L62 86 L88 42 L112 72 L130 92 L130 118 Z" fill="url(#mtnFill)" />
+            <path d="M12 118 L48 76 L62 86 L88 42 L112 72 L130 92" stroke="#f0abfc" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M88 42 L79 68 L92 78 L84 96" stroke="#f5d0fe" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <!-- Card Content -->
+          <div class="luxe-content flex flex-col justify-between h-full gap-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-fuchsia-500/25 border border-pink-400/50 shadow-[0_0_18px_rgba(232,121,249,0.45)] flex items-center justify-center text-pink-200 shrink-0">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-pink-100/95">JEE Ranks</span>
+                <div class="luxe-underline" style="background: linear-gradient(90deg, #f472b6, #e879f9, transparent); box-shadow: 0 0 10px rgba(244, 114, 182, 0.75);"></div>
+              </div>
+            </div>
+            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-pink-300 to-fuchsia-300 bg-clip-text text-transparent">
+              AIR 117
+            </p>
+            <div class="flex items-center gap-1.5 text-xs font-medium text-pink-100/90">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-pink-300 shrink-0"></i>
+              <span>JEE Mains · AIR 187 Adv.</span>
             </div>
           </div>
-          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">AIR 117</p>
-          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">JEE Mains · AIR 187 Adv.</p>
         </div>
 
-        <div class="color-card accent-cyan rounded-2xl sm:rounded-3xl p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-sky-700 dark:text-sky-300 font-semibold">Research</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-sky-500/12 flex items-center justify-center text-sky-700 dark:text-sky-300">
-              <i data-lucide="radio-tower" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        <!-- 3. RESEARCH (Deep Aqua Cyan / Teal + 6G Radio Tower) -->
+        <div class="luxe-card luxe-teal p-5 flex flex-col justify-between min-h-[164px]">
+          <!-- Flowing Teal Silk Wave -->
+          <svg class="luxe-wave w-full h-full" viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="waveTeal1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22" />
+                <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="0.22" />
+              </linearGradient>
+              <linearGradient id="waveTeal2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#0891b2" stop-opacity="0.34" />
+              </linearGradient>
+            </defs>
+            <path d="M0,152 C75,142 152,162 232,124 C268,108 296,118 320,128 L320,170 L0,170 Z" fill="url(#waveTeal1)" />
+            <path d="M0,162 C95,150 185,134 268,150 C292,154 308,150 320,144 L320,170 L0,170 Z" fill="url(#waveTeal2)" />
+          </svg>
+          <!-- Translucent 6G Signal Tower Watermark -->
+          <svg class="luxe-watermark right-2 bottom-1 w-[92px] h-[116px] text-teal-300" viewBox="0 0 96 120" fill="none" aria-hidden="true">
+            <!-- Concentric signal waves -->
+            <path d="M35 28 A16 16 0 0 1 61 28" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M27 22 A26 26 0 0 1 69 22" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M36 45 A16 16 0 0 1 36 23" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M60 23 A16 16 0 0 1 60 45" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M28 50 A26 26 0 0 1 28 18" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M68 18 A26 26 0 0 1 68 50" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Glowing beacon -->
+            <circle cx="48" cy="34" r="4" fill="#99f6e4" fill-opacity="0.9" />
+            <circle cx="48" cy="34" r="8" fill="#2dd4bf" fill-opacity="0.25" />
+            <!-- Lattice Tower -->
+            <path d="M48 38 L28 116 M48 38 L68 116" stroke="currentColor" stroke-opacity="0.58" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M42 62 L54 62 M37 80 L59 80 M32 98 L64 98" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2" />
+            <path d="M42 62 L59 80 M54 62 L37 80 M37 80 L64 98 M59 80 L32 98" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.1" />
+          </svg>
+          <!-- Card Content -->
+          <div class="luxe-content flex flex-col justify-between h-full gap-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/25 border border-teal-300/50 shadow-[0_0_18px_rgba(45,212,191,0.45)] flex items-center justify-center text-teal-100 shrink-0">
+                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-100/95">Research</span>
+                <div class="luxe-underline" style="background: linear-gradient(90deg, #2dd4bf, #22d3ee, transparent); box-shadow: 0 0 10px rgba(45, 212, 191, 0.75);"></div>
+              </div>
+            </div>
+            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-cyan-50 to-teal-200 bg-clip-text text-transparent">
+              6G &amp; IISc
+            </p>
+            <div class="flex items-center gap-1.5 text-xs font-medium text-teal-100/90">
+              <i data-lucide="box" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
+              <span>Project Coord. &amp; Intern</span>
             </div>
           </div>
-          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">6G &amp; IISc</p>
-          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">Project Coord. &amp; Intern</p>
         </div>
 
-        <div class="color-card accent-amber rounded-2xl sm:rounded-3xl p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">Mentorship</span>
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-600/12 flex items-center justify-center text-amber-800 dark:text-amber-300">
-              <i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        <!-- 4. MENTORSHIP (Burnished Amber Gold + Classical Institute Dome) -->
+        <div class="luxe-card luxe-gold p-5 flex flex-col justify-between min-h-[164px]">
+          <!-- Flowing Gold Silk Wave -->
+          <svg class="luxe-wave w-full h-full" viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="waveGold1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.2" />
+                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#fde68a" stop-opacity="0.2" />
+              </linearGradient>
+              <linearGradient id="waveGold2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d97706" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.32" />
+              </linearGradient>
+            </defs>
+            <path d="M0,154 C85,140 165,164 245,134 C280,120 302,126 320,136 L320,170 L0,170 Z" fill="url(#waveGold1)" />
+            <path d="M0,164 C105,152 195,132 276,152 C298,156 310,150 320,145 L320,170 L0,170 Z" fill="url(#waveGold2)" />
+          </svg>
+          <!-- Translucent Classical Academic Dome Watermark -->
+          <svg class="luxe-watermark right-0 bottom-1 w-[112px] h-[98px]" viewBox="0 0 116 102" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="domeFill" x1="58" y1="14" x2="58" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#b45309" stop-opacity="0.12" />
+              </linearGradient>
+            </defs>
+            <!-- Spire & Dome -->
+            <line x1="60" y1="12" x2="60" y2="23" stroke="#fde68a" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M33 44 C33 27 45 20 60 20 C75 20 87 27 87 44 Z" fill="url(#domeFill)" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.2" />
+            <!-- Cornice / Pediment -->
+            <rect x="24" y="44" width="72" height="5.5" rx="1.5" fill="#fcd34d" fill-opacity="0.42" />
+            <rect x="16" y="51" width="88" height="4.5" rx="1.5" fill="#fbbf24" fill-opacity="0.34" />
+            <!-- Colonnade Pillars -->
+            <g fill="#fde68a" fill-opacity="0.36">
+              <rect x="24" y="57" width="6" height="28" rx="1" />
+              <rect x="37" y="57" width="6" height="28" rx="1" />
+              <rect x="50" y="57" width="6" height="28" rx="1" />
+              <rect x="64" y="57" width="6" height="28" rx="1" />
+              <rect x="77" y="57" width="6" height="28" rx="1" />
+              <rect x="90" y="57" width="6" height="28" rx="1" />
+            </g>
+            <!-- Steps -->
+            <rect x="12" y="86" width="96" height="4.5" rx="1" fill="#fbbf24" fill-opacity="0.35" />
+            <rect x="8" y="92" width="104" height="5" rx="1" fill="#f59e0b" fill-opacity="0.25" />
+          </svg>
+          <!-- Card Content -->
+          <div class="luxe-content flex flex-col justify-between h-full gap-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-300/50 shadow-[0_0_18px_rgba(251,191,36,0.45)] flex items-center justify-center text-amber-200 shrink-0">
+                <i data-lucide="star" class="w-5 h-5 fill-amber-300/80"></i>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-100/95">Mentorship</span>
+                <div class="luxe-underline" style="background: linear-gradient(90deg, #fbbf24, #f59e0b, transparent); box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);"></div>
+              </div>
+            </div>
+            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-yellow-200 to-amber-300 bg-clip-text text-transparent">
+              STAR TA
+            </p>
+            <div class="flex items-center gap-1.5 text-xs font-medium text-amber-100/90">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+              <span>2× IITM Teaching Award</span>
             </div>
           </div>
-          <p class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">STAR TA</p>
-          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300/80 mt-1">2× IITM Teaching Award</p>
         </div>
+
       </div>
 
     </div>
@@ -807,7 +1007,7 @@
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261209-v11"></script>
-  <script src="js/app.js?v=20261209-v11"></script>
+  <script src="js/portfolio-data.js?v=20261209-v12"></script>
+  <script src="js/app.js?v=20261209-v12"></script>
 </body>
 </html>

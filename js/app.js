@@ -10,66 +10,84 @@
 const COLOR_THEMES = {
   indigo: {
     card: 'accent-indigo',
-    iconBox: 'bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-300',
-    pill: 'bg-blue-500/10 text-blue-800 dark:text-blue-200 border-blue-500/20',
+    iconBox: 'bg-blue-500/15 border-blue-400/35 text-blue-700 dark:text-blue-200 dark:shadow-[0_0_16px_rgba(59,130,246,0.35)]',
+    pill: 'bg-blue-500/12 text-blue-800 dark:text-blue-200 border-blue-400/30',
     issuer: 'text-blue-700/90 dark:text-blue-300',
-    dot: 'bg-blue-500/80'
+    dot: 'bg-blue-500/80',
+    bar: 'linear-gradient(90deg, #60a5fa, #38bdf8, transparent)',
+    wave: '#3b82f6'
   },
   amber: {
     card: 'accent-amber',
-    iconBox: 'bg-amber-600/10 border-amber-600/20 text-amber-800 dark:text-amber-300',
-    pill: 'bg-amber-600/10 text-amber-900 dark:text-amber-200 border-amber-600/20',
+    iconBox: 'bg-amber-500/15 border-amber-400/35 text-amber-800 dark:text-amber-200 dark:shadow-[0_0_16px_rgba(245,158,11,0.35)]',
+    pill: 'bg-amber-500/12 text-amber-900 dark:text-amber-200 border-amber-400/30',
     issuer: 'text-amber-800/90 dark:text-amber-300',
-    dot: 'bg-amber-600/80'
+    dot: 'bg-amber-600/80',
+    bar: 'linear-gradient(90deg, #fbbf24, #f59e0b, transparent)',
+    wave: '#f59e0b'
   },
   rose: {
     card: 'accent-rose',
-    iconBox: 'bg-rose-600/10 border-rose-600/20 text-rose-700 dark:text-rose-300',
-    pill: 'bg-rose-600/10 text-rose-800 dark:text-rose-200 border-rose-600/20',
-    issuer: 'text-rose-700/90 dark:text-rose-300',
-    dot: 'bg-rose-500/80'
+    iconBox: 'bg-fuchsia-500/15 border-pink-400/35 text-rose-700 dark:text-pink-200 dark:shadow-[0_0_16px_rgba(232,121,249,0.35)]',
+    pill: 'bg-rose-500/12 text-rose-800 dark:text-pink-200 border-pink-400/30',
+    issuer: 'text-rose-700/90 dark:text-pink-300',
+    dot: 'bg-rose-500/80',
+    bar: 'linear-gradient(90deg, #f472b6, #e879f9, transparent)',
+    wave: '#ec4899'
   },
   emerald: {
     card: 'accent-emerald',
-    iconBox: 'bg-emerald-600/10 border-emerald-600/20 text-emerald-700 dark:text-emerald-300',
-    pill: 'bg-emerald-600/10 text-emerald-800 dark:text-emerald-200 border-emerald-600/20',
+    iconBox: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-700 dark:text-emerald-200 dark:shadow-[0_0_16px_rgba(16,185,129,0.35)]',
+    pill: 'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-400/30',
     issuer: 'text-emerald-700/90 dark:text-emerald-300',
-    dot: 'bg-emerald-600/80'
+    dot: 'bg-emerald-600/80',
+    bar: 'linear-gradient(90deg, #34d399, #10b981, transparent)',
+    wave: '#10b981'
   },
   violet: {
     card: 'accent-violet',
-    iconBox: 'bg-violet-600/10 border-violet-600/20 text-violet-700 dark:text-violet-300',
-    pill: 'bg-violet-600/10 text-violet-800 dark:text-violet-200 border-violet-600/20',
+    iconBox: 'bg-violet-500/15 border-violet-400/35 text-violet-700 dark:text-violet-200 dark:shadow-[0_0_16px_rgba(139,92,246,0.35)]',
+    pill: 'bg-violet-500/12 text-violet-800 dark:text-violet-200 border-violet-400/30',
     issuer: 'text-violet-700/90 dark:text-violet-300',
-    dot: 'bg-violet-500/80'
+    dot: 'bg-violet-500/80',
+    bar: 'linear-gradient(90deg, #a78bfa, #8b5cf6, transparent)',
+    wave: '#8b5cf6'
   },
   cyan: {
     card: 'accent-cyan',
-    iconBox: 'bg-sky-600/10 border-sky-600/20 text-sky-700 dark:text-sky-300',
-    pill: 'bg-sky-600/10 text-sky-800 dark:text-sky-200 border-sky-600/20',
-    issuer: 'text-sky-700/90 dark:text-sky-300',
-    dot: 'bg-sky-600/80'
+    iconBox: 'bg-teal-500/15 border-teal-400/35 text-sky-700 dark:text-teal-200 dark:shadow-[0_0_16px_rgba(45,212,191,0.35)]',
+    pill: 'bg-teal-500/12 text-sky-800 dark:text-teal-200 border-teal-400/30',
+    issuer: 'text-sky-700/90 dark:text-teal-300',
+    dot: 'bg-sky-600/80',
+    bar: 'linear-gradient(90deg, #2dd4bf, #22d3ee, transparent)',
+    wave: '#14b8a6'
   },
   fuchsia: {
     card: 'accent-fuchsia',
-    iconBox: 'bg-pink-700/10 border-pink-700/20 text-pink-800 dark:text-pink-300',
-    pill: 'bg-pink-700/10 text-pink-900 dark:text-pink-200 border-pink-700/20',
-    issuer: 'text-pink-800/90 dark:text-pink-300',
-    dot: 'bg-pink-600/80'
+    iconBox: 'bg-fuchsia-500/15 border-fuchsia-400/35 text-pink-800 dark:text-fuchsia-200 dark:shadow-[0_0_16px_rgba(217,70,239,0.35)]',
+    pill: 'bg-fuchsia-500/12 text-pink-900 dark:text-fuchsia-200 border-fuchsia-400/30',
+    issuer: 'text-pink-800/90 dark:text-fuchsia-300',
+    dot: 'bg-pink-600/80',
+    bar: 'linear-gradient(90deg, #e879f9, #d946ef, transparent)',
+    wave: '#d946ef'
   },
   orange: {
     card: 'accent-orange',
-    iconBox: 'bg-orange-600/10 border-orange-600/20 text-orange-800 dark:text-orange-300',
-    pill: 'bg-orange-600/10 text-orange-900 dark:text-orange-200 border-orange-600/20',
+    iconBox: 'bg-orange-500/15 border-orange-400/35 text-orange-800 dark:text-orange-200 dark:shadow-[0_0_16px_rgba(249,115,22,0.35)]',
+    pill: 'bg-orange-500/12 text-orange-900 dark:text-orange-200 border-orange-400/30',
     issuer: 'text-orange-800/90 dark:text-orange-300',
-    dot: 'bg-orange-500/80'
+    dot: 'bg-orange-500/80',
+    bar: 'linear-gradient(90deg, #fb923c, #f97316, transparent)',
+    wave: '#f97316'
   },
   teal: {
     card: 'accent-teal',
-    iconBox: 'bg-teal-600/10 border-teal-600/20 text-teal-700 dark:text-teal-300',
-    pill: 'bg-teal-600/10 text-teal-800 dark:text-teal-200 border-teal-600/20',
+    iconBox: 'bg-teal-500/15 border-teal-400/35 text-teal-700 dark:text-teal-200 dark:shadow-[0_0_16px_rgba(20,184,166,0.35)]',
+    pill: 'bg-teal-500/12 text-teal-800 dark:text-teal-200 border-teal-400/30',
     issuer: 'text-teal-700/90 dark:text-teal-300',
-    dot: 'bg-teal-600/80'
+    dot: 'bg-teal-600/80',
+    bar: 'linear-gradient(90deg, #5eead4, #14b8a6, transparent)',
+    wave: '#0d9488'
   }
 };
 
@@ -529,7 +547,11 @@ function renderAchievementsShowcase() {
 
     return `
       <div class="color-card ${theme.card} rounded-3xl p-6 flex flex-col justify-between gap-4">
-        <div>
+        <svg class="luxe-wave w-full h-full opacity-55 dark:opacity-80" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,204 C85,186 168,214 252,184 C284,173 306,180 320,188 L320,220 L0,220 Z" fill="${theme.wave}" fill-opacity="0.16" />
+          <path d="M0,213 C110,198 195,182 278,200 C298,204 312,200 320,195 L320,220 L0,220 Z" fill="${theme.wave}" fill-opacity="0.12" />
+        </svg>
+        <div class="relative z-10">
           <div class="flex items-start justify-between gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl border ${theme.iconBox} flex items-center justify-center shrink-0">
               <i data-lucide="${iconName}" class="w-5 h-5"></i>
@@ -547,9 +569,10 @@ function renderAchievementsShowcase() {
           <h3 class="font-display text-base sm:text-lg font-bold text-slate-950 dark:text-white leading-snug mb-1.5">
             ${award.title}
           </h3>
-          <p class="text-xs font-semibold ${theme.issuer} mb-2.5">
+          <p class="text-xs font-semibold ${theme.issuer}">
             ${award.issuer}
           </p>
+          <div class="luxe-underline mb-3" style="background: ${theme.bar};"></div>
           <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
             ${award.detail}
           </p>
