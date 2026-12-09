@@ -1,66 +1,317 @@
 /* ==========================================================================
-   PERSONAL PORTFOLIO & ACADEMIC SCHOLAR STYLES
+   GAURAV SINGH YADAV — MODERN EDITORIAL & BENTO PORTFOLIO DESIGN SYSTEM
    ========================================================================== */
+
+:root {
+  --bg-canvas: #fafaf9;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-solid: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --accent-1: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-3: #06b6d4;
+  --spotlight-color: rgba(79, 70, 229, 0.07);
+}
+
+html.dark {
+  --bg-canvas: #06070b;
+  --bg-surface: rgba(15, 17, 26, 0.68);
+  --bg-surface-solid: #0c0e16;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent-1: #6366f1;
+  --accent-2: #a855f7;
+  --accent-3: #22d3ee;
+  --spotlight-color: rgba(129, 140, 248, 0.13);
+}
 
 /* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  overflow-x: hidden;
+}
+
+/* Editorial Serif Accent */
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+/* Ambient Background Mesh & Subtle Architectural Dot Grid */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+html.dark .ambient-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.32;
+  will-change: transform;
+  animation: orbFloat 18s ease-in-out infinite alternate;
+}
+
+html.dark .ambient-orb {
+  opacity: 0.24;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+}
+
+.orb-2 {
+  width: 480px;
+  height: 480px;
+  top: 80px;
+  right: -140px;
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  left: 35%;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  animation-delay: -11s;
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(30px, 24px, 0) scale(1.08);
+  }
+}
+
+/* Scroll Reading Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #22d3ee);
+  transition: width 0.08s linear;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.7);
+  background: rgba(148, 163, 184, 0.6);
 }
 
-/* Backdrop Blur & Glassmorphism */
-.glass-nav {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Floating Glass Pill Navbar */
+.floating-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.glass-card {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+html.dark .floating-nav {
+  background: rgba(12, 14, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
+.nav-pill-active {
+  background: rgba(99, 102, 241, 0.12);
+  color: #4f46e5 !important;
+}
+
+html.dark .nav-pill-active {
+  background: rgba(129, 140, 248, 0.16);
+  color: #a5b4fc !important;
+}
+
+/* Bento & Spotlight Glass Cards */
+.bento-card {
+  position: relative;
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 12px 32px -18px rgba(15, 23, 42, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+html.dark .bento-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    transparent 42%
+  );
+  z-index: 0;
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card:hover {
+  border-color: rgba(99, 102, 241, 0.32);
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero Portrait Animated Halo */
+.portrait-frame {
+  position: relative;
+  padding: 3px;
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(168, 85, 247, 0.65), rgba(34, 211, 238, 0.75));
+  box-shadow: 0 28px 65px -20px rgba(79, 70, 229, 0.35);
+}
+
+html.dark .portrait-frame {
+  box-shadow: 0 28px 80px -20px rgba(99, 102, 241, 0.42);
+}
+
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  border-radius: 2.25rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.3));
+  filter: blur(28px);
+  opacity: 0.75;
+}
+
+/* Gradient Shimmer Text */
+.gradient-text {
+  background: linear-gradient(120deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .gradient-text {
+  background: linear-gradient(120deg, #e0e7ff 0%, #a5b4fc 35%, #c084fc 70%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary Glowing Button */
+.btn-glow {
+  background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+  box-shadow: 0 10px 26px -8px rgba(79, 70, 229, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -8px rgba(99, 102, 241, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+}
+
+/* Scroll Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    transition: none;
   }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .ambient-orb {
+    animation: none;
+  }
 }
 
 /* Publication Abstract Drawer Animation */
 .abstract-drawer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease-in-out, opacity 0.3s ease-in-out;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
   opacity: 0;
 }
+
 .abstract-drawer.open {
   max-height: 600px;
   opacity: 1;
+}
+
+/* Timeline Gradient Track */
+.timeline-track {
+  position: relative;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.7), rgba(168, 85, 247, 0.35), transparent);
 }
 
 /* Lightbox Modal Styles */
@@ -68,14 +319,15 @@ html {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: rgba(15, 23, 42, 0.92);
-  backdrop-filter: blur(12px);
+  background-color: rgba(4, 6, 12, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease-out;
+  transition: opacity 0.28s ease-out;
 }
 
 .lightbox-overlay.active {
@@ -84,11 +336,12 @@ html {
 }
 
 .lightbox-content {
-  transform: scale(0.95);
-  transition: transform 0.25s ease-out;
+  transform: scale(0.94) translateY(10px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .lightbox-overlay.active .lightbox-content {
-  transform: scale(1);
+  transform: scale(1) translateY(0);
 }
 
 /* Toast Notification */
@@ -105,86 +358,93 @@ html {
 
 .toast {
   pointer-events: auto;
-  min-width: 280px;
-  max-width: 400px;
+  min-width: 270px;
+  max-width: 390px;
   padding: 0.875rem 1.25rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  animation: toastSlideIn 0.3s ease-out forwards;
+  animation: toastSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 @keyframes toastSlideIn {
   from {
-    transform: translateX(100%);
+    transform: translateX(40px) scale(0.96);
     opacity: 0;
   }
   to {
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
     opacity: 1;
   }
 }
 
 .toast.hiding {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(10px) scale(0.96);
 }
 
 /* ==========================================================================
    PRINT / CV STYLESHEET (@media print)
-   Optimizes layout for printing to physical paper or saving directly to PDF!
    ========================================================================== */
 @media print {
-  /* Hide interactive elements not needed in printed CV */
+  .ambient-bg,
+  #scroll-progress,
   nav,
   footer,
   #hero,
+  #about,
   #news,
   #gallery,
   #contact,
   #toast-container,
   .no-print,
   button,
-  .theme-toggle,
   .lightbox-overlay {
     display: none !important;
   }
 
   body {
     background: #ffffff !important;
-    color: #1e293b !important;
-    font-size: 11pt;
-    line-height: 1.5;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .bento-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
   }
 
   #resume, #publications {
     display: block !important;
     padding: 0 !important;
-    margin: 0 !important;
+    margin: 0 0 16pt 0 !important;
   }
 
-  /* Printable Header */
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .print-header {
     display: block !important;
-    margin-bottom: 20pt;
+    margin-bottom: 18pt;
     border-bottom: 2pt solid #0f172a;
     padding-bottom: 10pt;
   }
 
-  /* Page break rules */
-  .page-break {
-    page-break-before: always;
-  }
-
   a {
     text-decoration: none !important;
-    color: #1e293b !important;
+    color: #0f172a !important;
   }
 
-  /* Expand all abstracts or hide non-printable accordion elements */
   .abstract-drawer {
     display: none !important;
   }

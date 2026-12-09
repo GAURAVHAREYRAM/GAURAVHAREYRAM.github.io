@@ -1,9 +1,10 @@
 /**
  * =========================================================================
- * PORTFOLIO APPLICATION LOGIC
+ * PORTFOLIO APPLICATION LOGIC — MODERN EDITORIAL & BENTO UI
  * =========================================================================
- * Manages rendering of dynamic data, dark mode toggle, publication filtering &
- * search, BibTeX copy-to-clipboard, photo gallery lightbox, and contact form.
+ * Manages rendering of dynamic data, theme switching, spotlight hover cards,
+ * scroll progress & reveals, publication search/filtering, BibTeX copier,
+ * photo gallery lightbox, and contact utilities.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  // Initialize Theme
+  // Initialize Theme (defaults to Obsidian Dark Mode unless user chose Light)
   initTheme();
 
   // Render All Content from PORTFOLIO_DATA
@@ -42,13 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Interactive Handlers
   initNav();
+  initScrollProgress();
+  initScrollReveal();
+  initSpotlightCards();
   initPublicationFilters();
   initGalleryFilters();
   initLightbox();
   initContactForm();
 
   // Show Owner Portal link only if running locally on owner's computer
-  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  if (isLocalHost) {
     const adminLink = document.getElementById('owner-portal-link');
     if (adminLink) adminLink.classList.remove('hidden');
   }
@@ -56,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Setup Admin Shortcut: Ctrl + Shift + A (Active on owner's machine)
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      if (isLocalHost) {
         e.preventDefault();
         window.location.href = 'admin.html';
       }
@@ -70,14 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* =========================================================================
-   1. Theme Switcher (Dark / Light Mode)
+   1. Theme Switcher (Obsidian Dark / Warm Alabaster Light)
    ========================================================================= */
 function initTheme() {
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeToggleMobile = document.getElementById('theme-toggle-mobile');
-  
-  const savedTheme = localStorage.getItem('theme') || 
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  const savedTheme = localStorage.getItem('theme') || 'dark';
 
   if (savedTheme === 'dark') {
     document.documentElement.classList.add('dark');
@@ -96,7 +99,7 @@ function initTheme() {
 }
 
 /* =========================================================================
-   2. Navigation & Mobile Drawer
+   2. Navigation, Mobile Drawer, Scroll Progress & Reveal Animations
    ========================================================================= */
 function initNav() {
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -108,7 +111,6 @@ function initNav() {
       mobileMenu.classList.toggle('hidden');
     });
 
-    // Close mobile menu on clicking any link
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
@@ -116,25 +118,72 @@ function initNav() {
     });
   }
 
-  // Active link highlighting on scroll
+  // Active pill link highlighting on scroll
   const sections = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', () => {
+  const updateActiveNav = () => {
     const scrollY = window.pageYOffset;
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
+      const sectionTop = current.offsetTop - 150;
       const sectionId = current.getAttribute('id');
-      const targetLink = document.querySelector(`.nav-link[href*="#${sectionId}"]`);
-      
-      if (targetLink) {
+      const targetLinks = document.querySelectorAll(`.nav-link[href="#${sectionId}"]`);
+
+      targetLinks.forEach(targetLink => {
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          targetLink.classList.add('text-blue-600', 'dark:text-blue-400', 'font-semibold');
+          targetLink.classList.add('nav-pill-active', 'font-semibold');
         } else {
-          targetLink.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-semibold');
+          targetLink.classList.remove('nav-pill-active', 'font-semibold');
         }
+      });
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+}
+
+function initScrollProgress() {
+  const progressBar = document.getElementById('scroll-progress');
+  if (!progressBar) return;
+
+  const updateProgress = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    progressBar.style.width = `${pct}%`;
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.reveal-up');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       }
     });
-  });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => observer.observe(el));
+}
+
+function initSpotlightCards() {
+  document.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.bento-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  }, { passive: true });
 }
 
 /* =========================================================================
@@ -144,11 +193,9 @@ function renderPersonal() {
   const p = PORTFOLIO_DATA.personal;
   if (!p) return;
 
-  // Header Title & Logo
   const logoName = document.getElementById('logo-name');
   if (logoName) logoName.textContent = p.name;
 
-  // Hero Section Elements
   const heroName = document.getElementById('hero-name');
   const heroTitle = document.getElementById('hero-title');
   const heroAffiliation = document.getElementById('hero-affiliation');
@@ -156,8 +203,20 @@ function renderPersonal() {
   const heroBio = document.getElementById('hero-bio');
   const heroAvatar = document.getElementById('hero-avatar');
   const heroSocials = document.getElementById('hero-social-links');
+  const contactSocials = document.getElementById('contact-social-links');
+  const scholarLink = document.getElementById('scholar-profile-link');
 
-  if (heroName) heroName.textContent = p.name;
+  // Render editorial serif styling on the surname
+  if (heroName && p.name) {
+    const parts = p.name.trim().split(/\s+/);
+    if (parts.length > 1) {
+      const last = parts.pop();
+      heroName.innerHTML = `${parts.join(' ')} <span class="font-editorial italic font-normal gradient-text text-[1.12em]">${last}</span>`;
+    } else {
+      heroName.textContent = p.name;
+    }
+  }
+
   if (heroTitle) heroTitle.textContent = p.title;
   if (heroAffiliation) heroAffiliation.textContent = `${p.affiliation} • ${p.institution}`;
   if (heroLocation) heroLocation.textContent = p.location;
@@ -167,31 +226,41 @@ function renderPersonal() {
     heroAvatar.alt = p.name;
   }
 
-  // Render Social Links
-  if (heroSocials && p.socialLinks) {
-    heroSocials.innerHTML = p.socialLinks.map(link => `
-      <a href="${link.url}" target="_blank" rel="noopener noreferrer" 
-         class="p-2.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:hover:text-blue-400 transition-all shadow-sm hover:scale-110 flex items-center justify-center"
+  // Render Social Links (Hero + Contact Card)
+  if (p.socialLinks) {
+    const socialMarkup = p.socialLinks.map(link => `
+      <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+         class="group inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 dark:bg-white/[0.06] hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-200 border border-slate-200/90 dark:border-white/10 hover:border-indigo-400/40 transition-all hover:-translate-y-0.5 text-xs font-medium backdrop-blur-md"
          title="${link.name}">
-        <i data-lucide="${link.icon}" class="w-5 h-5"></i>
+        <i data-lucide="${link.icon}" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">${link.name}</span>
       </a>
     `).join('');
+
+    if (heroSocials) heroSocials.innerHTML = socialMarkup;
+    if (contactSocials) contactSocials.innerHTML = socialMarkup;
+
+    // Wire Google Scholar CTA in Publications section to user's actual Scholar URL
+    const scholarEntry = p.socialLinks.find(l => l.name.toLowerCase().includes('scholar'));
+    if (scholarLink && scholarEntry && scholarEntry.url) {
+      scholarLink.href = scholarEntry.url;
+    }
   }
 
   // About Long Narrative
   const aboutTextContainer = document.getElementById('about-text-container');
   if (aboutTextContainer && p.aboutLong) {
-    aboutTextContainer.innerHTML = p.aboutLong.map(paragraph => `
-      <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${paragraph}</p>
+    aboutTextContainer.innerHTML = p.aboutLong.map((paragraph, idx) => `
+      <p class="${idx === 0 ? 'text-slate-800 dark:text-slate-100 font-medium text-base leading-relaxed' : 'text-slate-600 dark:text-slate-300/90 leading-relaxed'}">${paragraph}</p>
     `).join('');
   }
 
-  // Research Interests Tags
+  // Research Interests Pills
   const interestsContainer = document.getElementById('research-interests-container');
   if (interestsContainer && p.researchInterests) {
     interestsContainer.innerHTML = p.researchInterests.map(interest => `
-      <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-500"></i>
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold bg-slate-900/[0.04] dark:bg-white/[0.05] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10 hover:border-indigo-500/40 hover:bg-indigo-500/10 transition-colors">
+        <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400"></span>
         ${interest}
       </span>
     `).join('');
@@ -205,18 +274,18 @@ function renderPersonal() {
 }
 
 /* =========================================================================
-   4. Render Recent News Feed
+   4. Render Recent News & Highlights
    ========================================================================= */
 function renderNews() {
   const container = document.getElementById('news-container');
   if (!container || !PORTFOLIO_DATA.news) return;
 
   container.innerHTML = PORTFOLIO_DATA.news.map(item => `
-    <div class="flex items-start gap-4 p-4 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow transition-shadow">
-      <span class="shrink-0 px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300">
+    <div class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-900/[0.025] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.07] hover:border-indigo-500/35 transition-all">
+      <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
         ${item.date}
       </span>
-      <p class="text-sm text-slate-700 dark:text-slate-300 leading-snug">${item.text}</p>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.text}</p>
     </div>
   `).join('');
 }
@@ -227,6 +296,20 @@ function renderNews() {
 let currentPublicationType = "All";
 let currentSearchQuery = "";
 
+function getBadgeStyle(type) {
+  const t = (type || '').toLowerCase();
+  if (t === 'journal') {
+    return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25';
+  }
+  if (t === 'conference') {
+    return 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25';
+  }
+  if (t === 'preprint') {
+    return 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25';
+  }
+  return 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25';
+}
+
 function renderPublications() {
   const listContainer = document.getElementById('publications-list');
   const countBadge = document.getElementById('publications-count');
@@ -234,9 +317,9 @@ function renderPublications() {
 
   const filtered = PORTFOLIO_DATA.publications.filter(pub => {
     const matchesType = currentPublicationType === "All" || pub.type.toLowerCase() === currentPublicationType.toLowerCase();
-    
+
     const query = currentSearchQuery.toLowerCase().trim();
-    const matchesSearch = !query || 
+    const matchesSearch = !query ||
       pub.title.toLowerCase().includes(query) ||
       pub.venue.toLowerCase().includes(query) ||
       pub.year.toString().includes(query) ||
@@ -251,10 +334,10 @@ function renderPublications() {
 
   if (filtered.length === 0) {
     listContainer.innerHTML = `
-      <div class="text-center py-12 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-        <i data-lucide="file-search" class="w-12 h-12 mx-auto text-slate-400 mb-3"></i>
-        <h4 class="text-lg font-medium text-slate-700 dark:text-slate-200">No publications found</h4>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try adjusting your search query or category filter.</p>
+      <div class="bento-card rounded-3xl text-center py-14 px-6">
+        <i data-lucide="file-search" class="w-10 h-10 mx-auto text-slate-400 mb-3"></i>
+        <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">No matching papers</h4>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Try a different keyword or switch back to All.</p>
       </div>
     `;
     if (window.lucide) window.lucide.createIcons();
@@ -262,91 +345,82 @@ function renderPublications() {
   }
 
   listContainer.innerHTML = filtered.map(pub => {
-    // Highlight author's name in author list
-    const myName = PORTFOLIO_DATA.personal.name.toLowerCase();
+    const myName = (PORTFOLIO_DATA.personal.name || '').toLowerCase();
     const formattedAuthors = pub.authors.map(author => {
-      if (author.toLowerCase().includes(myName) || myName.includes(author.toLowerCase())) {
-        return `<strong class="text-blue-600 dark:text-blue-400 font-semibold underline decoration-blue-300 dark:decoration-blue-700 underline-offset-4">${author}</strong>`;
+      if (myName && (author.toLowerCase().includes(myName) || myName.includes(author.toLowerCase()))) {
+        return `<strong class="text-indigo-600 dark:text-indigo-300 font-semibold">${author}</strong>`;
       }
       return author;
     }).join(', ');
 
+    const badgeStyle = getBadgeStyle(pub.type);
+
     return `
-      <article class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
-        <!-- Badges & Year -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+      <article class="bento-card rounded-3xl p-6 sm:p-7 group">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${badgeStyle}">
               ${pub.type}
             </span>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
-              <i data-lucide="calendar" class="w-3.5 h-3.5 inline-block mr-1"></i>${pub.year}
+            <span class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
+              ${pub.year}
             </span>
           </div>
           ${pub.doi ? `
-            <a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1">
-              <span>DOI</span> <i data-lucide="external-link" class="w-3 h-3"></i>
+            <a href="${pub.doi}" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-[11px] text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors inline-flex items-center gap-1">
+              <span>DOI</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           ` : ''}
         </div>
 
-        <!-- Title -->
-        <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-950 dark:text-white leading-snug mb-2.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
           ${pub.title}
         </h3>
 
-        <!-- Authors -->
-        <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-2">
           ${formattedAuthors}
         </p>
 
-        <!-- Venue / Journal -->
-        <p class="text-xs md:text-sm italic font-medium text-slate-500 dark:text-slate-400 mb-4">
-          <i data-lucide="book-open" class="w-3.5 h-3.5 inline-block mr-1"></i>${pub.venue}
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-500/80 shrink-0"></i>
+          <span class="italic">${pub.venue}</span>
         </p>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700/60">
-          <!-- Abstract Toggle Button -->
-          <button onclick="toggleAbstract('${pub.id}')" 
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+        <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200/70 dark:border-white/[0.08]">
+          <button onclick="toggleAbstract('${pub.id}')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] hover:bg-slate-900/10 dark:hover:bg-white/12 transition-colors cursor-pointer">
             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
             <span>Abstract</span>
             <i id="abstract-icon-${pub.id}" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
           </button>
 
-          <!-- PDF Download / View -->
           ${pub.pdfUrl ? `
             <a href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition-colors">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>PDF</span>
             </a>
           ` : ''}
 
-          <!-- Code / GitHub link if present -->
           ${pub.codeUrl ? `
             <a href="${pub.codeUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
-              <i data-lucide="code" class="w-3.5 h-3.5"></i>
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] hover:bg-slate-900/10 dark:hover:bg-white/12 transition-colors">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
               <span>Code</span>
             </a>
           ` : ''}
 
-          <!-- BibTeX Copy Button -->
-          <button onclick="copyBibtex('${pub.id}')" 
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors ml-auto">
+          <button onclick="copyBibtex('${pub.id}')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-colors sm:ml-auto cursor-pointer">
             <i data-lucide="quote" class="w-3.5 h-3.5"></i>
-            <span>BibTeX</span>
+            <span>Copy BibTeX</span>
           </button>
         </div>
 
-        <!-- Abstract Accordion Drawer -->
         <div id="abstract-${pub.id}" class="abstract-drawer mt-3">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            <h5 class="font-bold text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-1.5">
-              <i data-lucide="align-left" class="w-3.5 h-3.5 text-blue-500"></i> Abstract
-            </h5>
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/[0.03] dark:bg-black/30 border border-slate-200/80 dark:border-white/10 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <h5 class="font-mono text-[11px] uppercase tracking-wider font-semibold text-indigo-600 dark:text-indigo-400 mb-2">Abstract</h5>
             <p>${pub.abstract}</p>
           </div>
         </div>
@@ -361,14 +435,17 @@ function initPublicationFilters() {
   const filterBtns = document.querySelectorAll('.pub-filter-btn');
   const searchInput = document.getElementById('pub-search-input');
 
+  const activeClasses = ['bg-slate-950', 'text-white', 'dark:bg-white', 'dark:text-slate-950', 'shadow-sm'];
+  const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-900/5', 'dark:hover:bg-white/10'];
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
-        b.classList.remove('bg-blue-600', 'text-white', 'shadow');
-        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        b.classList.remove(...activeClasses);
+        b.classList.add(...inactiveClasses);
       });
-      btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-      btn.classList.add('bg-blue-600', 'text-white', 'shadow');
+      btn.classList.remove(...inactiveClasses);
+      btn.classList.add(...activeClasses);
 
       currentPublicationType = btn.getAttribute('data-type') || "All";
       renderPublications();
@@ -383,7 +460,6 @@ function initPublicationFilters() {
   }
 }
 
-// Global functions for inline HTML event handlers
 window.toggleAbstract = function(id) {
   const drawer = document.getElementById(`abstract-${id}`);
   const icon = document.getElementById(`abstract-icon-${id}`);
@@ -399,16 +475,23 @@ window.toggleAbstract = function(id) {
   }
 };
 
+function showPromptFallback(text) {
+  window.prompt("Copy BibTeX citation:", text);
+}
+
 window.copyBibtex = function(id) {
   const pub = PORTFOLIO_DATA.publications.find(p => p.id === id);
   if (!pub || !pub.bibtex) return;
 
-  navigator.clipboard.writeText(pub.bibtex).then(() => {
-    showToast("BibTeX citation copied to clipboard!", "success");
-  }).catch(() => {
-    // Fallback prompt if clipboard API is blocked
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pub.bibtex).then(() => {
+      showToast("BibTeX citation copied to clipboard!", "success");
+    }).catch(() => {
+      showPromptFallback(pub.bibtex);
+    });
+  } else {
     showPromptFallback(pub.bibtex);
-  });
+  }
 };
 
 /* =========================================================================
@@ -418,51 +501,65 @@ function renderResume() {
   const r = PORTFOLIO_DATA.resume;
   if (!r) return;
 
-  // Education Timeline
-  const eduContainer = document.getElementById('resume-education-list');
-  if (eduContainer && r.education) {
-    eduContainer.innerHTML = r.education.map(item => `
-      <div class="relative pl-6 pb-6 border-l-2 border-blue-500 last:border-transparent last:pb-0">
-        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-500"></div>
-        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white">${item.degree}</h4>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">${item.period}</span>
-        </div>
-        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">${item.institution} • ${item.location}</p>
-        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">${item.description}</p>
-      </div>
-    `).join('');
-  }
-
   // Experience Timeline
   const expContainer = document.getElementById('resume-experience-list');
   if (expContainer && r.experience) {
     expContainer.innerHTML = r.experience.map(item => `
-      <div class="relative pl-6 pb-6 border-l-2 border-blue-500 last:border-transparent last:pb-0">
-        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-500"></div>
-        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-          <h4 class="text-base font-bold text-slate-900 dark:text-white">${item.role}</h4>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">${item.period}</span>
+      <div class="relative pl-8">
+        <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 dark:ring-indigo-500/25"></div>
+        <div class="bento-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+            <h4 class="text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0">
+              ${item.period}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-300/90 mb-3">${item.company} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">
+            ${item.highlights.map(hl => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
+                <span>${hl}</span>
+              </li>
+            `).join('')}
+          </ul>
         </div>
-        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">${item.company} • ${item.location}</p>
-        <ul class="list-disc list-outside ml-4 space-y-1 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-          ${item.highlights.map(hl => `<li>${hl}</li>`).join('')}
-        </ul>
       </div>
     `).join('');
   }
 
-  // Skills Grouping
+  // Education Timeline
+  const eduContainer = document.getElementById('resume-education-list');
+  if (eduContainer && r.education) {
+    eduContainer.innerHTML = r.education.map(item => `
+      <div class="relative pl-8">
+        <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20 dark:ring-violet-500/25"></div>
+        <div class="bento-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+            <h4 class="text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 shrink-0">
+              ${item.period}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-violet-600 dark:text-violet-300/90 mb-2">${item.institution} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">${item.description}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Skills Matrix
   const skillsContainer = document.getElementById('resume-skills-container');
   if (skillsContainer && r.skills) {
     skillsContainer.innerHTML = r.skills.map(group => `
-      <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-        <h5 class="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-3 flex items-center gap-2">
-          <i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i> ${group.category}
+      <div class="bento-card rounded-3xl p-5">
+        <h5 class="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 uppercase tracking-widest mb-3.5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          ${group.category}
         </h5>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-1.5">
           ${group.items.map(skill => `
-            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 shadow-2xs">
+            <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-900/[0.04] dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-indigo-400/50 hover:text-indigo-600 dark:hover:text-indigo-200 transition-colors">
               ${skill}
             </span>
           `).join('')}
@@ -475,17 +572,17 @@ function renderResume() {
   const awardsContainer = document.getElementById('resume-awards-container');
   if (awardsContainer && r.awards) {
     awardsContainer.innerHTML = r.awards.map(award => `
-      <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-        <div class="p-2 rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 shrink-0">
-          <i data-lucide="award" class="w-5 h-5"></i>
+      <div class="bento-card rounded-2xl p-4 flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="award" class="w-4 h-4"></i>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h5 class="text-sm font-bold text-slate-900 dark:text-white">${award.title}</h5>
-            <span class="text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium">${award.year}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h5 class="text-sm font-bold text-slate-950 dark:text-white leading-snug">${award.title}</h5>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">${award.year}</span>
           </div>
-          <p class="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-0.5">${award.issuer}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${award.detail}</p>
+          <p class="text-xs font-medium text-indigo-600 dark:text-indigo-300 mt-0.5">${award.issuer}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${award.detail}</p>
         </div>
       </div>
     `).join('');
@@ -493,7 +590,7 @@ function renderResume() {
 }
 
 /* =========================================================================
-   7. Render Photo Gallery & Lightbox Viewer
+   7. Render Photo Gallery & Cinematic Lightbox Viewer
    ========================================================================= */
 let currentGalleryCategory = "All";
 let activePhotoIndex = 0;
@@ -505,33 +602,38 @@ function renderGallery() {
   const catContainer = document.getElementById('gallery-categories');
   if (!grid || !g) return;
 
-  // Render Category Filter Buttons
   if (catContainer && g.categories) {
     catContainer.innerHTML = g.categories.map(cat => `
-      <button class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-        cat === currentGalleryCategory 
-          ? 'bg-blue-600 text-white shadow' 
-          : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+      <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+        cat === currentGalleryCategory
+          ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-sm'
+          : 'bg-white/75 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10'
       }" data-cat="${cat}">
         ${cat}
       </button>
     `).join('');
   }
 
-  // Filter Photos
   visiblePhotos = g.photos.filter(p => currentGalleryCategory === "All" || p.category === currentGalleryCategory);
 
   grid.innerHTML = visiblePhotos.map((photo, index) => `
-    <div class="group relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+    <div class="group relative rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-white/10 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5"
          onclick="openLightbox(${index})">
-      <div class="aspect-4/3 overflow-hidden bg-slate-900">
-        <img src="${photo.src}" alt="${photo.title}" 
-             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      <div class="aspect-[4/3] overflow-hidden bg-slate-950">
+        <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
       </div>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-        <span class="text-xs font-semibold uppercase tracking-wider text-blue-300">${photo.category} • ${photo.date}</span>
-        <h4 class="text-base font-bold leading-tight mt-1">${photo.title}</h4>
-        <p class="text-xs text-slate-300 line-clamp-2 mt-1">${photo.caption}</p>
+
+      <!-- Top-right expand affordance -->
+      <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+      </div>
+
+      <!-- Persistent subtle bottom vignette with richer hover reveal -->
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-5 pt-14 text-white transition-all duration-300">
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-indigo-300">${photo.category} · ${photo.date}</span>
+        <h4 class="text-sm sm:text-base font-bold leading-snug mt-0.5">${photo.title}</h4>
+        ${photo.caption ? `<p class="text-xs text-slate-300 line-clamp-2 mt-1 opacity-80 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
       </div>
     </div>
   `).join('');
@@ -560,7 +662,6 @@ function initLightbox() {
 
   if (!overlay) return;
 
-  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (!overlay.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
@@ -572,7 +673,6 @@ function initLightbox() {
   if (prevBtn) prevBtn.addEventListener('click', () => navigateLightbox(-1));
   if (nextBtn) nextBtn.addEventListener('click', () => navigateLightbox(1));
 
-  // Click outside image to close
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeLightbox();
   });
@@ -585,7 +685,7 @@ window.openLightbox = function(index) {
   activePhotoIndex = index;
   updateLightboxContent();
   overlay.classList.add('active');
-  document.body.style.overflow = 'hidden'; // Prevent background scrolling
+  document.body.style.overflow = 'hidden';
 };
 
 function closeLightbox() {
@@ -613,36 +713,46 @@ function updateLightboxContent() {
 
   if (img) img.src = photo.src;
   if (title) title.textContent = photo.title;
-  if (caption) caption.textContent = photo.caption;
-  if (meta) meta.textContent = `${photo.category} • ${photo.date}`;
+  if (caption) caption.textContent = photo.caption || '';
+  if (meta) meta.textContent = `${photo.category} · ${photo.date}`;
   if (counter) counter.textContent = `${activePhotoIndex + 1} / ${visiblePhotos.length}`;
 }
 
 /* =========================================================================
-   8. Contact Form & Details
+   8. Contact Form & Quick Copy Utility
    ========================================================================= */
 function renderContact() {
   const c = PORTFOLIO_DATA.contact;
   const p = PORTFOLIO_DATA.personal;
   if (!c) return;
 
-  const heading = document.getElementById('contact-heading');
   const subheading = document.getElementById('contact-subheading');
   const officeEl = document.getElementById('contact-office');
   const officeHoursEl = document.getElementById('contact-office-hours');
   const emailEl = document.getElementById('contact-email');
   const addressEl = document.getElementById('contact-address');
 
-  if (heading) heading.textContent = c.heading;
   if (subheading) subheading.textContent = c.subheading;
   if (officeEl) officeEl.textContent = c.office;
   if (officeHoursEl) officeHoursEl.textContent = c.officeHours;
-  if (emailEl) {
+  if (emailEl && p) {
     emailEl.textContent = p.email;
     emailEl.href = `mailto:${p.email}`;
   }
   if (addressEl) addressEl.textContent = c.address;
 }
+
+window.copyContactEmail = function() {
+  const email = PORTFOLIO_DATA.personal && PORTFOLIO_DATA.personal.email;
+  if (!email) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => {
+      showToast(`Copied ${email} to clipboard!`, "success");
+    });
+  } else {
+    window.prompt("Copy email address:", email);
+  }
+};
 
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -655,7 +765,6 @@ function initContactForm() {
     const subject = document.getElementById('form-subject').value;
     const message = document.getElementById('form-message').value;
 
-    // Trigger user's default email client pre-filled with the message
     const targetEmail = PORTFOLIO_DATA.personal.email;
     const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(`[Website Contact] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${message}`)}`;
 
@@ -678,20 +787,17 @@ function showToast(message, type = "success") {
 
   const toast = document.createElement('div');
   const isDark = document.documentElement.classList.contains('dark');
-  
-  let bgClasses = isDark ? 'bg-slate-800 text-slate-100 border border-slate-700' : 'bg-white text-slate-800 border border-slate-200';
-  let iconName = 'check-circle-2';
-  let iconColor = 'text-emerald-500';
 
-  if (type === 'info') {
-    iconName = 'info';
-    iconColor = 'text-blue-500';
-  }
+  const bgClasses = isDark
+    ? 'bg-[#0f111a]/90 text-slate-100 border border-white/15'
+    : 'bg-white/95 text-slate-900 border border-slate-200';
+  const iconName = type === 'info' ? 'info' : 'check-circle-2';
+  const iconColor = type === 'info' ? 'text-indigo-400' : 'text-emerald-400';
 
   toast.className = `toast ${bgClasses}`;
   toast.innerHTML = `
     <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
-    <span class="text-sm font-medium">${message}</span>
+    <span class="text-xs sm:text-sm font-medium">${message}</span>
   `;
 
   container.appendChild(toast);
@@ -700,5 +806,5 @@ function showToast(message, type = "success") {
   setTimeout(() => {
     toast.classList.add('hiding');
     setTimeout(() => toast.remove(), 300);
-  }, 3500);
+  }, 3200);
 }
