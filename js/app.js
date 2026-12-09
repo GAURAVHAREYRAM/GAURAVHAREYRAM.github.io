@@ -10,66 +10,66 @@
 const COLOR_THEMES = {
   indigo: {
     card: 'accent-indigo',
-    iconBox: 'bg-indigo-500/15 border-indigo-500/25 text-indigo-600 dark:text-indigo-300',
-    pill: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border-indigo-500/25',
-    issuer: 'text-indigo-600 dark:text-indigo-300',
-    dot: 'bg-indigo-500'
+    iconBox: 'bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-300',
+    pill: 'bg-blue-500/10 text-blue-800 dark:text-blue-200 border-blue-500/20',
+    issuer: 'text-blue-700/90 dark:text-blue-300',
+    dot: 'bg-blue-500/80'
   },
   amber: {
     card: 'accent-amber',
-    iconBox: 'bg-amber-500/15 border-amber-500/25 text-amber-600 dark:text-amber-300',
-    pill: 'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/25',
-    issuer: 'text-amber-600 dark:text-amber-300',
-    dot: 'bg-amber-500'
+    iconBox: 'bg-amber-600/10 border-amber-600/20 text-amber-800 dark:text-amber-300',
+    pill: 'bg-amber-600/10 text-amber-900 dark:text-amber-200 border-amber-600/20',
+    issuer: 'text-amber-800/90 dark:text-amber-300',
+    dot: 'bg-amber-600/80'
   },
   rose: {
     card: 'accent-rose',
-    iconBox: 'bg-rose-500/15 border-rose-500/25 text-rose-600 dark:text-rose-300',
-    pill: 'bg-rose-500/15 text-rose-700 dark:text-rose-200 border-rose-500/25',
-    issuer: 'text-rose-600 dark:text-rose-300',
-    dot: 'bg-rose-500'
+    iconBox: 'bg-rose-600/10 border-rose-600/20 text-rose-700 dark:text-rose-300',
+    pill: 'bg-rose-600/10 text-rose-800 dark:text-rose-200 border-rose-600/20',
+    issuer: 'text-rose-700/90 dark:text-rose-300',
+    dot: 'bg-rose-500/80'
   },
   emerald: {
     card: 'accent-emerald',
-    iconBox: 'bg-emerald-500/15 border-emerald-500/25 text-emerald-600 dark:text-emerald-300',
-    pill: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border-emerald-500/25',
-    issuer: 'text-emerald-600 dark:text-emerald-300',
-    dot: 'bg-emerald-500'
+    iconBox: 'bg-emerald-600/10 border-emerald-600/20 text-emerald-700 dark:text-emerald-300',
+    pill: 'bg-emerald-600/10 text-emerald-800 dark:text-emerald-200 border-emerald-600/20',
+    issuer: 'text-emerald-700/90 dark:text-emerald-300',
+    dot: 'bg-emerald-600/80'
   },
   violet: {
     card: 'accent-violet',
-    iconBox: 'bg-violet-500/15 border-violet-500/25 text-violet-600 dark:text-violet-300',
-    pill: 'bg-violet-500/15 text-violet-700 dark:text-violet-200 border-violet-500/25',
-    issuer: 'text-violet-600 dark:text-violet-300',
-    dot: 'bg-violet-500'
+    iconBox: 'bg-violet-600/10 border-violet-600/20 text-violet-700 dark:text-violet-300',
+    pill: 'bg-violet-600/10 text-violet-800 dark:text-violet-200 border-violet-600/20',
+    issuer: 'text-violet-700/90 dark:text-violet-300',
+    dot: 'bg-violet-500/80'
   },
   cyan: {
     card: 'accent-cyan',
-    iconBox: 'bg-cyan-500/15 border-cyan-500/25 text-cyan-600 dark:text-cyan-300',
-    pill: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-200 border-cyan-500/25',
-    issuer: 'text-cyan-600 dark:text-cyan-300',
-    dot: 'bg-cyan-500'
+    iconBox: 'bg-sky-600/10 border-sky-600/20 text-sky-700 dark:text-sky-300',
+    pill: 'bg-sky-600/10 text-sky-800 dark:text-sky-200 border-sky-600/20',
+    issuer: 'text-sky-700/90 dark:text-sky-300',
+    dot: 'bg-sky-600/80'
   },
   fuchsia: {
     card: 'accent-fuchsia',
-    iconBox: 'bg-fuchsia-500/15 border-fuchsia-500/25 text-fuchsia-600 dark:text-fuchsia-300',
-    pill: 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-200 border-fuchsia-500/25',
-    issuer: 'text-fuchsia-600 dark:text-fuchsia-300',
-    dot: 'bg-fuchsia-500'
+    iconBox: 'bg-pink-700/10 border-pink-700/20 text-pink-800 dark:text-pink-300',
+    pill: 'bg-pink-700/10 text-pink-900 dark:text-pink-200 border-pink-700/20',
+    issuer: 'text-pink-800/90 dark:text-pink-300',
+    dot: 'bg-pink-600/80'
   },
   orange: {
     card: 'accent-orange',
-    iconBox: 'bg-orange-500/15 border-orange-500/25 text-orange-600 dark:text-orange-300',
-    pill: 'bg-orange-500/15 text-orange-800 dark:text-orange-200 border-orange-500/25',
-    issuer: 'text-orange-600 dark:text-orange-300',
-    dot: 'bg-orange-500'
+    iconBox: 'bg-orange-600/10 border-orange-600/20 text-orange-800 dark:text-orange-300',
+    pill: 'bg-orange-600/10 text-orange-900 dark:text-orange-200 border-orange-600/20',
+    issuer: 'text-orange-800/90 dark:text-orange-300',
+    dot: 'bg-orange-500/80'
   },
   teal: {
     card: 'accent-teal',
-    iconBox: 'bg-teal-500/15 border-teal-500/25 text-teal-600 dark:text-teal-300',
-    pill: 'bg-teal-500/15 text-teal-800 dark:text-teal-200 border-teal-500/25',
-    issuer: 'text-teal-600 dark:text-teal-300',
-    dot: 'bg-teal-500'
+    iconBox: 'bg-teal-600/10 border-teal-600/20 text-teal-700 dark:text-teal-300',
+    pill: 'bg-teal-600/10 text-teal-800 dark:text-teal-200 border-teal-600/20',
+    issuer: 'text-teal-700/90 dark:text-teal-300',
+    dot: 'bg-teal-600/80'
   }
 };
 
@@ -313,18 +313,9 @@ function renderPersonal() {
   }
 
   if (p.socialLinks) {
-    const socialPillStyles = [
-      'bg-indigo-500/12 hover:bg-indigo-500/22 text-indigo-700 dark:text-indigo-200 border-indigo-500/25',
-      'bg-violet-500/12 hover:bg-violet-500/22 text-violet-700 dark:text-violet-200 border-violet-500/25',
-      'bg-cyan-500/12 hover:bg-cyan-500/22 text-cyan-700 dark:text-cyan-200 border-cyan-500/25',
-      'bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-200 border-emerald-500/25',
-      'bg-amber-500/12 hover:bg-amber-500/22 text-amber-800 dark:text-amber-200 border-amber-500/25',
-      'bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-200 border-rose-500/25'
-    ];
-
-    const socialMarkup = p.socialLinks.map((link, idx) => `
+    const socialMarkup = p.socialLinks.map(link => `
       <a href="${link.url}" ${link.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer"'}
-         class="group inline-flex items-center justify-center gap-2 min-w-[2.5rem] h-10 px-3.5 rounded-full border transition-all hover:-translate-y-0.5 text-xs font-semibold backdrop-blur-md shadow-xs ${socialPillStyles[idx % socialPillStyles.length]}"
+         class="group inline-flex items-center justify-center gap-2 min-w-[2.5rem] h-10 px-3.5 rounded-full bg-white/90 dark:bg-white/[0.06] hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 text-zinc-700 dark:text-zinc-200 border border-zinc-200/90 dark:border-white/10 transition-all hover:-translate-y-0.5 text-xs font-medium backdrop-blur-md shadow-xs"
          title="${link.name}" aria-label="${link.name}">
         ${renderSocialIcon(link.icon)}
         <span class="hidden sm:inline">${link.name}</span>
@@ -343,24 +334,16 @@ function renderPersonal() {
   const aboutTextContainer = document.getElementById('about-text-container');
   if (aboutTextContainer && p.aboutLong) {
     aboutTextContainer.innerHTML = p.aboutLong.map((paragraph, idx) => `
-      <p class="${idx === 0 ? 'text-slate-900 dark:text-slate-100 font-medium text-base leading-relaxed' : 'text-slate-600 dark:text-slate-300/90 leading-relaxed'}">${paragraph}</p>
+      <p class="${idx === 0 ? 'text-zinc-900 dark:text-zinc-100 font-medium text-base leading-relaxed' : 'text-zinc-600 dark:text-zinc-300/90 leading-relaxed'}">${paragraph}</p>
     `).join('');
   }
 
   const interestsContainer = document.getElementById('research-interests-container');
   if (interestsContainer && p.researchInterests) {
-    const interestPillThemes = [
-      'bg-indigo-500/12 text-indigo-800 dark:text-indigo-200 border-indigo-500/25',
-      'bg-fuchsia-500/12 text-fuchsia-800 dark:text-fuchsia-200 border-fuchsia-500/25',
-      'bg-cyan-500/12 text-cyan-800 dark:text-cyan-200 border-cyan-500/25',
-      'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-500/25',
-      'bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-500/25',
-      'bg-rose-500/12 text-rose-800 dark:text-rose-200 border-rose-500/25'
-    ];
-    const dotColors = ['bg-indigo-500', 'bg-fuchsia-500', 'bg-cyan-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
+    const dotColors = ['bg-sky-600/80', 'bg-emerald-600/80', 'bg-amber-600/80', 'bg-violet-600/80', 'bg-rose-500/80', 'bg-teal-600/80'];
     interestsContainer.innerHTML = p.researchInterests.map((interest, idx) => `
-      <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition-transform hover:-translate-y-0.5 ${interestPillThemes[idx % interestPillThemes.length]}">
-        <span class="w-2 h-2 rounded-full ${dotColors[idx % dotColors.length]}"></span>
+      <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-medium bg-white/85 dark:bg-white/[0.06] text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-white/10 transition-transform hover:-translate-y-0.5">
+        <span class="w-1.5 h-1.5 rounded-full ${dotColors[idx % dotColors.length]}"></span>
         ${interest}
       </span>
     `).join('');
@@ -428,11 +411,11 @@ function renderNews() {
   container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => {
     const theme = getColorTheme(newsPalette[idx % newsPalette.length], idx);
     return `
-      <div class="color-card ${theme.card} flex items-start gap-3.5 p-4 rounded-2xl">
+      <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-zinc-900/[0.025] dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07] hover:border-zinc-300 dark:hover:border-white/15 transition-colors">
         <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
           ${item.date}
         </span>
-        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${item.text}</p>
+        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${item.text}</p>
       </div>
     `;
   }).join('');
@@ -502,17 +485,9 @@ function renderPublications() {
     }).join(', ');
 
     const badgeStyle = getBadgeStyle(pub.type);
-    const pubTypeLower = (pub.type || '').toLowerCase();
-    const pubCardColor = pubTypeLower === 'journal'
-      ? 'accent-emerald'
-      : pubTypeLower === 'conference'
-        ? 'accent-indigo'
-        : pubTypeLower === 'preprint'
-          ? 'accent-amber'
-          : 'accent-fuchsia';
 
     return `
-      <article class="color-card ${pubCardColor} rounded-3xl p-6 sm:p-7 group">
+      <article class="bento-card rounded-3xl p-6 sm:p-7 group">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2.5">
             <span class="font-mono px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${badgeStyle}">
@@ -657,7 +632,7 @@ function renderResume() {
   const r = PORTFOLIO_DATA.resume;
   if (!r) return;
 
-  // Experience Timeline (Color-Coded Modern Cards)
+  // Experience Timeline (Calm Satin Cards with Soft Mineral Dots)
   const expContainer = document.getElementById('resume-experience-list');
   const expPalette = ['indigo', 'cyan', 'emerald', 'violet'];
   if (expContainer && r.experience) {
@@ -665,19 +640,19 @@ function renderResume() {
       const theme = getColorTheme(expPalette[idx % expPalette.length], idx);
       return `
         <div class="relative pl-8">
-          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/40 dark:ring-white/15"></div>
-          <div class="color-card ${theme.card} rounded-3xl p-5 sm:p-6">
+          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
+          <div class="bento-card rounded-3xl p-5 sm:p-6">
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-              <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
+              <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.role}</h4>
               <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
                 ${item.period}
               </span>
             </div>
-            <p class="text-xs sm:text-sm font-semibold ${theme.issuer} mb-3">${item.company} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200/90 leading-relaxed">
+            <p class="text-xs sm:text-sm font-medium ${theme.issuer} mb-3">${item.company} · <span class="text-zinc-500 dark:text-zinc-400 font-normal">${item.location}</span></p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300/90 leading-relaxed">
               ${item.highlights.map(hl => `
                 <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full ${theme.dot} mt-2 shrink-0"></span>
+                  <span class="w-1.5 h-1.5 rounded-full ${theme.dot} mt-2 shrink-0 opacity-75"></span>
                   <span>${hl}</span>
                 </li>
               `).join('')}
@@ -688,7 +663,7 @@ function renderResume() {
     }).join('');
   }
 
-  // Education Timeline (Color-Coded Modern Cards)
+  // Education Timeline (Calm Satin Cards with Soft Mineral Dots)
   const eduContainer = document.getElementById('resume-education-list');
   const eduPalette = ['violet', 'amber', 'rose'];
   if (eduContainer && r.education) {
@@ -696,16 +671,16 @@ function renderResume() {
       const theme = getColorTheme(eduPalette[idx % eduPalette.length], idx);
       return `
         <div class="relative pl-8">
-          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/40 dark:ring-white/15"></div>
-          <div class="color-card ${theme.card} rounded-3xl p-5 sm:p-6">
+          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
+          <div class="bento-card rounded-3xl p-5 sm:p-6">
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-              <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
+              <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.degree}</h4>
               <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
                 ${item.period}
               </span>
             </div>
-            <p class="text-xs sm:text-sm font-semibold ${theme.issuer} mb-2">${item.institution} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
-            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200/90 leading-relaxed">${item.description}</p>
+            <p class="text-xs sm:text-sm font-medium ${theme.issuer} mb-2">${item.institution} · <span class="text-zinc-500 dark:text-zinc-400 font-normal">${item.location}</span></p>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300/90 leading-relaxed">${item.description}</p>
           </div>
         </div>
       `;
