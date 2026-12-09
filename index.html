@@ -32,7 +32,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261209-v7" />
+  <link rel="stylesheet" href="css/style.css?v=20261209-v8" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -778,11 +778,18 @@
     </div>
   </div>
 
+  <!-- Interactive Scroll-Driven Mood Indicator Pill -->
+  <button id="scroll-mood-pill" type="button" onclick="scrollToNextChapter()" title="Click to jump to next section"
+          class="scroll-mood-pill hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-medium text-zinc-700 dark:text-zinc-200 cursor-pointer">
+    <span class="dyn-accent-dot w-2.5 h-2.5 rounded-full shrink-0 transition-colors"></span>
+    <span id="scroll-mood-label" class="font-mono text-[11px] tracking-wide">Glacier · Intro</span>
+  </button>
+
   <!-- Toast Notification Container -->
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261209-v7"></script>
-  <script src="js/app.js?v=20261209-v7"></script>
+  <script src="js/portfolio-data.js?v=20261209-v8"></script>
+  <script src="js/app.js?v=20261209-v8"></script>
 </body>
 </html>

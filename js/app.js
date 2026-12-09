@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Interactive Handlers
   initNav();
   initScrollProgress();
+  initScrollColorMorph();
   initScrollReveal();
   initSpotlightCards();
   initPublicationFilters();
@@ -176,6 +177,7 @@ function initTheme() {
   const toggleTheme = () => {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    if (window.updateScrollColorTheme) window.updateScrollColorTheme();
     if (window.lucide) window.lucide.createIcons();
   };
 
@@ -240,6 +242,149 @@ function initScrollProgress() {
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 }
+
+/* =========================================================================
+   2B. Interactive Scroll-Driven Atmospheric Color Morphing
+   Smoothly interpolates canvas, aurora glows, and accent hues across chapters
+   ========================================================================= */
+const SCROLL_MOODS = [
+  {
+    id: 'hero',
+    label: 'Glacier · Intro',
+    light: { bg: [243, 246, 252], orb1: [125, 168, 232], orb2: [184, 206, 245], accent: [37, 99, 235] },
+    dark:  { bg: [11, 15, 24],    orb1: [44, 92, 178],   orb2: [72, 126, 206],  accent: [96, 165, 250] }
+  },
+  {
+    id: 'about',
+    label: 'Iris · About',
+    light: { bg: [246, 244, 252], orb1: [164, 150, 224], orb2: [208, 194, 242], accent: [98, 86, 196] },
+    dark:  { bg: [15, 13, 25],    orb1: [96, 76, 178],   orb2: [130, 106, 204], accent: [167, 139, 250] }
+  },
+  {
+    id: 'achievements',
+    label: 'Champagne · Honors',
+    light: { bg: [252, 248, 238], orb1: [228, 186, 118], orb2: [244, 214, 164], accent: [176, 118, 36] },
+    dark:  { bg: [21, 17, 12],    orb1: [166, 118, 46],  orb2: [196, 148, 78],  accent: [232, 186, 102] }
+  },
+  {
+    id: 'publications',
+    label: 'Fjord · Research',
+    light: { bg: [240, 249, 249], orb1: [104, 192, 196], orb2: [162, 222, 224], accent: [15, 118, 110] },
+    dark:  { bg: [9, 19, 21],     orb1: [26, 128, 132],  orb2: [52, 158, 162],  accent: [94, 234, 212] }
+  },
+  {
+    id: 'resume',
+    label: 'Terracotta · CV',
+    light: { bg: [252, 244, 244], orb1: [224, 154, 160], orb2: [240, 192, 186], accent: [184, 82, 94] },
+    dark:  { bg: [22, 14, 16],    orb1: [154, 68, 80],   orb2: [186, 98, 108],  accent: [240, 148, 158] }
+  },
+  {
+    id: 'gallery',
+    label: 'Forest Sage · Campus',
+    light: { bg: [241, 249, 243], orb1: [120, 196, 156], orb2: [176, 224, 192], accent: [40, 122, 84] },
+    dark:  { bg: [10, 20, 15],    orb1: [36, 124, 82],   orb2: [68, 158, 114],  accent: [110, 231, 183] }
+  },
+  {
+    id: 'contact',
+    label: 'Twilight · Contact',
+    light: { bg: [243, 246, 251], orb1: [134, 166, 218], orb2: [216, 198, 174], accent: [46, 90, 162] },
+    dark:  { bg: [12, 16, 25],    orb1: [54, 88, 152],   orb2: [132, 112, 86],  accent: [147, 197, 253] }
+  }
+];
+
+let currentMoodIndex = 0;
+
+function lerpRgb(a, b, t) {
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t)
+  ];
+}
+
+function initScrollColorMorph() {
+  let rafId = null;
+  const moodLabel = document.getElementById('scroll-mood-label');
+
+  const applyScrollColors = () => {
+    rafId = null;
+    const isDark = document.documentElement.classList.contains('dark');
+    const modeKey = isDark ? 'dark' : 'light';
+
+    // Collect vertical focal anchors of each mood section
+    const points = SCROLL_MOODS.map((mood, idx) => {
+      const el = document.getElementById(mood.id);
+      const y = el ? el.offsetTop : idx * 900;
+      return { y, mood, idx };
+    });
+
+    const focusY = window.scrollY + window.innerHeight * 0.35;
+
+    let fromIdx = 0;
+    let toIdx = 0;
+    let t = 0;
+
+    if (focusY <= points[0].y) {
+      fromIdx = toIdx = 0;
+      t = 0;
+    } else if (focusY >= points[points.length - 1].y) {
+      fromIdx = toIdx = points.length - 1;
+      t = 0;
+    } else {
+      for (let i = 0; i < points.length - 1; i++) {
+        if (focusY >= points[i].y && focusY <= points[i + 1].y) {
+          fromIdx = i;
+          toIdx = i + 1;
+          const span = Math.max(1, points[i + 1].y - points[i].y);
+          const rawT = Math.min(1, Math.max(0, (focusY - points[i].y) / span));
+          // Smoothstep easing for organic, gallery-like color transitions
+          t = rawT * rawT * (3 - 2 * rawT);
+          break;
+        }
+      }
+    }
+
+    const fromPalette = points[fromIdx].mood[modeKey];
+    const toPalette = points[toIdx].mood[modeKey];
+
+    const bg = lerpRgb(fromPalette.bg, toPalette.bg, t);
+    const orb1 = lerpRgb(fromPalette.orb1, toPalette.orb1, t);
+    const orb2 = lerpRgb(fromPalette.orb2, toPalette.orb2, t);
+    const accent = lerpRgb(fromPalette.accent, toPalette.accent, t);
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--dyn-bg', `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`);
+    rootStyle.setProperty('--dyn-orb-1', `rgb(${orb1[0]}, ${orb1[1]}, ${orb1[2]})`);
+    rootStyle.setProperty('--dyn-orb-2', `rgb(${orb2[0]}, ${orb2[1]}, ${orb2[2]})`);
+    rootStyle.setProperty('--dyn-accent', `rgb(${accent[0]}, ${accent[1]}, ${accent[2]})`);
+    rootStyle.setProperty('--dyn-accent-rgb', `${accent[0]}, ${accent[1]}, ${accent[2]}`);
+
+    const activeIdx = t > 0.5 ? toIdx : fromIdx;
+    currentMoodIndex = activeIdx;
+    if (moodLabel && SCROLL_MOODS[activeIdx]) {
+      moodLabel.textContent = SCROLL_MOODS[activeIdx].label;
+    }
+  };
+
+  const scheduleUpdate = () => {
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(applyScrollColors);
+    }
+  };
+
+  window.updateScrollColorTheme = applyScrollColors;
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  applyScrollColors();
+}
+
+window.scrollToNextChapter = function() {
+  const nextIdx = (currentMoodIndex + 1) % SCROLL_MOODS.length;
+  const target = document.getElementById(SCROLL_MOODS[nextIdx].id);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
 
 function initScrollReveal() {
   const targets = document.querySelectorAll('.reveal-up');
