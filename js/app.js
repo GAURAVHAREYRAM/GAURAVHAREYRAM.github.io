@@ -313,9 +313,18 @@ function renderPersonal() {
   }
 
   if (p.socialLinks) {
-    const socialMarkup = p.socialLinks.map(link => `
+    const socialPillStyles = [
+      'bg-indigo-500/12 hover:bg-indigo-500/22 text-indigo-700 dark:text-indigo-200 border-indigo-500/25',
+      'bg-violet-500/12 hover:bg-violet-500/22 text-violet-700 dark:text-violet-200 border-violet-500/25',
+      'bg-cyan-500/12 hover:bg-cyan-500/22 text-cyan-700 dark:text-cyan-200 border-cyan-500/25',
+      'bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-200 border-emerald-500/25',
+      'bg-amber-500/12 hover:bg-amber-500/22 text-amber-800 dark:text-amber-200 border-amber-500/25',
+      'bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-200 border-rose-500/25'
+    ];
+
+    const socialMarkup = p.socialLinks.map((link, idx) => `
       <a href="${link.url}" ${link.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer"'}
-         class="group inline-flex items-center justify-center gap-2 min-w-[2.5rem] h-10 px-3.5 rounded-full bg-white/85 dark:bg-white/[0.07] hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 hover:text-indigo-600 dark:text-slate-200 dark:hover:text-indigo-200 border border-slate-200/90 dark:border-white/10 hover:border-indigo-400/40 transition-all hover:-translate-y-0.5 text-xs font-medium backdrop-blur-md shadow-xs"
+         class="group inline-flex items-center justify-center gap-2 min-w-[2.5rem] h-10 px-3.5 rounded-full border transition-all hover:-translate-y-0.5 text-xs font-semibold backdrop-blur-md shadow-xs ${socialPillStyles[idx % socialPillStyles.length]}"
          title="${link.name}" aria-label="${link.name}">
         ${renderSocialIcon(link.icon)}
         <span class="hidden sm:inline">${link.name}</span>
@@ -340,9 +349,17 @@ function renderPersonal() {
 
   const interestsContainer = document.getElementById('research-interests-container');
   if (interestsContainer && p.researchInterests) {
-    const dotColors = ['bg-indigo-500', 'bg-violet-500', 'bg-cyan-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
+    const interestPillThemes = [
+      'bg-indigo-500/12 text-indigo-800 dark:text-indigo-200 border-indigo-500/25',
+      'bg-fuchsia-500/12 text-fuchsia-800 dark:text-fuchsia-200 border-fuchsia-500/25',
+      'bg-cyan-500/12 text-cyan-800 dark:text-cyan-200 border-cyan-500/25',
+      'bg-emerald-500/12 text-emerald-800 dark:text-emerald-200 border-emerald-500/25',
+      'bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-500/25',
+      'bg-rose-500/12 text-rose-800 dark:text-rose-200 border-rose-500/25'
+    ];
+    const dotColors = ['bg-indigo-500', 'bg-fuchsia-500', 'bg-cyan-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
     interestsContainer.innerHTML = p.researchInterests.map((interest, idx) => `
-      <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white/75 dark:bg-white/[0.06] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/10 hover:border-violet-400/50 transition-colors">
+      <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition-transform hover:-translate-y-0.5 ${interestPillThemes[idx % interestPillThemes.length]}">
         <span class="w-2 h-2 rounded-full ${dotColors[idx % dotColors.length]}"></span>
         ${interest}
       </span>
@@ -406,22 +423,19 @@ function renderNews() {
   const container = document.getElementById('news-container');
   if (!container || !PORTFOLIO_DATA.news) return;
 
-  const badgeColors = [
-    'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
-    'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/25',
-    'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
-    'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
-    'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25'
-  ];
+  const newsPalette = ['indigo', 'amber', 'emerald', 'cyan', 'rose'];
 
-  container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => `
-    <div class="group flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/[0.025] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] hover:border-indigo-500/35 transition-all">
-      <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${badgeColors[idx % badgeColors.length]}">
-        ${item.date}
-      </span>
-      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.text}</p>
-    </div>
-  `).join('');
+  container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => {
+    const theme = getColorTheme(newsPalette[idx % newsPalette.length], idx);
+    return `
+      <div class="color-card ${theme.card} flex items-start gap-3.5 p-4 rounded-2xl">
+        <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
+          ${item.date}
+        </span>
+        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${item.text}</p>
+      </div>
+    `;
+  }).join('');
 }
 
 /* =========================================================================
@@ -488,9 +502,17 @@ function renderPublications() {
     }).join(', ');
 
     const badgeStyle = getBadgeStyle(pub.type);
+    const pubTypeLower = (pub.type || '').toLowerCase();
+    const pubCardColor = pubTypeLower === 'journal'
+      ? 'accent-emerald'
+      : pubTypeLower === 'conference'
+        ? 'accent-indigo'
+        : pubTypeLower === 'preprint'
+          ? 'accent-amber'
+          : 'accent-fuchsia';
 
     return `
-      <article class="bento-card rounded-3xl p-6 sm:p-7 group">
+      <article class="color-card ${pubCardColor} rounded-3xl p-6 sm:p-7 group">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2.5">
             <span class="font-mono px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${badgeStyle}">
@@ -569,7 +591,7 @@ function initPublicationFilters() {
   const filterBtns = document.querySelectorAll('.pub-filter-btn');
   const searchInput = document.getElementById('pub-search-input');
 
-  const activeClasses = ['bg-slate-950', 'text-white', 'dark:bg-white', 'dark:text-slate-950', 'shadow-sm'];
+  const activeClasses = ['pill-gradient-active'];
   const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-900/5', 'dark:hover:bg-white/10'];
 
   filterBtns.forEach(btn => {
@@ -635,51 +657,59 @@ function renderResume() {
   const r = PORTFOLIO_DATA.resume;
   if (!r) return;
 
-  // Experience Timeline
+  // Experience Timeline (Color-Coded Modern Cards)
   const expContainer = document.getElementById('resume-experience-list');
+  const expPalette = ['indigo', 'cyan', 'emerald', 'violet'];
   if (expContainer && r.experience) {
-    expContainer.innerHTML = r.experience.map(item => `
-      <div class="relative pl-8">
-        <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 dark:ring-indigo-500/25"></div>
-        <div class="bento-card rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-            <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
-            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0">
-              ${item.period}
-            </span>
+    expContainer.innerHTML = r.experience.map((item, idx) => {
+      const theme = getColorTheme(expPalette[idx % expPalette.length], idx);
+      return `
+        <div class="relative pl-8">
+          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/40 dark:ring-white/15"></div>
+          <div class="color-card ${theme.card} rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+              <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
+              <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
+                ${item.period}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold ${theme.issuer} mb-3">${item.company} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200/90 leading-relaxed">
+              ${item.highlights.map(hl => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full ${theme.dot} mt-2 shrink-0"></span>
+                  <span>${hl}</span>
+                </li>
+              `).join('')}
+            </ul>
           </div>
-          <p class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-300/90 mb-3">${item.company} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">
-            ${item.highlights.map(hl => `
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                <span>${hl}</span>
-              </li>
-            `).join('')}
-          </ul>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
-  // Education Timeline
+  // Education Timeline (Color-Coded Modern Cards)
   const eduContainer = document.getElementById('resume-education-list');
+  const eduPalette = ['violet', 'amber', 'rose'];
   if (eduContainer && r.education) {
-    eduContainer.innerHTML = r.education.map(item => `
-      <div class="relative pl-8">
-        <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20 dark:ring-violet-500/25"></div>
-        <div class="bento-card rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-            <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
-            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 shrink-0">
-              ${item.period}
-            </span>
+    eduContainer.innerHTML = r.education.map((item, idx) => {
+      const theme = getColorTheme(eduPalette[idx % eduPalette.length], idx);
+      return `
+        <div class="relative pl-8">
+          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/40 dark:ring-white/15"></div>
+          <div class="color-card ${theme.card} rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+              <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
+              <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
+                ${item.period}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold ${theme.issuer} mb-2">${item.institution} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200/90 leading-relaxed">${item.description}</p>
           </div>
-          <p class="text-xs sm:text-sm font-medium text-violet-600 dark:text-violet-300/90 mb-2">${item.institution} · <span class="text-slate-500 dark:text-slate-400 font-normal">${item.location}</span></p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">${item.description}</p>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   // Multi-Color Technical Skills Cards
@@ -752,7 +782,7 @@ function renderGallery() {
       return `
         <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
           cat === currentGalleryCategory
-            ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-sm'
+            ? 'pill-gradient-active'
             : 'bg-white/75 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10'
         }" data-cat="${cat}">
           <span>${cat}</span>
