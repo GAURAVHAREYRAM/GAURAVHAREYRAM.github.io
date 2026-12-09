@@ -638,8 +638,9 @@ function renderPublications() {
   listContainer.innerHTML = filtered.map(pub => {
     const myName = (PORTFOLIO_DATA.personal.name || '').toLowerCase();
     const formattedAuthors = pub.authors.map(author => {
-      if (myName && (author.toLowerCase().includes(myName) || myName.includes(author.toLowerCase()))) {
-        return `<strong class="text-indigo-600 dark:text-indigo-300 font-semibold">${author}</strong>`;
+      const lower = author.toLowerCase();
+      if ((myName && (lower.includes(myName) || myName.includes(lower))) || (lower.includes('gaurav') && lower.includes('yadav'))) {
+        return `<strong class="dyn-accent-text font-semibold">${author}</strong>`;
       }
       return author;
     }).join(', ');
@@ -649,13 +650,18 @@ function renderPublications() {
     return `
       <article class="bento-card rounded-3xl p-6 sm:p-7 group">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${badgeStyle}">
               ${pub.type}
             </span>
             <span class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
               ${pub.year}
             </span>
+            ${pub.pages ? `
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-900/5 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/10">
+                ${pub.pages}
+              </span>
+            ` : ''}
           </div>
           ${pub.doi ? `
             <a href="${pub.doi}" target="_blank" rel="noopener noreferrer"
@@ -688,9 +694,9 @@ function renderPublications() {
 
           ${pub.pdfUrl ? `
             <a href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition-colors">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>PDF</span>
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-700 dark:text-blue-200 bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/25 transition-colors">
+              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+              <span>${pub.pages ? 'Read PDF Manuscript' : 'PDF'}</span>
             </a>
           ` : ''}
 

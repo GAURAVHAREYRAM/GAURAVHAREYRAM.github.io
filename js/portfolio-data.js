@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v5",
+  "dataVersion": "2026-12-09-v11",
   "personal": {
     "name": "GAURAV HAREYRAM SINGH YADAV",
     "rollNumber": "CS22B027",
@@ -85,20 +85,21 @@ const PORTFOLIO_DATA = {
   "publications": [
     {
       "id": "project-brain-tumor-cnn",
-      "title": "Brain Tumor Detection and Classification using Convolutional Neural Networks and MRI Scans",
+      "title": "Brain Tumor Detection and Classification Using Convolutional Neural Networks and MRI Scans",
       "authors": [
         "Gaurav Hareyram Singh Yadav",
-        "Prof. Chandrashekar Lakshminarayanan"
+        "Prof. Chandrashekar Lakshminarayanan (Faculty Guidance)"
       ],
-      "venue": "Deep Learning Models and Algorithms (CS7020), IIT Madras",
-      "year": 2025,
+      "venue": "Deep Learning Models and Algorithms (CS7020) · Computer Vision & Medical Imaging, IIT Madras",
+      "year": 2026,
+      "pages": "19 pages",
       "type": "Journal",
       "badgeColor": "emerald",
       "doi": "",
-      "pdfUrl": "assets/docs/sample-paper-1.pdf",
+      "pdfUrl": "assets/docs/brain-tumor-cnn-mri.pdf",
       "codeUrl": "https://github.com/GAURAVHAREYRAM",
-      "abstract": "Developed an automated, high-precision computer vision pipeline capable of detecting and segmenting brain tumors from multi-sequence MRI scans. Utilized deep Convolutional Neural Networks (CNNs), TensorFlow, OpenCV, and medical image preprocessing for automated clinical diagnostics.",
-      "bibtex": "@article{yadav2025braintumor,\n  title={Brain Tumor Detection and Classification using Convolutional Neural Networks and MRI Scans},\n  author={Yadav, Gaurav Singh and Lakshminarayanan, Chandrashekar},\n  journal={Department of Computer Science and Engineering, IIT Madras},\n  year={2025}\n}"
+      "abstract": "Develops a reproducible research protocol for a compact 3-block convolutional neural network (101,412 trainable parameters) distinguishing glioma, meningioma, pituitary tumor, and no-tumor MRI slices. Combines patient-disjoint 70/15/15 partitioning, percentile intensity normalization, anatomically constrained augmentation, hierarchical feature extraction, Grad-CAM explainability, and temperature-scaled probability calibration. Includes analytical parameter & receptive-field derivations, ablation protocol (vs. VGG16, ResNet50, EfficientNet-B0), and ethical deployment disclosures.",
+      "bibtex": "@article{yadav2026braintumor,\n  title={Brain Tumor Detection and Classification Using Convolutional Neural Networks and MRI Scans},\n  author={Yadav, Gaurav Hareyram Singh and Lakshminarayanan, Chandrashekar},\n  journal={Department of Computer Science and Engineering, IIT Madras (CS7020 Research Manuscript)},\n  year={2026}\n}"
     },
     {
       "id": "project-6g-networking",
@@ -138,34 +139,36 @@ const PORTFOLIO_DATA = {
       "title": "Interactive Patient Database Management System with O(1) Search via 2D Hashmaps and Tries",
       "authors": [
         "Gaurav Hareyram Singh Yadav",
-        "Prof. Anantha Padmanabha"
+        "Prof. Anantha Padmanabha (Faculty Guidance)"
       ],
-      "venue": "Data Structures and Algorithms (CS2700), IIT Madras",
+      "venue": "Data Structures and Algorithms (CS2700) · Systems & Indexing Manuscript, IIT Madras",
       "year": 2024,
+      "pages": "19 pages",
       "type": "Conference",
       "badgeColor": "blue",
       "doi": "",
-      "pdfUrl": "assets/docs/sample-paper-4.pdf",
+      "pdfUrl": "assets/docs/patient-dbms-cs2700.pdf",
       "codeUrl": "https://github.com/GAURAVHAREYRAM",
-      "abstract": "Developed an interactive Database Management System for patient records of a General Hospital. Implemented efficient data structures like 2D hashmaps, trie trees, priority queues, and BFS algorithms, ensuring all critical retrieval and storage operations execute in O(1) time complexity.",
-      "bibtex": "@inproceedings{yadav2024hospital,\n  title={Interactive Patient Database Management System with O(1) Search via 2D Hashmaps and Tries},\n  author={Yadav, Gaurav Singh and Padmanabha, Anantha},\n  booktitle={Data Structures and Systems Proceedings, IIT Madras},\n  year={2024}\n}"
+      "abstract": "Proposes a hybrid patient-record indexing architecture pairing a canonical record store with nested 2D department hashmaps for expected O(1) exact retrieval and a normalized name-prefix trie for O(p + v + k) incremental discovery. Develops formal data-model invariants, atomic mutation and optimistic concurrency strategies, role-based access control, and a reproducible synthetic microbenchmark up to 50,000 records demonstrating 0.098 µs nested-map median lookup vs. 469.5 µs sequential scan.",
+      "bibtex": "@inproceedings{yadav2024hospital,\n  title={Interactive Patient Database Management System with O(1) Search via 2D Hashmaps and Tries},\n  author={Yadav, Gaurav Hareyram Singh and Padmanabha, Anantha},\n  booktitle={Data Structures and Algorithms (CS2700) Research Portfolio, IIT Madras},\n  year={2024}\n}"
     },
     {
       "id": "project-edtech-app",
       "title": "Adaptive EdTech Application: Automated Assignment Assistance, Interactive Quizzes, and Personalized Learning",
       "authors": [
         "Gaurav Hareyram Singh Yadav",
-        "Prof. Dr. Nitin Chandrachoodan"
+        "Prof. Dr. Nitin Chandrachoodan (Faculty Guidance)"
       ],
-      "venue": "Application Development Course (CS1120), IIT Madras",
+      "venue": "Application Development Course (CS1120) · Software Architecture Manuscript, IIT Madras",
       "year": 2024,
+      "pages": "17 pages",
       "type": "Workshop",
       "badgeColor": "emerald",
       "doi": "",
-      "pdfUrl": "assets/docs/sample-paper-1.pdf",
+      "pdfUrl": "assets/docs/adaptive-edtech-cs1120.pdf",
       "codeUrl": "https://github.com/GAURAVHAREYRAM",
-      "abstract": "Engineered an EdTech application featuring automated assignment solving assistance, interactive quizzes, and personalized learning modules for students. Integrated video lectures, progress tracking, and assessment features to provide an engaging and adaptive learning experience.",
-      "bibtex": "@article{yadav2024edtech,\n  title={Adaptive EdTech Application: Automated Assignment Assistance, Interactive Quizzes, and Personalized Learning},\n  author={Yadav, Gaurav Singh and Chandrachoodan, Nitin},\n  journal={Application Development & Systems, IIT Madras},\n  year={2024}\n}"
+      "abstract": "Presents a modular three-tier educational web application unifying progressive assignment hints, versioned interactive quizzes with weighted scoring, transactional submission handling, an exponential-smoothing topic-level mastery estimator, and DAG prerequisite-aware recommendation sequencing (O(V + E) cycle validation). Specifies a relational data model, REST API contracts, WCAG 2.2 accessibility, OWASP security controls, and a reproducible verification protocol.",
+      "bibtex": "@article{yadav2024edtech,\n  title={Adaptive EdTech Application: Automated Assignment Assistance, Interactive Quizzes, and Personalized Learning},\n  author={Yadav, Gaurav Hareyram Singh and Chandrachoodan, Nitin},\n  journal={Application Development (CS1120) Project Portfolio, IIT Madras},\n  year={2024}\n}"
     }
   ],
   "resume": {
