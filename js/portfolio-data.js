@@ -2,13 +2,13 @@
  * =========================================================================
  * PORTFOLIO DATA CONFIGURATION
  * =========================================================================
- * Gaurav Singh Yadav — IIT Madras (CSE & AI/ML)
+ * GAURAV HAREYRAM SINGH YADAV — IIT Madras (CSE & AI/ML)
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v4",
+  "dataVersion": "2026-12-09-v5",
   "personal": {
-    "name": "Gaurav Singh Yadav",
+    "name": "GAURAV HAREYRAM SINGH YADAV",
     "rollNumber": "CS22B027",
     "title": "Computer Science & Engineering | AI & Machine Learning",
     "affiliation": "Department of Computer Science and Engineering",
@@ -20,7 +20,7 @@ const PORTFOLIO_DATA = {
     "resumePdf": "assets/docs/resume.pdf",
     "bioSummary": "Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI & ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.",
     "aboutLong": [
-      "Hello! I am Gaurav Singh Yadav, an undergraduate researcher and software engineer in the Department of Computer Science and Engineering at the Indian Institute of Technology Madras (IIT Madras), concurrently pursuing a Minor in Artificial Intelligence & Machine Learning. I currently rank 3rd amongst 147 students in the Computer Science department with a cumulative GPA of 9.66/10.0, having earned a perfect 10/10 Semester Performance Index (SPI) in Semester 4 and S grades (top 1%) in Machine Learning and Mathematics.",
+      "Hello! I am Gaurav Hareyram Singh Yadav, an undergraduate researcher and software engineer in the Department of Computer Science and Engineering at the Indian Institute of Technology Madras (IIT Madras), concurrently pursuing a Minor in Artificial Intelligence & Machine Learning. I currently rank 3rd amongst 147 students in the Computer Science department with a cumulative GPA of 9.66/10.0, having earned a perfect 10/10 Semester Performance Index (SPI) in Semester 4 and S grades (top 1%) in Machine Learning and Mathematics.",
       "My core research interests lie at the intersection of Deep Learning, Computer Vision, Embedded AI Systems, and Distributed Computing. At IIT Madras, I conduct research in the Programming Languages, Architecture and Compilers Education Laboratory, and serve as Project Coordinator heading a 5-member team on India's 6G Networking System and Technology under a prestigious Institute Research Scholarship. In the summer of 2025, I completed a Summer Academic Internship at the Indian Institute of Science (IISc Bangalore), working on Distributed Software Architectures, Computational Complexity Theory, and Numerical Optimization.",
       "In addition to my research, I am deeply committed to academics and mentorship. I serve as a Teaching Assistant for undergraduate Calculus (MA 1101) and Linear Algebra via Matrices (MA 2101), where I conduct weekly tutorials for over 70 students. I was honored with the STAR TA award by IIT Madras for both the 2024 Odd-Semester and 2025 Even-Semester."
     ],
@@ -87,7 +87,7 @@ const PORTFOLIO_DATA = {
       "id": "project-brain-tumor-cnn",
       "title": "Brain Tumor Detection and Classification using Convolutional Neural Networks and MRI Scans",
       "authors": [
-        "Gaurav Singh Yadav",
+        "Gaurav Hareyram Singh Yadav",
         "Prof. Chandrashekar Lakshminarayanan"
       ],
       "venue": "Deep Learning Models and Algorithms (CS7020), IIT Madras",
@@ -104,7 +104,7 @@ const PORTFOLIO_DATA = {
       "id": "project-6g-networking",
       "title": "Scalable Architecture and Protocol Optimization for India's 6G Next-Generation Wireless Networking Systems",
       "authors": [
-        "Gaurav Singh Yadav (Project Coordinator)",
+        "Gaurav Hareyram Singh Yadav (Project Coordinator)",
         "5-Member Research Team"
       ],
       "venue": "IIT Madras Research Project • India's 6G Networking System & Technology",
@@ -121,7 +121,7 @@ const PORTFOLIO_DATA = {
       "id": "project-distributed-software-iisc",
       "title": "Principles of Distributed Software, Concurrency Control, and Space-Time Models in Large-Scale Clusters",
       "authors": [
-        "Gaurav Singh Yadav"
+        "Gaurav Hareyram Singh Yadav"
       ],
       "venue": "Indian Institute of Science (IISc Bangalore) Summer Academic Internship (E0 209)",
       "year": 2025,
@@ -137,7 +137,7 @@ const PORTFOLIO_DATA = {
       "id": "project-hospital-mgmt-dsa",
       "title": "Interactive Patient Database Management System with O(1) Search via 2D Hashmaps and Tries",
       "authors": [
-        "Gaurav Singh Yadav",
+        "Gaurav Hareyram Singh Yadav",
         "Prof. Anantha Padmanabha"
       ],
       "venue": "Data Structures and Algorithms (CS2700), IIT Madras",
@@ -154,7 +154,7 @@ const PORTFOLIO_DATA = {
       "id": "project-edtech-app",
       "title": "Adaptive EdTech Application: Automated Assignment Assistance, Interactive Quizzes, and Personalized Learning",
       "authors": [
-        "Gaurav Singh Yadav",
+        "Gaurav Hareyram Singh Yadav",
         "Prof. Dr. Nitin Chandrachoodan"
       ],
       "venue": "Application Development Course (CS1120), IIT Madras",
