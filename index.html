@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gaurav Singh Yadav — B.Tech Computer Science and Engineering, Minor in AI & Machine Learning, Indian Institute of Technology Madras (IIT Madras). Research Papers, Resume/CV, and Highlights." />
+  <meta name="description" content="Gaurav Singh Yadav — B.Tech Computer Science and Engineering, Minor in AI & Machine Learning, Indian Institute of Technology Madras (IIT Madras). Achievements, Research Papers, Resume/CV, and Campus Diaries." />
   <title>Gaurav Singh Yadav · IIT Madras · CSE & AI/ML</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans + Instrument Serif + JetBrains Mono -->
+  <!-- Google Fonts Flagship Pairing: Outfit (Display) + Inter (SF Pro Companion) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN with modern typography & palette -->
+  <!-- Tailwind CSS CDN with Apple SF Pro + Google Outfit/Inter Typography -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,9 +19,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            serif: ['Instrument Serif', 'Georgia', 'serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
@@ -32,7 +32,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261209-modern" />
+  <link rel="stylesheet" href="css/style.css?v=20261209-v3" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -52,9 +52,10 @@
        PRINT-ONLY HEADER (Visible only when user clicks Print CV / Ctrl+P)
        ======================================================================= -->
   <header class="hidden print:block print-header">
-    <h1 class="text-3xl font-bold text-slate-900">GAURAV SINGH YADAV</h1>
+    <h1 class="text-3xl font-bold text-slate-900 font-display">GAURAV SINGH YADAV</h1>
     <p class="text-base font-semibold text-slate-700">Computer Science and Engineering / Minor in AI &amp; Machine Learning</p>
-    <p class="text-sm text-slate-600">Indian Institute of Technology Madras (IIT Madras) • Roll No: CS22B027 • Email: cs22b027@smail.iitm.ac.in</p>
+    <p class="text-sm text-slate-600">Indian Institute of Technology Madras (IIT Madras) • Roll No: CS22B027</p>
+    <p class="text-sm text-slate-600">Consultation: gauravhareyramsinghyadav@gmail.com • IITM Mail: cs22b027@smail.iitm.ac.in</p>
   </header>
 
   <!-- =======================================================================
@@ -63,25 +64,25 @@
   <nav class="fixed top-4 inset-x-0 z-50 px-4">
     <div class="max-w-5xl mx-auto">
       <div class="floating-nav rounded-full px-3 sm:px-4 h-14 flex items-center justify-between">
-        
+
         <!-- Monogram & Brand -->
         <a href="#hero" class="flex items-center gap-2.5 pl-1 group">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-500 text-white flex items-center justify-center font-extrabold text-xs tracking-tight shadow-md group-hover:scale-105 transition-transform">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-500 text-white flex items-center justify-center font-display font-extrabold text-xs tracking-tight shadow-md group-hover:scale-105 transition-transform">
             GY
           </div>
-          <span id="logo-name" class="font-semibold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+          <span id="logo-name" class="font-display font-semibold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
             Gaurav Singh Yadav
           </span>
         </a>
 
         <!-- Desktop Pill Links -->
-        <div class="hidden md:flex items-center gap-1 text-[13px] font-medium">
-          <a href="#about" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">About</a>
-          <a href="#news" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">News</a>
-          <a href="#publications" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Papers</a>
-          <a href="#resume" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">CV</a>
-          <a href="#gallery" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Gallery</a>
-          <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Contact</a>
+        <div class="hidden md:flex items-center gap-0.5 text-[13px] font-medium">
+          <a href="#about" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">About</a>
+          <a href="#achievements" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Achievements</a>
+          <a href="#publications" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Papers</a>
+          <a href="#resume" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">CV</a>
+          <a href="#gallery" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Campus Diaries</a>
+          <a href="#contact" class="nav-link px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all">Contact</a>
         </div>
 
         <!-- Right Controls -->
@@ -113,17 +114,17 @@
       <!-- Mobile Floating Dropdown -->
       <div id="mobile-menu" class="hidden md:hidden mt-2 floating-nav rounded-3xl p-3 space-y-1">
         <a href="#about" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">About</a>
-        <a href="#news" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Recent News</a>
+        <a href="#achievements" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Achievements &amp; Honors</a>
         <a href="#publications" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Papers &amp; Research</a>
         <a href="#resume" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Curriculum Vitae</a>
-        <a href="#gallery" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Photo Gallery</a>
+        <a href="#gallery" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Campus Diaries</a>
         <a href="#contact" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Contact</a>
       </div>
     </div>
   </nav>
 
   <!-- =======================================================================
-       HERO SECTION — EDITORIAL + BENTO SHOWCASE
+       HERO SECTION — APPLE-GRADE TYPOGRAPHY + COLORFUL BENTO STRIP
        ======================================================================= -->
   <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -132,7 +133,7 @@
 
         <!-- Left 7 Cols: Editorial Introduction -->
         <div class="lg:col-span-7 text-center lg:text-left">
-          
+
           <!-- Live Availability + IITM Tag -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 shadow-sm mb-6 backdrop-blur-md">
             <span class="relative flex h-2 w-2">
@@ -141,16 +142,16 @@
             </span>
             <span class="font-mono text-[11px] tracking-wide uppercase text-indigo-600 dark:text-indigo-300 font-semibold">IIT Madras · CS22B027</span>
             <span class="text-slate-300 dark:text-white/20">|</span>
-            <span>Open to Research &amp; Roles</span>
+            <span>Open to Research &amp; Consultation</span>
           </div>
 
           <!-- Display Name -->
-          <h1 id="hero-name" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.08] mb-4">
-            Gaurav Singh <span class="font-editorial italic font-normal gradient-text text-[1.12em]">Yadav</span>
+          <h1 id="hero-name" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.06] mb-4">
+            Gaurav Singh <span class="gradient-text">Yadav</span>
           </h1>
 
           <!-- Subtitle & Affiliation -->
-          <p id="hero-title" class="text-base sm:text-lg font-semibold text-indigo-600 dark:text-indigo-300 mb-2">
+          <p id="hero-title" class="font-display text-base sm:text-lg font-semibold text-indigo-600 dark:text-indigo-300 mb-2">
             Computer Science &amp; Engineering | AI &amp; Machine Learning
           </p>
 
@@ -178,22 +179,22 @@
               <span>Download CV</span>
             </a>
 
-            <a href="#publications"
+            <a href="#achievements"
                class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-white/80 dark:bg-white/[0.06] hover:bg-white dark:hover:bg-white/[0.12] text-slate-800 dark:text-white border border-slate-200/90 dark:border-white/10 backdrop-blur-md transition-all hover:-translate-y-0.5">
-              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500 dark:text-indigo-400"></i>
-              <span>Explore Papers</span>
+              <i data-lucide="trophy" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+              <span>Achievements</span>
             </a>
 
             <a href="#contact"
                class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
-              <span>Let's Connect</span>
+              <span>Consultation &amp; Contact</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
 
           <!-- Social Glass Dock -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-500 mr-1">Links</span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-500 mr-1">Connect</span>
             <div id="hero-social-links" class="flex flex-wrap items-center gap-2"></div>
           </div>
         </div>
@@ -205,7 +206,6 @@
               <div class="relative aspect-[4/3] w-full rounded-[1.55rem] overflow-hidden bg-slate-950">
                 <img id="hero-avatar" src="assets/img/profile-iitm.jpg" alt="Gaurav Singh Yadav at IIT Madras"
                      class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
-                <!-- Soft bottom gradient for overlaid glass badge -->
                 <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"></div>
                 <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
                   <div class="flex items-center gap-2 min-w-0">
@@ -221,42 +221,50 @@
 
       </div>
 
-      <!-- Hero Bento Highlights Strip -->
+      <!-- Vibrant Color-Coded Hero Bento Highlights Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-14 reveal-up">
-        <div class="bento-card rounded-3xl p-5">
+        <div class="color-card accent-indigo rounded-3xl p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Academic</span>
-            <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500 dark:text-indigo-400"></i>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300 font-semibold">Academic</span>
+            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            </div>
           </div>
-          <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">9.66<span class="text-sm font-mono font-medium text-slate-400">/10</span></p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Rank 3 of 147 · SPI 10/10</p>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">9.66<span class="text-sm font-mono font-medium text-indigo-500/80">/10</span></p>
+          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">Rank 3 of 147 · SPI 10/10</p>
         </div>
 
-        <div class="bento-card rounded-3xl p-5">
+        <div class="color-card accent-rose rounded-3xl p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">National Ranks</span>
-            <i data-lucide="trophy" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-rose-600 dark:text-rose-300 font-semibold">National Ranks</span>
+            <div class="w-8 h-8 rounded-xl bg-rose-500/15 flex items-center justify-center text-rose-600 dark:text-rose-300">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
           </div>
-          <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">AIR 412</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JEE Mains · AIR 682 Adv.</p>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">AIR 412</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">JEE Mains · AIR 682 Adv.</p>
         </div>
 
-        <div class="bento-card rounded-3xl p-5">
+        <div class="color-card accent-cyan rounded-3xl p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Research Lead</span>
-            <i data-lucide="radio-tower" class="w-4 h-4 text-cyan-500 dark:text-cyan-400"></i>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300 font-semibold">Research Lead</span>
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-600 dark:text-cyan-300">
+              <i data-lucide="radio-tower" class="w-4 h-4"></i>
+            </div>
           </div>
-          <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">6G &amp; IISc</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Project Coord. &amp; Intern</p>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">6G &amp; IISc</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">Project Coord. &amp; Intern</p>
         </div>
 
-        <div class="bento-card rounded-3xl p-5">
+        <div class="color-card accent-amber rounded-3xl p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Mentorship</span>
-            <i data-lucide="star" class="w-4 h-4 text-violet-500 dark:text-violet-400"></i>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-300 font-semibold">Mentorship</span>
+            <div class="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-600 dark:text-amber-300">
+              <i data-lucide="star" class="w-4 h-4"></i>
+            </div>
           </div>
-          <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">STAR TA</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2× IITM Teaching Award</p>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">STAR TA</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300/80 mt-1">2× IITM Teaching Award</p>
         </div>
       </div>
 
@@ -271,8 +279,8 @@
 
       <div class="mb-10 reveal-up">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">01 / Biography</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
-          About <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Me</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
+          About <span class="gradient-text">Me</span>
         </h2>
       </div>
 
@@ -286,16 +294,16 @@
         </div>
 
         <!-- Right 5 Cols: Research Pillars Card -->
-        <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up">
+        <div class="lg:col-span-5 color-card accent-violet rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up">
           <div>
             <div class="flex items-center justify-between mb-6">
               <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+                <div class="w-9 h-9 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-600 dark:text-violet-300">
                   <i data-lucide="compass" class="w-4 h-4"></i>
                 </div>
-                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Research Pillars</h3>
+                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Research Pillars</h3>
               </div>
-              <span class="font-mono text-[11px] text-slate-400">IITM · IISc</span>
+              <span class="font-mono text-[11px] text-violet-600 dark:text-violet-300 font-semibold">IITM · IISc</span>
             </div>
 
             <div id="research-interests-container" class="flex flex-wrap gap-2.5">
@@ -304,14 +312,43 @@
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-white/10 flex items-start gap-3">
-            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500 dark:text-violet-400 shrink-0 mt-0.5"></i>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <i data-lucide="sparkles" class="w-4 h-4 text-violet-500 dark:text-violet-300 shrink-0 mt-0.5"></i>
+            <p class="text-xs text-slate-600 dark:text-slate-300/90 leading-relaxed">
               Always excited to collaborate on high-impact AI research, distributed architectures, open-source tooling, and academic publications.
             </p>
           </div>
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       VIBRANT COLORFUL ACHIEVEMENTS & HONORS SHOWCASE
+       ======================================================================= -->
+  <section id="achievements" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-up">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400 font-semibold">02 / Distinctions</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
+            Achievements &amp; <span class="gradient-text">Honors</span>
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+            National exam ranks, fellowships, IIT Madras scholastic awards, and research scholarships
+          </p>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/20 font-semibold self-start sm:self-auto">
+          9 Major Distinctions
+        </span>
+      </div>
+
+      <!-- Multi-Color Achievement Bento Grid -->
+      <div id="achievements-showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 reveal-up">
+        <!-- Rendered dynamically with vibrant individual color palettes -->
+      </div>
+
     </div>
   </section>
 
@@ -324,9 +361,9 @@
       <div class="bento-card rounded-[2rem] p-6 sm:p-8 md:p-10 reveal-up">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400 font-semibold">02 / Timeline</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-1.5">
-              Recent <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Highlights</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 font-semibold">03 / Timeline</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-1.5">
+              Recent <span class="gradient-text">Highlights</span>
             </h2>
           </div>
           <span class="font-mono text-xs text-slate-400">Latest academic &amp; research updates</span>
@@ -349,10 +386,10 @@
       <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
         <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">03 / Research</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">04 / Research</span>
           <div class="flex flex-wrap items-center gap-3 mt-2">
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-              Publications &amp; <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Papers</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Publications &amp; <span class="gradient-text">Papers</span>
             </h2>
             <span id="publications-count" class="font-mono px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
               5 papers
@@ -416,12 +453,12 @@
       <!-- Section Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal-up">
         <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">04 / Experience</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
-            Curriculum <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Vitae</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">05 / Experience</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
+            Curriculum <span class="gradient-text">Vitae</span>
           </h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Education, research appointments, technical mastery, and national honors
+            Education, research appointments, color-coded technical stack, and scholastic honors
           </p>
         </div>
 
@@ -452,7 +489,7 @@
               <div class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
                 <i data-lucide="briefcase" class="w-4 h-4"></i>
               </div>
-              <h3 class="text-lg font-bold text-slate-950 dark:text-white tracking-tight">Research &amp; Leadership Experience</h3>
+              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white tracking-tight">Research &amp; Leadership Experience</h3>
             </div>
             <div id="resume-experience-list" class="timeline-track space-y-5">
               <!-- Rendered dynamically -->
@@ -465,7 +502,7 @@
               <div class="w-8 h-8 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-300">
                 <i data-lucide="graduation-cap" class="w-4 h-4"></i>
               </div>
-              <h3 class="text-lg font-bold text-slate-950 dark:text-white tracking-tight">Education</h3>
+              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white tracking-tight">Education</h3>
             </div>
             <div id="resume-education-list" class="timeline-track space-y-5">
               <!-- Rendered dynamically -->
@@ -474,7 +511,7 @@
 
         </div>
 
-        <!-- Right 5 Cols: Skills Matrix & Honors -->
+        <!-- Right 5 Cols: Vibrant Technical Stack & Compact Honors List -->
         <div class="lg:col-span-5 space-y-10">
 
           <!-- Technical Skills -->
@@ -483,20 +520,20 @@
               <div class="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-300">
                 <i data-lucide="cpu" class="w-4 h-4"></i>
               </div>
-              <h3 class="text-lg font-bold text-slate-950 dark:text-white tracking-tight">Technical Stack</h3>
+              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white tracking-tight">Technical Stack</h3>
             </div>
             <div id="resume-skills-container" class="space-y-3.5">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically with vibrant colors -->
             </div>
           </div>
 
-          <!-- Honors & Scholastic Awards -->
+          <!-- Honors & Scholastic Awards (Print + Quick CV Summary) -->
           <div class="reveal-up">
             <div class="flex items-center gap-2.5 mb-6">
               <div class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-300">
                 <i data-lucide="trophy" class="w-4 h-4"></i>
               </div>
-              <h3 class="text-lg font-bold text-slate-950 dark:text-white tracking-tight">Honors &amp; Awards</h3>
+              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white tracking-tight">Scholastic Record Summary</h3>
             </div>
             <div id="resume-awards-container" class="space-y-3">
               <!-- Rendered dynamically -->
@@ -511,19 +548,19 @@
   </section>
 
   <!-- =======================================================================
-       VISUAL ARCHIVE / PHOTO GALLERY
+       CAMPUS DIARIES / VISUAL ARCHIVE PHOTO GALLERY
        ======================================================================= -->
   <section id="gallery" class="py-16 md:py-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal-up">
         <div>
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400 font-semibold">05 / Moments</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
-            Visual <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Archive</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 font-semibold">06 / Photography</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
+            Campus <span class="gradient-text">Diaries</span>
           </h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Campus life at IIT Madras, research labs, IISc moments, and personal memories
+            Monsoon lanes, Innovation Hub nights, spotted deer at IIT Madras, hostel memories &amp; golden-hour walks
           </p>
         </div>
 
@@ -544,75 +581,107 @@
   </section>
 
   <!-- =======================================================================
-       CONTACT STUDIO SECTION
+       CONTACT & CONSULTATION STUDIO SECTION (DUAL EMAILS)
        ======================================================================= -->
   <section id="contact" class="py-16 md:py-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="max-w-2xl mb-12 reveal-up">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">06 / Contact</span>
-        <h2 id="contact-heading" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
-          Let's Build &amp; <span class="font-editorial italic font-normal gradient-text text-[1.15em]">Collaborate</span>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 font-semibold">07 / Contact</span>
+        <h2 id="contact-heading" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-2">
+          Consultation &amp; <span class="gradient-text">Contact</span>
         </h2>
         <p id="contact-subheading" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2.5">
-          Open to research collaborations, higher studies inquiries, academic discussions, and exciting technology roles.
+          Open to research collaborations, consultation, higher studies inquiries, academic discussions, and exciting technology roles.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- Left 5 Cols: Contact Info Bento Card -->
-        <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-8 reveal-up">
-          <div class="space-y-6">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">Direct Email</p>
-                <a id="contact-email" href="mailto:cs22b027@smail.iitm.ac.in" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors break-all">
-                  cs22b027@smail.iitm.ac.in
-                </a>
-                <div class="mt-2">
-                  <button type="button" onclick="copyContactEmail()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/5 dark:bg-white/10 hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
-                    <i data-lucide="copy" class="w-3 h-3"></i>
-                    <span>Copy Address</span>
-                  </button>
+        <!-- Left 5 Cols: Dual-Email Contact Bento Card -->
+        <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 reveal-up">
+          <div class="space-y-5">
+
+            <!-- Regular / Consultation Email -->
+            <div class="p-4 rounded-2xl accent-emerald color-card">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail-check" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-300 font-semibold mb-0.5">Regular &amp; Consultation Email</p>
+                  <a id="contact-email" href="mailto:gauravhareyramsinghyadav@gmail.com" class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors break-all">
+                    gauravhareyramsinghyadav@gmail.com
+                  </a>
+                  <div class="mt-2">
+                    <button type="button" onclick="copyEmailAddress('regular')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer">
+                      <i data-lucide="copy" class="w-3 h-3"></i>
+                      <span>Copy Consultation Email</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-2xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
-                <i data-lucide="building-2" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">Affiliation</p>
-                <p id="contact-office" class="text-sm font-semibold text-slate-900 dark:text-white">Department of Computer Science and Engineering, IIT Madras</p>
-                <p id="contact-address" class="text-xs text-slate-500 dark:text-slate-400 whitespace-pre-line mt-1">Indian Institute of Technology Madras</p>
+            <!-- Official IIT Madras College Email -->
+            <div class="p-4 rounded-2xl accent-indigo color-card">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-semibold mb-0.5">IIT Madras College Email</p>
+                  <a id="contact-college-email" href="mailto:cs22b027@smail.iitm.ac.in" class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors break-all">
+                    cs22b027@smail.iitm.ac.in
+                  </a>
+                  <div class="mt-2">
+                    <button type="button" onclick="copyEmailAddress('college')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-800 dark:text-indigo-200 transition-colors cursor-pointer">
+                      <i data-lucide="copy" class="w-3 h-3"></i>
+                      <span>Copy IITM Email</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
-                <i data-lucide="clock" class="w-5 h-5"></i>
+            <div class="flex items-start gap-3.5 pt-1">
+              <div class="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
               </div>
               <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">Availability</p>
-                <p id="contact-office-hours" class="text-sm font-semibold text-slate-900 dark:text-white">By appointment / Email consultation</p>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">Affiliation</p>
+                <p id="contact-office" class="text-sm font-semibold text-slate-900 dark:text-white">Department of Computer Science and Engineering, IIT Madras</p>
+                <p id="contact-address" class="text-xs text-slate-500 dark:text-slate-400 whitespace-pre-line mt-0.5">Indian Institute of Technology Madras</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">Availability</p>
+                <p id="contact-office-hours" class="text-sm font-semibold text-slate-900 dark:text-white">By appointment · Regular email consultation</p>
               </div>
             </div>
           </div>
 
-          <div class="pt-6 border-t border-slate-200/70 dark:border-white/10">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-3">Elsewhere</p>
+          <div class="pt-5 border-t border-slate-200/70 dark:border-white/10">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3">Elsewhere</p>
             <div id="contact-social-links" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
 
-        <!-- Right 7 Cols: Minimalist Contact Form -->
+        <!-- Right 7 Cols: Minimalist Consultation Form -->
         <div class="lg:col-span-7 reveal-up">
           <form id="contact-form" class="bento-card rounded-3xl p-7 sm:p-9 space-y-5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-white/10">
+              <div>
+                <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white">Send a Message</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Delivered directly to <span class="font-mono text-emerald-600 dark:text-emerald-300">gauravhareyramsinghyadav@gmail.com</span></p>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="form-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
@@ -628,19 +697,19 @@
 
             <div>
               <label for="form-subject" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject</label>
-              <input type="text" id="form-subject" required placeholder="Research Collaboration / Speaking / Opportunity"
+              <input type="text" id="form-subject" required placeholder="Consultation / Research Collaboration / Opportunity"
                      class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" />
             </div>
 
             <div>
               <label for="form-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
-              <textarea id="form-message" rows="4" required placeholder="Share details about your project, paper, or inquiry..."
+              <textarea id="form-message" rows="4" required placeholder="Share details about your consultation, project, paper, or inquiry..."
                         class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all resize-none"></textarea>
             </div>
 
             <div class="pt-1">
               <button type="submit" class="btn-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white cursor-pointer">
-                <span>Send Message</span>
+                <span>Send Consultation Message</span>
                 <i data-lucide="send" class="w-4 h-4"></i>
               </button>
             </div>
@@ -698,11 +767,11 @@
       <div class="p-6 bg-[#0b0d15] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
         <div>
           <span id="lightbox-meta" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-400">Category • Date</span>
-          <h3 id="lightbox-title" class="text-lg font-bold mt-1">Photo Title</h3>
+          <h3 id="lightbox-title" class="font-display text-lg font-bold mt-1">Photo Title</h3>
           <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 mt-1">Photo description and narrative.</p>
         </div>
         <div id="lightbox-counter" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-slate-200 shrink-0 self-start sm:self-auto">
-          1 / 6
+          1 / 18
         </div>
       </div>
     </div>
@@ -712,7 +781,7 @@
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261209-modern"></script>
-  <script src="js/app.js?v=20261209-modern"></script>
+  <script src="js/portfolio-data.js?v=20261209-v3"></script>
+  <script src="js/app.js?v=20261209-v3"></script>
 </body>
 </html>

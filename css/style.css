@@ -37,9 +37,120 @@ body {
   overflow-x: hidden;
 }
 
-/* Editorial Serif Accent */
+/* Apple SF Pro + Google Outfit Display Typography */
+.font-display {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
 .font-editorial {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Vibrant Multi-Color Translucent Bento Accent Cards */
+.color-card {
+  position: relative;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.color-card:hover {
+  transform: translateY(-4px);
+}
+
+.accent-indigo {
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+html.dark .accent-indigo {
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.18) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(165, 180, 252, 0.16), 0 16px 36px -20px rgba(99, 102, 241, 0.45);
+}
+
+.accent-amber {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.13) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+html.dark .accent-amber {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.16), 0 16px 36px -20px rgba(245, 158, 11, 0.42);
+}
+
+.accent-rose {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(244, 63, 94, 0.26);
+}
+html.dark .accent-rose {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  box-shadow: inset 0 1px 0 rgba(254, 205, 211, 0.15), 0 16px 36px -20px rgba(244, 63, 94, 0.42);
+}
+
+.accent-emerald {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+}
+html.dark .accent-emerald {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.15), 0 16px 36px -20px rgba(16, 185, 129, 0.42);
+}
+
+.accent-violet {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.26);
+}
+html.dark .accent-violet {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.18) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow: inset 0 1px 0 rgba(221, 214, 254, 0.15), 0 16px 36px -20px rgba(139, 92, 246, 0.42);
+}
+
+.accent-cyan {
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.26);
+}
+html.dark .accent-cyan {
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.15), 0 16px 36px -20px rgba(6, 182, 212, 0.42);
+}
+
+.accent-fuchsia {
+  background: linear-gradient(145deg, rgba(217, 70, 239, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(217, 70, 239, 0.26);
+}
+html.dark .accent-fuchsia {
+  background: linear-gradient(145deg, rgba(217, 70, 239, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(232, 121, 249, 0.28);
+  box-shadow: inset 0 1px 0 rgba(245, 208, 254, 0.15), 0 16px 36px -20px rgba(217, 70, 239, 0.42);
+}
+
+.accent-orange {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.26);
+}
+html.dark .accent-orange {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(251, 146, 60, 0.28);
+  box-shadow: inset 0 1px 0 rgba(254, 215, 170, 0.15), 0 16px 36px -20px rgba(249, 115, 22, 0.42);
+}
+
+.accent-teal {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.12) 0%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.26);
+}
+html.dark .accent-teal {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.17) 0%, rgba(15, 17, 26, 0.78) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  box-shadow: inset 0 1px 0 rgba(153, 246, 228, 0.15), 0 16px 36px -20px rgba(20, 184, 166, 0.42);
 }
 
 /* Ambient Background Mesh & Subtle Architectural Dot Grid */

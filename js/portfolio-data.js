@@ -1,12 +1,12 @@
 /**
  * =========================================================================
- * PORTFOLIO DATA CONFIGURATION (Auto-saved via Admin Portal)
+ * PORTFOLIO DATA CONFIGURATION
  * =========================================================================
- * Updated on: portfolio-website
+ * Gaurav Singh Yadav — IIT Madras (CSE & AI/ML)
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-01-v2",
+  "dataVersion": "2026-12-09-v3",
   "personal": {
     "name": "Gaurav Singh Yadav",
     "rollNumber": "CS22B027",
@@ -14,7 +14,8 @@ const PORTFOLIO_DATA = {
     "affiliation": "Department of Computer Science and Engineering",
     "institution": "Indian Institute of Technology Madras (IIT Madras)",
     "location": "Chennai, Tamil Nadu, India",
-    "email": "cs22b027@smail.iitm.ac.in",
+    "email": "gauravhareyramsinghyadav@gmail.com",
+    "collegeEmail": "cs22b027@smail.iitm.ac.in",
     "avatar": "assets/img/profile-iitm.jpg",
     "resumePdf": "assets/docs/resume.pdf",
     "bioSummary": "Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI & ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.",
@@ -48,14 +49,14 @@ const PORTFOLIO_DATA = {
         "url": "https://www.linkedin.com/in/gaurav-hareyram-singh-yadav-26bb5440b/"
       },
       {
-        "name": "IITM Smail",
+        "name": "Consultation Mail",
         "icon": "mail",
-        "url": "mailto:cs22b027@smail.iitm.ac.in // gauravhareyramsinghyadav@gmail.com"
+        "url": "mailto:gauravhareyramsinghyadav@gmail.com"
       },
       {
-        "name": "KVPY / Science",
-        "icon": "award",
-        "url": "https://www.iisc.ac.in"
+        "name": "IITM Mail",
+        "icon": "university",
+        "url": "mailto:cs22b027@smail.iitm.ac.in"
       }
     ]
   },
@@ -95,7 +96,7 @@ const PORTFOLIO_DATA = {
       "badgeColor": "emerald",
       "doi": "",
       "pdfUrl": "assets/docs/sample-paper-1.pdf",
-      "codeUrl": "https://github.com",
+      "codeUrl": "https://github.com/GAURAVHAREYRAM",
       "abstract": "Developed an automated, high-precision computer vision pipeline capable of detecting and segmenting brain tumors from multi-sequence MRI scans. Utilized deep Convolutional Neural Networks (CNNs), TensorFlow, OpenCV, and medical image preprocessing for automated clinical diagnostics.",
       "bibtex": "@article{yadav2025braintumor,\n  title={Brain Tumor Detection and Classification using Convolutional Neural Networks and MRI Scans},\n  author={Yadav, Gaurav Singh and Lakshminarayanan, Chandrashekar},\n  journal={Department of Computer Science and Engineering, IIT Madras},\n  year={2025}\n}"
     },
@@ -112,7 +113,7 @@ const PORTFOLIO_DATA = {
       "badgeColor": "blue",
       "doi": "",
       "pdfUrl": "assets/docs/sample-paper-2.pdf",
-      "codeUrl": "https://github.com",
+      "codeUrl": "https://github.com/GAURAVHAREYRAM",
       "abstract": "Awarded Institute Research Scholarship to lead system architecture planning, task allocation, and technical execution for 6G wireless communication systems. Managed research, integration, and performance optimization of next-generation wireless communication technologies for scalable, ultra-low latency, and high-speed network systems.",
       "bibtex": "@inproceedings{yadav2025sixg,\n  title={Scalable Architecture and Protocol Optimization for India's 6G Next-Generation Wireless Networking Systems},\n  author={Yadav, Gaurav Singh and Team, 6G Research},\n  booktitle={India 6G Networking System and Technology Colloquium, IIT Madras},\n  year={2025}\n}"
     },
@@ -128,7 +129,7 @@ const PORTFOLIO_DATA = {
       "badgeColor": "amber",
       "doi": "",
       "pdfUrl": "assets/docs/sample-paper-3.pdf",
-      "codeUrl": "https://github.com",
+      "codeUrl": "https://github.com/GAURAVHAREYRAM",
       "abstract": "Conducted deep research on distributed architectures, middleware systems, concurrency control protocols, state machine replication, and scalable communication models. Demonstrated mathematical fallacies and conceptualized theoretical models on space-time consistency and distributed consensus.",
       "bibtex": "@misc{yadav2025distributed,\n  title={Principles of Distributed Software, Concurrency Control, and Space-Time Models in Large-Scale Clusters},\n  author={Yadav, Gaurav Singh},\n  howpublished={Indian Institute of Science (IISc Bangalore) Technical Report},\n  year={2025}\n}"
     },
@@ -145,7 +146,7 @@ const PORTFOLIO_DATA = {
       "badgeColor": "blue",
       "doi": "",
       "pdfUrl": "assets/docs/sample-paper-4.pdf",
-      "codeUrl": "https://github.com",
+      "codeUrl": "https://github.com/GAURAVHAREYRAM",
       "abstract": "Developed an interactive Database Management System for patient records of a General Hospital. Implemented efficient data structures like 2D hashmaps, trie trees, priority queues, and BFS algorithms, ensuring all critical retrieval and storage operations execute in O(1) time complexity.",
       "bibtex": "@inproceedings{yadav2024hospital,\n  title={Interactive Patient Database Management System with O(1) Search via 2D Hashmaps and Tries},\n  author={Yadav, Gaurav Singh and Padmanabha, Anantha},\n  booktitle={Data Structures and Systems Proceedings, IIT Madras},\n  year={2024}\n}"
     },
@@ -162,7 +163,7 @@ const PORTFOLIO_DATA = {
       "badgeColor": "emerald",
       "doi": "",
       "pdfUrl": "assets/docs/sample-paper-1.pdf",
-      "codeUrl": "https://github.com",
+      "codeUrl": "https://github.com/GAURAVHAREYRAM",
       "abstract": "Engineered an EdTech application featuring automated assignment solving assistance, interactive quizzes, and personalized learning modules for students. Integrated video lectures, progress tracking, and assessment features to provide an engaging and adaptive learning experience.",
       "bibtex": "@article{yadav2024edtech,\n  title={Adaptive EdTech Application: Automated Assignment Assistance, Interactive Quizzes, and Personalized Learning},\n  author={Yadav, Gaurav Singh and Chandrachoodan, Nitin},\n  journal={Application Development & Systems, IIT Madras},\n  year={2024}\n}"
     }
@@ -241,6 +242,7 @@ const PORTFOLIO_DATA = {
     "skills": [
       {
         "category": "Programming Languages",
+        "color": "indigo",
         "items": [
           "C",
           "C++",
@@ -258,6 +260,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "Machine Learning & AI Tools",
+        "color": "violet",
         "items": [
           "PyTorch",
           "TensorFlow",
@@ -275,6 +278,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "Core Computer Science",
+        "color": "cyan",
         "items": [
           "Data Structures & Algorithms",
           "Operating Systems",
@@ -289,6 +293,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "Frameworks & Web Technologies",
+        "color": "emerald",
         "items": [
           "React.js",
           "Node.js",
@@ -299,6 +304,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "Developer Tools & Platforms",
+        "color": "amber",
         "items": [
           "Git & GitHub",
           "Linux",
@@ -312,6 +318,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "Mathematics for CSE & AI",
+        "color": "rose",
         "items": [
           "Linear Algebra",
           "Probability & Statistics",
@@ -326,151 +333,248 @@ const PORTFOLIO_DATA = {
     "awards": [
       {
         "title": "Department Rank 3 / 147 Students",
+        "metric": "9.66 CGPA · SPI 10",
         "issuer": "Indian Institute of Technology Madras (IITM)",
         "year": "2026",
-        "detail": "Ranked 3rd in academic standing in Computer Science department with CGPA 9.66/10.0 and perfect SPI 10/10 in Sem 4."
+        "color": "indigo",
+        "icon": "crown",
+        "detail": "Ranked 3rd in academic standing in Computer Science department with CGPA 9.66/10.0, perfect SPI 10/10 in Sem 4, and S grades (top 1%) in ML & Mathematics."
       },
       {
-        "title": "STAR TA Award (2024 Odd-Sem & 2025 Even-Sem)",
+        "title": "STAR TA Award (2024 Odd & 2025 Even)",
+        "metric": "2× Institute Honor",
         "issuer": "Indian Institute of Technology Madras",
         "year": "2025-26",
-        "detail": "Awarded by the Institute for outstanding teaching and mentoring as a Teaching Assistant in Calculus and Linear Algebra."
+        "color": "amber",
+        "icon": "star",
+        "detail": "Awarded by IIT Madras for outstanding teaching and mentoring as a Teaching Assistant in Calculus (MA 1101) and Linear Algebra (MA 2101)."
       },
       {
-        "title": "JEE Advanced – All India Rank 682 (CRL) & Rank 117 (OBC-NCL)",
+        "title": "JEE Advanced – All India Rank 682",
+        "metric": "AIR 682 · OBC 117",
         "issuer": "IIT Joint Entrance Examination",
         "year": "2022",
-        "detail": "Secured top nationwide rank among 150,000 shortlisted candidates in India's most competitive engineering entrance exam."
+        "color": "rose",
+        "icon": "flame",
+        "detail": "Secured All India Rank 682 (CRL) & Rank 117 (OBC-NCL) among 150,000 shortlisted candidates nationwide."
       },
       {
-        "title": "JEE Mains – All India Rank 412 (B.Tech)",
+        "title": "JEE Mains – All India Rank 412",
+        "metric": "Top 0.03% of 1.5M",
         "issuer": "National Testing Agency (NTA)",
         "year": "2022",
-        "detail": "Ranked 412 out of 1.5 million candidates across India (99.97+ percentile)."
+        "color": "emerald",
+        "icon": "zap",
+        "detail": "Ranked 412 out of 1.5 million candidates across India (99.97+ percentile) in B.Tech entrance examination."
       },
       {
-        "title": "KVPY Fellowship (SA Stream) – All India Rank 962",
-        "issuer": "Department of Science and Technology, Govt. of India",
+        "title": "KVPY Fellowship (SA Stream) – AIR 962",
+        "metric": "VIJYOSHI @ IISc",
+        "issuer": "Dept. of Science & Technology, Govt. of India",
         "year": "2021",
-        "detail": "Awarded national Kishore Vaigyanik Protsahan Yojana fellowship from over 50,000 candidates; attended National Science Camp VIJYOSHI at IISc Bangalore."
+        "color": "violet",
+        "icon": "atom",
+        "detail": "Awarded national KVPY fellowship from over 50,000 students and selected for the National Science Camp VIJYOSHI at IISc Bangalore."
       },
       {
-        "title": "Undergraduate Research Scholarship (6G Networking Systems)",
+        "title": "6G Networking Research Scholarship",
+        "metric": "6G Project Lead",
         "issuer": "Indian Institute of Technology Madras",
         "year": "2023",
-        "detail": "Received Institute Research Scholarship to lead research and system development for India's 6G Networking System."
+        "color": "cyan",
+        "icon": "radio-tower",
+        "detail": "Received competitive Institute Undergraduate Research Scholarship to lead a 5-member team on India's 6G Networking System Development."
       },
       {
-        "title": "Institute Rank 3 – Srinivasa Ramanujan Mathematics Competition",
+        "title": "Srinivasa Ramanujan Math Competition",
+        "metric": "Institute Rank 3",
         "issuer": "IIT Madras / SRMC",
         "year": "2023",
-        "detail": "Awarded scholarship and Institute Rank 3 in university-wide advanced mathematical competition."
+        "color": "fuchsia",
+        "icon": "sigma",
+        "detail": "Awarded merit scholarship and Institute Rank 3 in university-wide advanced mathematical problem-solving competition."
       },
       {
-        "title": "Top 1% Statewise Merit – National Standard Examination in Physics (NSEP)",
+        "title": "National Standard Exam in Physics (NSEP)",
+        "metric": "Statewise Top 1%",
         "issuer": "Indian Association of Physics Teachers (IAPT)",
         "year": "2023",
-        "detail": "Received Certificate of Merit for ranking in the top 1% statewise in national physics olympiad."
+        "color": "orange",
+        "icon": "sparkles",
+        "detail": "Received Certificate of Merit for ranking in the top 1% statewise in the national physics olympiad."
       },
       {
-        "title": "Junior Science Olympiad (JSO) – Top 10,000 Nationally",
+        "title": "Junior Science Olympiad (JSO)",
+        "metric": "Top 10K / 5M",
         "issuer": "HBCSE / National Science Olympiad",
         "year": "2016",
-        "detail": "Ranked in top 10,000 students out of 5,000,000 participating candidates across India."
+        "color": "teal",
+        "icon": "medal",
+        "detail": "Received Certificate of Merit ranking in the top 10,000 students among 5,000,000 candidates nationwide."
       }
     ]
   },
   "gallery": {
     "categories": [
       "All",
-      "Campus",
-      "Research",
-      "Academic",
-      "Talks",
-      "Hostel",
-      "DOT"
+      "Campus Diaries",
+      "DOT",
+      "Hostel"
     ],
     "photos": [
+      {
+        "id": "campus-09",
+        "category": "Campus Diaries",
+        "title": "Sudha & Shankar Innovation Hub at Night",
+        "caption": "Nighttime glow of the geodesic dome and student bicycle bays outside the IIT Madras Innovation Hub.",
+        "src": "assets/img/campus-diaries/campus-09-innovation-hub-night.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-08",
+        "category": "Campus Diaries",
+        "title": "KCB Cascading Stream at Night",
+        "caption": "Illuminated water garden and frangipani blossoms leading toward the iconic KCB building at IIT Madras.",
+        "src": "assets/img/campus-diaries/campus-08-kcb-night-stream.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-14",
+        "category": "Campus Diaries",
+        "title": "Stag Among the Cycles",
+        "caption": "An iconic IIT Madras moment — a spotted buck strolling calmly right between parked student bicycles.",
+        "src": "assets/img/campus-diaries/campus-14-deer-bicycles.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-12",
+        "category": "Campus Diaries",
+        "title": "Spotted Buck by the Forest Edge",
+        "caption": "A majestic spotted stag grazing peacefully along the wooded roadside inside the IIT Madras campus.",
+        "src": "assets/img/campus-diaries/campus-12-spotted-buck.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-01",
+        "category": "Campus Diaries",
+        "title": "Lotus Pond Outside Innovation Hub",
+        "caption": "Rain-kissed lotus pads and purple lilies blooming right in front of the Sudha & Shankar Innovation Hub.",
+        "src": "assets/img/campus-diaries/campus-01-lotus-pond.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-03",
+        "category": "Campus Diaries",
+        "title": "Monsoon Reflections on Campus",
+        "caption": "Rain-washed cycling avenue mirrored beneath overarching banyan branches after a Chennai downpour.",
+        "src": "assets/img/campus-diaries/campus-03-monsoon-lane.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-15",
+        "category": "Campus Diaries",
+        "title": "Golden Hour Botanical Gardens",
+        "caption": "Warm afternoon sunbeams across manicured rose beds and reflecting pools during my summer internship.",
+        "src": "assets/img/campus-diaries/campus-15-garden-golden-hour.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-02",
+        "category": "Campus Diaries",
+        "title": "Hostel Lane & Bicycles",
+        "caption": "Quiet palm-lined hostel street with rows of student bicycles and blooming pink flowers.",
+        "src": "assets/img/campus-diaries/campus-02-hostel-bicycles.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-05",
+        "category": "Campus Diaries",
+        "title": "Academic Block at Blue Hour",
+        "caption": "Crisp twilight over the modern academic wing as campus pathway lights flicker on for evening study.",
+        "src": "assets/img/campus-diaries/campus-05-academic-dusk.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-11",
+        "category": "Campus Diaries",
+        "title": "Morning Sunburst Over the Hostels",
+        "caption": "Early morning sun streaming through tall emerald canopy trees beside the hostel corridor.",
+        "src": "assets/img/campus-diaries/campus-11-morning-sunburst.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-06",
+        "category": "Campus Diaries",
+        "title": "Evening Garden Lights",
+        "caption": "Late evening walk past vibrant flowering shrubs and warm lights across the IIT Madras lawns.",
+        "src": "assets/img/campus-diaries/campus-06-night-garden.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-07",
+        "category": "Campus Diaries",
+        "title": "Midnight Bougainvillea",
+        "caption": "Crimson bougainvillea illuminated against the quiet night sky on campus.",
+        "src": "assets/img/campus-diaries/campus-07-midnight-bougainvillea.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-13",
+        "category": "Campus Diaries",
+        "title": "Main Gate Deer Crossing",
+        "caption": "A spotted deer pausing along the palm-lined boulevard near the IIT Madras entrance.",
+        "src": "assets/img/campus-diaries/campus-13-main-gate-deer.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-04",
+        "category": "Campus Diaries",
+        "title": "Campus Cat in the Canopy",
+        "caption": "A serene white cat resting high among the tangled forest branches of IIT Madras.",
+        "src": "assets/img/campus-diaries/campus-04-campus-cat.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-10",
+        "category": "Campus Diaries",
+        "title": "Afternoon Shade Companions",
+        "caption": "Two campus macaques resting peacefully together beneath the dappled shade of a banyan tree.",
+        "src": "assets/img/campus-diaries/campus-10-campus-macaques.jpg",
+        "date": "2025"
+      },
       {
         "id": "photo-1789990870688",
         "category": "DOT",
         "title": "Dot..😍",
-        "caption": "",
+        "caption": "My favorite campus buddy at IIT Madras.",
         "src": "assets/img/whatsapp-dot.jpeg",
         "date": "2023"
       },
       {
         "id": "photo-1789990769053",
         "category": "DOT",
-        "title": "Meet DOT..😍.. my best Buddy .",
-        "caption": "I clicked this image when i first meet DOT.. and he run away...🦌🦌",
+        "title": "Meet DOT..😍.. my best Buddy.",
+        "caption": "I clicked this image when I first met DOT.. and he ran away...🦌🦌",
         "src": "assets/img/deer.jpeg",
         "date": "2023"
       },
       {
         "id": "photo-1789990115265",
         "category": "Hostel",
-        "title": "😁First day at Collage hostel...",
-        "caption": "",
+        "title": "😁 First Day at College Hostel...",
+        "caption": "Beginning the journey at IIT Madras.",
         "src": "assets/img/whatsapp-hostel.jpeg",
         "date": "2022"
-      },
-      {
-        "id": "photo-1",
-        "category": "Campus",
-        "title": "IIT Madras Academic Quadrangle",
-        "caption": "Campus view of the Department of Computer Science and Engineering at IIT Madras.",
-        "src": "assets/img/gallery-5.svg",
-        "date": "2025"
-      },
-      {
-        "id": "photo-2",
-        "category": "Research",
-        "title": "India's 6G Networking System Project Lab",
-        "caption": "Leading the 5-member engineering team on 6G system architecture planning and wireless protocol simulations.",
-        "src": "assets/img/gallery-2.svg",
-        "date": "2025"
-      },
-      {
-        "id": "photo-3",
-        "category": "Academic",
-        "title": "IISc Bangalore Summer Internship",
-        "caption": "Research discussions on distributed systems and complexity theory at Indian Institute of Science, Bangalore.",
-        "src": "assets/img/gallery-1.svg",
-        "date": "2025"
-      },
-      {
-        "id": "photo-4",
-        "category": "Talks",
-        "title": "Teaching Assistant Tutorial Sessions",
-        "caption": "Mentoring 70 undergraduate students in Calculus and Linear Algebra via Matrices at IIT Madras.",
-        "src": "assets/img/gallery-3.svg",
-        "date": "2025"
-      },
-      {
-        "id": "photo-5",
-        "category": "Research",
-        "title": "Deep Learning & Brain Tumor MRI Model Training",
-        "caption": "GPU training pipelines for medical image segmentation and CNN feature classification under Prof. Chandrashekar Lakshminarayanan.",
-        "src": "assets/img/gallery-6.svg",
-        "date": "2025"
-      },
-      {
-        "id": "photo-6",
-        "category": "Academic",
-        "title": "VIJYOSHI National Science Camp at IISc Bangalore",
-        "caption": "Attending the National Science Camp for KVPY scholars at IISc Bangalore.",
-        "src": "assets/img/gallery-4.svg",
-        "date": "2021"
       }
     ]
   },
   "contact": {
     "heading": "Get in Touch",
-    "subheading": "Open to research collaborations, higher studies inquiries, academic discussions, and exciting technology roles.",
+    "subheading": "Open to research collaborations, consultation, higher studies inquiries, academic discussions, and exciting technology roles.",
     "office": "Department of Computer Science and Engineering, IIT Madras",
-    "officeHours": "By appointment / Email consultation",
-    "email": "cs22b027@smail.iitm.ac.in",
+    "officeHours": "By appointment · Regular email consultation",
+    "email": "gauravhareyramsinghyadav@gmail.com",
+    "collegeEmail": "cs22b027@smail.iitm.ac.in",
     "address": "Indian Institute of Technology Madras (IIT Madras)\nChennai, Tamil Nadu, 600036, India"
   }
 };

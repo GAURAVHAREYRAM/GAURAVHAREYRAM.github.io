@@ -1,14 +1,86 @@
 /**
  * =========================================================================
- * PORTFOLIO APPLICATION LOGIC — MODERN EDITORIAL & BENTO UI
+ * PORTFOLIO APPLICATION LOGIC — APPLE / GOOGLE MODERN BENTO UI
  * =========================================================================
- * Manages rendering of dynamic data, theme switching, spotlight hover cards,
- * scroll progress & reveals, publication search/filtering, BibTeX copier,
- * photo gallery lightbox, and contact utilities.
+ * Manages rendering of dynamic data, multi-color achievement cards,
+ * dual-email consultation contact, Campus Diaries gallery + lightbox,
+ * publication filtering/BibTeX, spotlight hover effects, and theme toggle.
  */
 
+const COLOR_THEMES = {
+  indigo: {
+    card: 'accent-indigo',
+    iconBox: 'bg-indigo-500/15 border-indigo-500/25 text-indigo-600 dark:text-indigo-300',
+    pill: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border-indigo-500/25',
+    issuer: 'text-indigo-600 dark:text-indigo-300',
+    dot: 'bg-indigo-500'
+  },
+  amber: {
+    card: 'accent-amber',
+    iconBox: 'bg-amber-500/15 border-amber-500/25 text-amber-600 dark:text-amber-300',
+    pill: 'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/25',
+    issuer: 'text-amber-600 dark:text-amber-300',
+    dot: 'bg-amber-500'
+  },
+  rose: {
+    card: 'accent-rose',
+    iconBox: 'bg-rose-500/15 border-rose-500/25 text-rose-600 dark:text-rose-300',
+    pill: 'bg-rose-500/15 text-rose-700 dark:text-rose-200 border-rose-500/25',
+    issuer: 'text-rose-600 dark:text-rose-300',
+    dot: 'bg-rose-500'
+  },
+  emerald: {
+    card: 'accent-emerald',
+    iconBox: 'bg-emerald-500/15 border-emerald-500/25 text-emerald-600 dark:text-emerald-300',
+    pill: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border-emerald-500/25',
+    issuer: 'text-emerald-600 dark:text-emerald-300',
+    dot: 'bg-emerald-500'
+  },
+  violet: {
+    card: 'accent-violet',
+    iconBox: 'bg-violet-500/15 border-violet-500/25 text-violet-600 dark:text-violet-300',
+    pill: 'bg-violet-500/15 text-violet-700 dark:text-violet-200 border-violet-500/25',
+    issuer: 'text-violet-600 dark:text-violet-300',
+    dot: 'bg-violet-500'
+  },
+  cyan: {
+    card: 'accent-cyan',
+    iconBox: 'bg-cyan-500/15 border-cyan-500/25 text-cyan-600 dark:text-cyan-300',
+    pill: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-200 border-cyan-500/25',
+    issuer: 'text-cyan-600 dark:text-cyan-300',
+    dot: 'bg-cyan-500'
+  },
+  fuchsia: {
+    card: 'accent-fuchsia',
+    iconBox: 'bg-fuchsia-500/15 border-fuchsia-500/25 text-fuchsia-600 dark:text-fuchsia-300',
+    pill: 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-200 border-fuchsia-500/25',
+    issuer: 'text-fuchsia-600 dark:text-fuchsia-300',
+    dot: 'bg-fuchsia-500'
+  },
+  orange: {
+    card: 'accent-orange',
+    iconBox: 'bg-orange-500/15 border-orange-500/25 text-orange-600 dark:text-orange-300',
+    pill: 'bg-orange-500/15 text-orange-800 dark:text-orange-200 border-orange-500/25',
+    issuer: 'text-orange-600 dark:text-orange-300',
+    dot: 'bg-orange-500'
+  },
+  teal: {
+    card: 'accent-teal',
+    iconBox: 'bg-teal-500/15 border-teal-500/25 text-teal-600 dark:text-teal-300',
+    pill: 'bg-teal-500/15 text-teal-800 dark:text-teal-200 border-teal-500/25',
+    issuer: 'text-teal-600 dark:text-teal-300',
+    dot: 'bg-teal-500'
+  }
+};
+
+const COLOR_ORDER = ['indigo', 'amber', 'rose', 'emerald', 'violet', 'cyan', 'fuchsia', 'orange', 'teal'];
+
+function getColorTheme(colorName, fallbackIdx = 0) {
+  if (colorName && COLOR_THEMES[colorName]) return COLOR_THEMES[colorName];
+  return COLOR_THEMES[COLOR_ORDER[fallbackIdx % COLOR_ORDER.length]];
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Only apply localStorage Admin Studio draft on localhost, and only if it matches the latest dataVersion
   const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   if (isLocalHost) {
     try {
@@ -35,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render All Content from PORTFOLIO_DATA
   renderPersonal();
+  renderAchievementsShowcase();
   renderNews();
   renderPublications();
   renderResume();
@@ -67,7 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Render Lucide icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
@@ -118,7 +190,6 @@ function initNav() {
     });
   }
 
-  // Active pill link highlighting on scroll
   const sections = document.querySelectorAll('section[id]');
   const updateActiveNav = () => {
     const scrollY = window.pageYOffset;
@@ -171,7 +242,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
 
   targets.forEach(el => observer.observe(el));
 }
@@ -206,12 +277,11 @@ function renderPersonal() {
   const contactSocials = document.getElementById('contact-social-links');
   const scholarLink = document.getElementById('scholar-profile-link');
 
-  // Render editorial serif styling on the surname
   if (heroName && p.name) {
     const parts = p.name.trim().split(/\s+/);
     if (parts.length > 1) {
       const last = parts.pop();
-      heroName.innerHTML = `${parts.join(' ')} <span class="font-editorial italic font-normal gradient-text text-[1.12em]">${last}</span>`;
+      heroName.innerHTML = `${parts.join(' ')} <span class="gradient-text">${last}</span>`;
     } else {
       heroName.textContent = p.name;
     }
@@ -226,10 +296,9 @@ function renderPersonal() {
     heroAvatar.alt = p.name;
   }
 
-  // Render Social Links (Hero + Contact Card)
   if (p.socialLinks) {
     const socialMarkup = p.socialLinks.map(link => `
-      <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+      <a href="${link.url}" ${link.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer"'}
          class="group inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 dark:bg-white/[0.06] hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-200 border border-slate-200/90 dark:border-white/10 hover:border-indigo-400/40 transition-all hover:-translate-y-0.5 text-xs font-medium backdrop-blur-md"
          title="${link.name}">
         <i data-lucide="${link.icon}" class="w-3.5 h-3.5"></i>
@@ -240,37 +309,78 @@ function renderPersonal() {
     if (heroSocials) heroSocials.innerHTML = socialMarkup;
     if (contactSocials) contactSocials.innerHTML = socialMarkup;
 
-    // Wire Google Scholar CTA in Publications section to user's actual Scholar URL
     const scholarEntry = p.socialLinks.find(l => l.name.toLowerCase().includes('scholar'));
     if (scholarLink && scholarEntry && scholarEntry.url) {
       scholarLink.href = scholarEntry.url;
     }
   }
 
-  // About Long Narrative
   const aboutTextContainer = document.getElementById('about-text-container');
   if (aboutTextContainer && p.aboutLong) {
     aboutTextContainer.innerHTML = p.aboutLong.map((paragraph, idx) => `
-      <p class="${idx === 0 ? 'text-slate-800 dark:text-slate-100 font-medium text-base leading-relaxed' : 'text-slate-600 dark:text-slate-300/90 leading-relaxed'}">${paragraph}</p>
+      <p class="${idx === 0 ? 'text-slate-900 dark:text-slate-100 font-medium text-base leading-relaxed' : 'text-slate-600 dark:text-slate-300/90 leading-relaxed'}">${paragraph}</p>
     `).join('');
   }
 
-  // Research Interests Pills
   const interestsContainer = document.getElementById('research-interests-container');
   if (interestsContainer && p.researchInterests) {
-    interestsContainer.innerHTML = p.researchInterests.map(interest => `
-      <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold bg-slate-900/[0.04] dark:bg-white/[0.05] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10 hover:border-indigo-500/40 hover:bg-indigo-500/10 transition-colors">
-        <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400"></span>
+    const dotColors = ['bg-indigo-500', 'bg-violet-500', 'bg-cyan-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
+    interestsContainer.innerHTML = p.researchInterests.map((interest, idx) => `
+      <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white/75 dark:bg-white/[0.06] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/10 hover:border-violet-400/50 transition-colors">
+        <span class="w-2 h-2 rounded-full ${dotColors[idx % dotColors.length]}"></span>
         ${interest}
       </span>
     `).join('');
   }
 
-  // Resume Download Button Link
   const resumeDownloadBtn = document.getElementById('download-resume-btn');
   if (resumeDownloadBtn && p.resumePdf) {
     resumeDownloadBtn.href = p.resumePdf;
   }
+}
+
+/* =========================================================================
+   3B. Render Vibrant Multi-Color Achievements & Honors Grid
+   ========================================================================= */
+function renderAchievementsShowcase() {
+  const grid = document.getElementById('achievements-showcase-grid');
+  const awards = PORTFOLIO_DATA.resume && PORTFOLIO_DATA.resume.awards;
+  if (!grid || !awards) return;
+
+  grid.innerHTML = awards.map((award, idx) => {
+    const theme = getColorTheme(award.color, idx);
+    const iconName = award.icon || 'award';
+
+    return `
+      <div class="color-card ${theme.card} rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl border ${theme.iconBox} flex items-center justify-center shrink-0">
+              <i data-lucide="${iconName}" class="w-5 h-5"></i>
+            </div>
+            <div class="flex flex-col items-end gap-1.5">
+              ${award.metric ? `
+                <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border ${theme.pill}">
+                  ${award.metric}
+                </span>
+              ` : ''}
+              <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 font-medium">${award.year}</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-base sm:text-lg font-bold text-slate-950 dark:text-white leading-snug mb-1.5">
+            ${award.title}
+          </h3>
+          <p class="text-xs font-semibold ${theme.issuer} mb-2.5">
+            ${award.issuer}
+          </p>
+          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed">
+            ${award.detail}
+          </p>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 /* =========================================================================
@@ -280,9 +390,17 @@ function renderNews() {
   const container = document.getElementById('news-container');
   if (!container || !PORTFOLIO_DATA.news) return;
 
-  container.innerHTML = PORTFOLIO_DATA.news.map(item => `
-    <div class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-900/[0.025] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.07] hover:border-indigo-500/35 transition-all">
-      <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+  const badgeColors = [
+    'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+    'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/25',
+    'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+    'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
+    'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25'
+  ];
+
+  container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => `
+    <div class="group flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/[0.025] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] hover:border-indigo-500/35 transition-all">
+      <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${badgeColors[idx % badgeColors.length]}">
         ${item.date}
       </span>
       <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.text}</p>
@@ -336,7 +454,7 @@ function renderPublications() {
     listContainer.innerHTML = `
       <div class="bento-card rounded-3xl text-center py-14 px-6">
         <i data-lucide="file-search" class="w-10 h-10 mx-auto text-slate-400 mb-3"></i>
-        <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">No matching papers</h4>
+        <h4 class="font-display text-base font-bold text-slate-800 dark:text-slate-200">No matching papers</h4>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Try a different keyword or switch back to All.</p>
       </div>
     `;
@@ -374,7 +492,7 @@ function renderPublications() {
           ` : ''}
         </div>
 
-        <h3 class="text-lg sm:text-xl font-bold text-slate-950 dark:text-white leading-snug mb-2.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-white leading-snug mb-2.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
           ${pub.title}
         </h3>
 
@@ -495,7 +613,7 @@ window.copyBibtex = function(id) {
 };
 
 /* =========================================================================
-   6. Render Resume / CV Sections
+   6. Render Resume / CV Sections (With Multi-Color Skill & Award Cards)
    ========================================================================= */
 function renderResume() {
   const r = PORTFOLIO_DATA.resume;
@@ -509,7 +627,7 @@ function renderResume() {
         <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 dark:ring-indigo-500/25"></div>
         <div class="bento-card rounded-3xl p-5 sm:p-6">
           <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-            <h4 class="text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
+            <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.role}</h4>
             <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0">
               ${item.period}
             </span>
@@ -536,7 +654,7 @@ function renderResume() {
         <div class="absolute left-0 top-5 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20 dark:ring-violet-500/25"></div>
         <div class="bento-card rounded-3xl p-5 sm:p-6">
           <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
-            <h4 class="text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
+            <h4 class="font-display text-base font-bold text-slate-950 dark:text-white leading-snug">${item.degree}</h4>
             <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 shrink-0">
               ${item.period}
             </span>
@@ -548,49 +666,56 @@ function renderResume() {
     `).join('');
   }
 
-  // Skills Matrix
+  // Multi-Color Technical Skills Cards
   const skillsContainer = document.getElementById('resume-skills-container');
   if (skillsContainer && r.skills) {
-    skillsContainer.innerHTML = r.skills.map(group => `
-      <div class="bento-card rounded-3xl p-5">
-        <h5 class="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 uppercase tracking-widest mb-3.5 flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-          ${group.category}
-        </h5>
-        <div class="flex flex-wrap gap-1.5">
-          ${group.items.map(skill => `
-            <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-900/[0.04] dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-indigo-400/50 hover:text-indigo-600 dark:hover:text-indigo-200 transition-colors">
-              ${skill}
-            </span>
-          `).join('')}
+    skillsContainer.innerHTML = r.skills.map((group, idx) => {
+      const theme = getColorTheme(group.color, idx);
+      return `
+        <div class="color-card ${theme.card} rounded-3xl p-5">
+          <h5 class="font-mono text-[11px] font-bold ${theme.issuer} uppercase tracking-widest mb-3.5 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full ${theme.dot}"></span>
+            ${group.category}
+          </h5>
+          <div class="flex flex-wrap gap-1.5">
+            ${group.items.map(skill => `
+              <span class="px-3 py-1 text-xs font-medium rounded-full bg-white/75 dark:bg-white/[0.07] border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100">
+                ${skill}
+              </span>
+            `).join('')}
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
-  // Awards & Honors
+  // Color-Coded Compact Awards Summary in CV
   const awardsContainer = document.getElementById('resume-awards-container');
   if (awardsContainer && r.awards) {
-    awardsContainer.innerHTML = r.awards.map(award => `
-      <div class="bento-card rounded-2xl p-4 flex items-start gap-3.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-          <i data-lucide="award" class="w-4 h-4"></i>
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h5 class="text-sm font-bold text-slate-950 dark:text-white leading-snug">${award.title}</h5>
-            <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">${award.year}</span>
+    awardsContainer.innerHTML = r.awards.map((award, idx) => {
+      const theme = getColorTheme(award.color, idx);
+      const iconName = award.icon || 'award';
+      return `
+        <div class="color-card ${theme.card} rounded-2xl p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="${iconName}" class="w-4 h-4"></i>
           </div>
-          <p class="text-xs font-medium text-indigo-600 dark:text-indigo-300 mt-0.5">${award.issuer}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${award.detail}</p>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h5 class="font-display text-sm font-bold text-slate-950 dark:text-white leading-snug">${award.title}</h5>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border ${theme.pill} font-semibold">${award.year}</span>
+            </div>
+            <p class="text-xs font-semibold ${theme.issuer} mt-0.5">${award.issuer}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300/85 mt-1 leading-relaxed">${award.detail}</p>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 }
 
 /* =========================================================================
-   7. Render Photo Gallery & Cinematic Lightbox Viewer
+   7. Render Campus Diaries Photo Gallery & Cinematic Lightbox Viewer
    ========================================================================= */
 let currentGalleryCategory = "All";
 let activePhotoIndex = 0;
@@ -603,15 +728,22 @@ function renderGallery() {
   if (!grid || !g) return;
 
   if (catContainer && g.categories) {
-    catContainer.innerHTML = g.categories.map(cat => `
-      <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-        cat === currentGalleryCategory
-          ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-sm'
-          : 'bg-white/75 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10'
-      }" data-cat="${cat}">
-        ${cat}
-      </button>
-    `).join('');
+    catContainer.innerHTML = g.categories.map(cat => {
+      const count = cat === "All"
+        ? g.photos.length
+        : g.photos.filter(p => p.category === cat).length;
+
+      return `
+        <button class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
+          cat === currentGalleryCategory
+            ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-sm'
+            : 'bg-white/75 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10'
+        }" data-cat="${cat}">
+          <span>${cat}</span>
+          <span class="font-mono text-[10px] opacity-70">${count}</span>
+        </button>
+      `;
+    }).join('');
   }
 
   visiblePhotos = g.photos.filter(p => currentGalleryCategory === "All" || p.category === currentGalleryCategory);
@@ -624,16 +756,14 @@ function renderGallery() {
              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
       </div>
 
-      <!-- Top-right expand affordance -->
       <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
       </div>
 
-      <!-- Persistent subtle bottom vignette with richer hover reveal -->
       <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-5 pt-14 text-white transition-all duration-300">
-        <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-indigo-300">${photo.category} · ${photo.date}</span>
-        <h4 class="text-sm sm:text-base font-bold leading-snug mt-0.5">${photo.title}</h4>
-        ${photo.caption ? `<p class="text-xs text-slate-300 line-clamp-2 mt-1 opacity-80 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">${photo.category} · ${photo.date}</span>
+        <h4 class="font-display text-sm sm:text-base font-bold leading-snug mt-0.5">${photo.title}</h4>
+        ${photo.caption ? `<p class="text-xs text-slate-300 line-clamp-2 mt-1 opacity-85 group-hover:opacity-100 transition-opacity">${photo.caption}</p>` : ''}
       </div>
     </div>
   `).join('');
@@ -719,7 +849,7 @@ function updateLightboxContent() {
 }
 
 /* =========================================================================
-   8. Contact Form & Quick Copy Utility
+   8. Dual-Email Consultation Contact & Quick Copy Utility
    ========================================================================= */
 function renderContact() {
   const c = PORTFOLIO_DATA.contact;
@@ -730,21 +860,33 @@ function renderContact() {
   const officeEl = document.getElementById('contact-office');
   const officeHoursEl = document.getElementById('contact-office-hours');
   const emailEl = document.getElementById('contact-email');
+  const collegeEmailEl = document.getElementById('contact-college-email');
   const addressEl = document.getElementById('contact-address');
+
+  const regularEmail = (c && c.email) || (p && p.email) || 'gauravhareyramsinghyadav@gmail.com';
+  const collegeEmail = (c && c.collegeEmail) || (p && p.collegeEmail) || 'cs22b027@smail.iitm.ac.in';
 
   if (subheading) subheading.textContent = c.subheading;
   if (officeEl) officeEl.textContent = c.office;
   if (officeHoursEl) officeHoursEl.textContent = c.officeHours;
-  if (emailEl && p) {
-    emailEl.textContent = p.email;
-    emailEl.href = `mailto:${p.email}`;
+  if (emailEl) {
+    emailEl.textContent = regularEmail;
+    emailEl.href = `mailto:${regularEmail}`;
+  }
+  if (collegeEmailEl) {
+    collegeEmailEl.textContent = collegeEmail;
+    collegeEmailEl.href = `mailto:${collegeEmail}`;
   }
   if (addressEl) addressEl.textContent = c.address;
 }
 
-window.copyContactEmail = function() {
-  const email = PORTFOLIO_DATA.personal && PORTFOLIO_DATA.personal.email;
-  if (!email) return;
+window.copyEmailAddress = function(kind = 'regular') {
+  const c = PORTFOLIO_DATA.contact || {};
+  const p = PORTFOLIO_DATA.personal || {};
+  const email = kind === 'college'
+    ? (c.collegeEmail || p.collegeEmail || 'cs22b027@smail.iitm.ac.in')
+    : (c.email || p.email || 'gauravhareyramsinghyadav@gmail.com');
+
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(email).then(() => {
       showToast(`Copied ${email} to clipboard!`, "success");
@@ -765,11 +907,15 @@ function initContactForm() {
     const subject = document.getElementById('form-subject').value;
     const message = document.getElementById('form-message').value;
 
-    const targetEmail = PORTFOLIO_DATA.personal.email;
-    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(`[Website Contact] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${message}`)}`;
+    // Sends to regular consultation email
+    const targetEmail = (PORTFOLIO_DATA.contact && PORTFOLIO_DATA.contact.email)
+      || (PORTFOLIO_DATA.personal && PORTFOLIO_DATA.personal.email)
+      || 'gauravhareyramsinghyadav@gmail.com';
+
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(`[Consultation / Inquiry] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${message}`)}`;
 
     window.location.href = mailtoUrl;
-    showToast("Launching your email client to send the message!", "info");
+    showToast("Launching your email client for consultation!", "info");
     form.reset();
   });
 }
