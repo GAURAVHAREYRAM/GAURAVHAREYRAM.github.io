@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v11",
+  "dataVersion": "2026-12-09-v14",
   "personal": {
     "name": "GAURAV HAREYRAM SINGH YADAV",
     "rollNumber": "CS22B027",
@@ -185,7 +185,7 @@ const PORTFOLIO_DATA = {
         "institution": "Academic Global School",
         "period": "2021",
         "location": "India",
-        "description": "Percentage: 95.00%. Recipient of prestigious KVPY (SA stream) Fellowship with All India Rank 962. Statewise top 1% Certificate of Merit in National Standard Examination in Physics (NSEP)."
+        "description": "Percentage: 95.00%. Recipient of prestigious KVPY (SA stream) Fellowship with All India Rank 162. Statewise top 1% Certificate of Merit in National Standard Examination in Physics (NSEP)."
       },
       {
         "degree": "Matriculation (CBSE Board - Class X)",
@@ -353,31 +353,31 @@ const PORTFOLIO_DATA = {
         "detail": "Awarded by IIT Madras for outstanding teaching and mentoring as a Teaching Assistant in Calculus (MA 1101) and Linear Algebra (MA 2101)."
       },
       {
-        "title": "JEE Advanced – All India Rank 187",
-        "metric": "AIR 187 · OBC 117",
+        "title": "JEE Advanced – All India Rank 412",
+        "metric": "AIR 412 · OBC-NCL 117",
         "issuer": "IIT Joint Entrance Examination",
         "year": "2022",
         "color": "rose",
         "icon": "flame",
-        "detail": "Secured All India Rank 187 (CRL) & Rank 117 (OBC-NCL) among 150,000 shortlisted candidates nationwide."
+        "detail": "Secured All India Rank 412 (CRL) & OBC-NCL Category Rank 117 among 150,000 shortlisted candidates nationwide."
       },
       {
-        "title": "JEE Mains – All India Rank 117",
-        "metric": "Top 0.01% of 1.5M",
+        "title": "JEE Mains – All India Rank 87",
+        "metric": "AIR 87 · Top 0.01%",
         "issuer": "National Testing Agency (NTA)",
         "year": "2022",
         "color": "emerald",
         "icon": "zap",
-        "detail": "Ranked 117 out of 1.5 million candidates across India (99.99+ percentile) in B.Tech entrance examination."
+        "detail": "Secured All India Rank 87 out of 1.5 million candidates across India (99.99+ percentile) in B.Tech entrance examination."
       },
       {
-        "title": "KVPY Fellowship (SA Stream) – AIR 962",
-        "metric": "VIJYOSHI @ IISc",
+        "title": "KVPY Fellowship (SA Stream) – AIR 162",
+        "metric": "AIR 162 · VIJYOSHI",
         "issuer": "Dept. of Science & Technology, Govt. of India",
         "year": "2021",
         "color": "violet",
         "icon": "atom",
-        "detail": "Awarded national KVPY fellowship from over 50,000 students and selected for the National Science Camp VIJYOSHI at IISc Bangalore."
+        "detail": "Awarded national KVPY fellowship with All India Rank 162 from over 50,000 students and selected for the National Science Camp VIJYOSHI at IISc Bangalore."
       },
       {
         "title": "6G Networking Research Scholarship",
