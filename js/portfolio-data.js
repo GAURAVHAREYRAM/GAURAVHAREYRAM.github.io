@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-22-v18",
+  "dataVersion": "2026-12-22-v19",
   "visitorTracking": {
     "enabled": true,
     "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
@@ -359,7 +359,7 @@ const PORTFOLIO_DATA = {
         "detail": "Awarded by IIT Madras for outstanding teaching and mentoring as a Teaching Assistant in Calculus (MA 1101) and Linear Algebra (MA 2101)."
       },
       {
-        "title": "JEE Advanced – All India Rank 412",
+        "title": "JEE Advanced – All India Rank 117",
         "metric": "AIR 412 · OBC-NCL 117",
         "issuer": "IIT Joint Entrance Examination",
         "year": "2022",

@@ -50,7 +50,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261222-v18" />
+  <link rel="stylesheet" href="css/style.css?v=20261222-v19" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -81,7 +81,7 @@
        FLOATING GLASS PILL NAVIGATION BAR
        ======================================================================= -->
   <nav class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-4">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <div class="floating-nav rounded-full px-2.5 sm:px-4 h-13 sm:h-14 py-1.5 flex items-center justify-between gap-2">
 
         <!-- Custom G Brand Logo & Name -->
@@ -312,8 +312,8 @@
                 <div class="luxe-underline" style="background: linear-gradient(90deg, #60a5fa, #38bdf8, transparent); box-shadow: 0 0 10px rgba(96, 165, 250, 0.75);"></div>
               </div>
             </div>
-            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-blue-50 to-blue-200 bg-clip-text text-transparent">
-              9.66<span class="text-lg sm:text-xl font-bold text-blue-200/90">/10</span>
+            <p class="font-display text-2xl sm:text-[1.85rem] xl:text-[1.95rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-blue-50 to-blue-200 bg-clip-text text-transparent">
+              9.66<span class="text-base sm:text-lg font-bold text-blue-200/90">/10</span>
             </p>
             <div class="flex items-center gap-1.5 text-xs font-medium text-blue-100/90">
               <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-blue-300 shrink-0"></i>
@@ -367,7 +367,7 @@
                 <div class="luxe-underline" style="background: linear-gradient(90deg, #f472b6, #e879f9, transparent); box-shadow: 0 0 10px rgba(244, 114, 182, 0.75);"></div>
               </div>
             </div>
-            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-pink-300 to-fuchsia-300 bg-clip-text text-transparent">
+            <p class="font-display text-2xl sm:text-[1.85rem] xl:text-[1.95rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-pink-300 to-fuchsia-300 bg-clip-text text-transparent">
               AIR 87
             </p>
             <div class="flex items-center gap-1.5 text-xs font-medium text-pink-100/90">
@@ -423,7 +423,7 @@
                 <div class="luxe-underline" style="background: linear-gradient(90deg, #2dd4bf, #22d3ee, transparent); box-shadow: 0 0 10px rgba(45, 212, 191, 0.75);"></div>
               </div>
             </div>
-            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-cyan-50 to-teal-200 bg-clip-text text-transparent">
+            <p class="font-display text-2xl sm:text-[1.85rem] xl:text-[1.95rem] font-extrabold tracking-tight leading-none bg-gradient-to-b from-white via-cyan-50 to-teal-200 bg-clip-text text-transparent">
               6G &amp; IISc
             </p>
             <div class="flex items-center gap-1.5 text-xs font-medium text-teal-100/90">
@@ -489,7 +489,7 @@
                 <div class="luxe-underline" style="background: linear-gradient(90deg, #fbbf24, #f59e0b, transparent); box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);"></div>
               </div>
             </div>
-            <p class="font-display text-3xl sm:text-[2.1rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-yellow-200 to-amber-300 bg-clip-text text-transparent">
+            <p class="font-display text-2xl sm:text-[1.85rem] xl:text-[1.95rem] font-extrabold tracking-tight leading-none bg-gradient-to-r from-amber-100 via-yellow-200 to-amber-300 bg-clip-text text-transparent">
               STAR TA
             </p>
             <div class="flex items-center gap-1.5 text-xs font-medium text-amber-100/90">
@@ -589,10 +589,20 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400">2017 Olympiads → JEE → IIT Madras CSE → IISc Bangalore → 2026</p>
             </div>
           </div>
-          <span class="font-mono text-[10.5px] uppercase tracking-wider text-slate-400 self-start sm:self-auto">Swipe or scroll →</span>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">Drag or click</span>
+            <button type="button" id="journey-scroll-left" onclick="scrollJourneyRibbon(-1)" aria-label="Scroll journey left"
+                    class="glass-tile w-8 h-8 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-blue-500 cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="journey-scroll-right" onclick="scrollJourneyRibbon(1)" aria-label="Scroll journey right"
+                    class="glass-tile w-8 h-8 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-blue-500 cursor-pointer">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
-        <div id="journey-ribbon-container" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+        <div id="journey-ribbon-container" class="journey-scroll-rail flex gap-4 overflow-x-auto pb-3 scroll-smooth select-none">
           <!-- Rendered dynamically from portfolio-data.js -->
         </div>
       </div>
@@ -1290,7 +1300,7 @@
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261222-v18"></script>
-  <script src="js/app.js?v=20261222-v18"></script>
+  <script src="js/portfolio-data.js?v=20261222-v19"></script>
+  <script src="js/app.js?v=20261222-v19"></script>
 </body>
 </html>

@@ -1493,7 +1493,7 @@ function renderJourneyRibbon() {
   container.innerHTML = items.map((m, idx) => {
     const theme = getColorTheme(m.color, idx);
     return `
-      <div class="color-card ${theme.card} snap-start shrink-0 w-[225px] sm:w-[240px] rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+      <div class="color-card ${theme.card} shrink-0 w-[250px] sm:w-[270px] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${theme.pill}">${m.year}</span>
           <div class="w-8 h-8 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">
@@ -1501,13 +1501,68 @@ function renderJourneyRibbon() {
           </div>
         </div>
         <div>
-          <h4 class="font-display text-sm font-bold text-slate-950 dark:text-white leading-snug">${m.title}</h4>
-          <p class="font-mono text-[10.5px] font-semibold ${theme.issuer} mt-0.5">${m.badge}</p>
-          <p class="text-[11.5px] text-slate-600 dark:text-slate-300/85 mt-1.5 leading-relaxed">${m.detail}</p>
+          <h4 class="font-display text-sm sm:text-base font-bold text-slate-950 dark:text-white leading-snug">${m.title}</h4>
+          <p class="font-mono text-[11px] font-semibold ${theme.issuer} mt-0.5">${m.badge}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300/85 mt-1.5 leading-relaxed">${m.detail}</p>
         </div>
       </div>
     `;
   }).join('');
+
+  initJourneyRibbonControls(container);
+}
+
+window.scrollJourneyRibbon = function(direction) {
+  const container = document.getElementById('journey-ribbon-container');
+  if (!container) return;
+  const step = Math.max(260, Math.round(container.clientWidth * 0.72));
+  container.scrollBy({ left: direction * step, behavior: 'smooth' });
+};
+
+function initJourneyRibbonControls(container) {
+  if (!container || container.dataset.scrollBound === '1') return;
+  container.dataset.scrollBound = '1';
+
+  // 1. Desktop click-and-drag horizontal scrolling
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.pageX - container.offsetLeft;
+    startScrollLeft = container.scrollLeft;
+    container.style.scrollBehavior = 'auto';
+  });
+
+  const stopDrag = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    container.style.scrollBehavior = 'smooth';
+  };
+
+  window.addEventListener('mouseup', stopDrag);
+  container.addEventListener('mouseleave', stopDrag);
+
+  container.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - container.offsetLeft;
+    const walk = (x - startX) * 1.4;
+    container.scrollLeft = startScrollLeft - walk;
+  });
+
+  // 2. Smooth mouse-wheel horizontal scrolling when hovering over the ribbon
+  container.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      const atStart = container.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - 2 && e.deltaY > 0;
+      if (!atStart && !atEnd) {
+        e.preventDefault();
+        container.scrollLeft += e.deltaY * 1.1;
+      }
+    }
+  }, { passive: false });
 }
 
 /* =========================================================================

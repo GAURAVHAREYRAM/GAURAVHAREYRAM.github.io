@@ -32,10 +32,23 @@ html.dark {
   --spotlight-color: rgba(var(--dyn-accent-rgb), 0.16);
 }
 
-/* Smooth Scrolling */
+/* Smooth Scrolling & Enhanced Global Typography Scale (+2-3pt readability) */
 html {
+  font-size: 18px;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 639px) {
+  html {
+    font-size: 16.5px;
+  }
 }
 
 body {
@@ -52,6 +65,36 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Sleek Thin Horizontal Scroll Rail (Journey Ribbon) */
+.journey-scroll-rail {
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--dyn-accent-rgb), 0.45) transparent;
+}
+
+.journey-scroll-rail:active {
+  cursor: grabbing;
+}
+
+.journey-scroll-rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.journey-scroll-rail::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 9999px;
+}
+
+.journey-scroll-rail::-webkit-scrollbar-thumb {
+  background: rgba(var(--dyn-accent-rgb), 0.5);
+  border-radius: 9999px;
+}
+
+.journey-scroll-rail::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--dyn-accent-rgb), 0.78);
 }
 
 /* Mobile-tuned ambient orbs & safe areas */
