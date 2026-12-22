@@ -1,15 +1,15 @@
 /**
  * =========================================================================
- * PORTFOLIO DATA CONFIGURATION
+ * PORTFOLIO DATA CONFIGURATION (Auto-saved via Admin Portal)
  * =========================================================================
- * GAURAV HAREYRAM SINGH YADAV — IIT Madras (CSE & AI/ML)
+ * Updated on: portfolio-website
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-22-v16",
+  "dataVersion": "2026-12-22-v17",
   "visitorTracking": {
     "enabled": true,
-    "endpointUrl": "",
+    "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
     "gateTitle": "Welcome to Gaurav's Portfolio",
     "gateSubtitle": "Please enter your name and email or mobile number to access my profile, research manuscripts, and CV."
   },
