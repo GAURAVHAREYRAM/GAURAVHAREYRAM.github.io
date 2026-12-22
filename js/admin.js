@@ -859,11 +859,11 @@ function doPost(e) {
 
     if (name && contact) {
       sheet.appendRow([ts, eventName, name, contact, contactType, target, device, pageUrl, referrer]);
-      if (ALERT_EMAIL && eventName.indexOf("CV") === 0) {
+      if (ALERT_EMAIL) {
         MailApp.sendEmail(
           ALERT_EMAIL,
-          "[Portfolio Alert] " + eventName + " by " + name,
-          "Event: " + eventName + "\\nName: " + name + "\\nContact (" + contactType + "): " + contact + "\\nTime (IST): " + ts + "\\nTarget: " + target + "\\nDevice: " + device
+          "[Portfolio Alert] " + eventName + " — " + name,
+          "Event: " + eventName + "\\nVisitor Name: " + name + "\\nContact (" + contactType + "): " + contact + "\\nTime (IST): " + ts + "\\nTarget: " + target + "\\nDevice: " + device + "\\nReferrer: " + referrer
         );
       }
     }
