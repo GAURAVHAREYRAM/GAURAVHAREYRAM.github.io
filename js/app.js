@@ -138,10 +138,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render All Content from PORTFOLIO_DATA
   renderPersonal();
+  renderJourneyRibbon();
   renderAchievementsShowcase();
   renderNews();
   renderPublications();
   renderResume();
+  renderCourseworkMatrix();
   renderGallery();
   renderContact();
 
@@ -151,10 +153,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollColorMorph();
   initScrollReveal();
   initSpotlightCards();
+  init3DGlassTilt();
   initPublicationFilters();
   initGalleryFilters();
   initLightbox();
   initContactForm();
+  initCommandPalette();
+  initPdfViewer();
   initVisitorGateAndTracking(isLocalHost);
 
   // Show Owner Portal link only if running locally on owner's computer
@@ -717,11 +722,11 @@ function renderPublications() {
           </button>
 
           ${pub.pdfUrl ? `
-            <a href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-700 dark:text-blue-200 bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/25 transition-colors">
+            <button type="button" onclick="openPdfViewer('${pub.pdfUrl}', '${pub.title.replace(/'/g, "\\'")}', '${(pub.venue || 'Research Manuscript').replace(/'/g, "\\'")}', false)"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-700 dark:text-blue-200 bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/25 transition-colors cursor-pointer">
               <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
               <span>${pub.pages ? 'Read PDF Manuscript' : 'PDF'}</span>
-            </a>
+            </button>
           ` : ''}
 
           ${pub.codeUrl ? `
@@ -1336,7 +1341,7 @@ function executeCvAction(el) {
   } else if (action === 'view') {
     sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
     const href = el.getAttribute('href');
-    if (href) window.open(href, '_blank', 'noopener,noreferrer');
+    if (href) openPdfViewer(href, "GAURAV HAREYRAM SINGH YADAV — Curriculum Vitae", "Official IIT Madras Resume PDF", true);
   } else if (action === 'print') {
     sendVisitorLogEvent('CV Print', source);
     setTimeout(() => window.print(), 120);
@@ -1464,13 +1469,360 @@ function initVisitorGateAndTracking(isLocalHost) {
         showToast('Downloading Gaurav\'s Resume PDF...', 'success');
         // Allow native anchor download to proceed immediately
       } else if (action === 'view') {
+        e.preventDefault();
         sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
-        // Allow native target="_blank" to open cleanly
+        const href = el.getAttribute('href');
+        if (href) openPdfViewer(href, "GAURAV HAREYRAM SINGH YADAV — Curriculum Vitae", "Official IIT Madras Resume PDF", true);
       } else if (action === 'print') {
         e.preventDefault();
         sendVisitorLogEvent('CV Print', source);
         setTimeout(() => window.print(), 120);
       }
     });
+  });
+}
+
+/* =========================================================================
+   11. Visual Academic Milestone Journey Ribbon (2017 -> 2026)
+   ========================================================================= */
+function renderJourneyRibbon() {
+  const container = document.getElementById('journey-ribbon-container');
+  const items = PORTFOLIO_DATA.journey;
+  if (!container || !Array.isArray(items)) return;
+
+  container.innerHTML = items.map((m, idx) => {
+    const theme = getColorTheme(m.color, idx);
+    return `
+      <div class="color-card ${theme.card} snap-start shrink-0 w-[225px] sm:w-[240px] rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${theme.pill}">${m.year}</span>
+          <div class="w-8 h-8 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">
+            <i data-lucide="${m.icon || 'award'}" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-display text-sm font-bold text-slate-950 dark:text-white leading-snug">${m.title}</h4>
+          <p class="font-mono text-[10.5px] font-semibold ${theme.issuer} mt-0.5">${m.badge}</p>
+          <p class="text-[11.5px] text-slate-600 dark:text-slate-300/85 mt-1.5 leading-relaxed">${m.detail}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================================
+   12. Filterable IIT Madras & IISc Bangalore Key Coursework Matrix
+   ========================================================================= */
+let activeCourseTrack = 'All';
+
+function renderCourseworkMatrix() {
+  const tabsEl = document.getElementById('coursework-tabs');
+  const gridEl = document.getElementById('coursework-grid');
+  const groups = PORTFOLIO_DATA.coursework;
+  if (!tabsEl || !gridEl || !Array.isArray(groups)) return;
+
+  const tracks = ['All', ...groups.map(g => g.track)];
+  tabsEl.innerHTML = tracks.map(tr => `
+    <button type="button" onclick="setCourseworkTrack('${tr.replace(/'/g, "\\'")}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              tr === activeCourseTrack
+                ? 'pill-gradient-active'
+                : 'glass-tile text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+            }">
+      ${tr}
+    </button>
+  `).join('');
+
+  const visible = activeCourseTrack === 'All'
+    ? groups
+    : groups.filter(g => g.track === activeCourseTrack);
+
+  gridEl.innerHTML = visible.map((g, idx) => {
+    const theme = getColorTheme(g.color, idx);
+    return `
+      <div class="color-card ${theme.card} rounded-3xl p-5 flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">
+              <i data-lucide="${g.icon || 'book-open'}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-display text-sm sm:text-base font-bold text-slate-950 dark:text-white leading-tight truncate">${g.label}</h4>
+              <span class="font-mono text-[10px] uppercase tracking-wider ${theme.issuer} font-semibold">${g.courses.length} Courses</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${g.courses.map(c => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11.5px] font-medium ${
+              c.highlight
+                ? `border ${theme.pill} font-semibold shadow-xs`
+                : 'bg-white/70 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100'
+            }">
+              <span>${c.name}</span>
+              ${c.code ? `<span class="font-mono text-[9.5px] opacity-75">· ${c.code}</span>` : ''}
+            </span>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+window.setCourseworkTrack = function(track) {
+  activeCourseTrack = track;
+  renderCourseworkMatrix();
+};
+
+/* =========================================================================
+   13. Subtle Desktop 3D Glass Tilt & Specular Glare on Showcase Cards
+   ========================================================================= */
+function init3DGlassTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const targets = document.querySelectorAll('.luxe-card, #achievements-showcase-grid .color-card');
+  targets.forEach(card => {
+    card.classList.add('tilt-card');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 9;
+      const rotX = (0.5 - py) * 9;
+      card.classList.add('is-tilting');
+      card.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.transform = '';
+    });
+  });
+}
+
+/* =========================================================================
+   14. Quick Command Palette (Ctrl + K / Cmd + K)
+   ========================================================================= */
+let cmdItems = [];
+let cmdActiveIndex = 0;
+
+function buildCommandItems() {
+  const list = [
+    { group: 'Quick Actions', icon: 'eye', title: 'View Resume PDF (In-Page)', sub: 'Open official IIT Madras CV right inside this page', run: () => { const el = document.querySelector('[data-cv-action="view"]'); if (el) el.click(); } },
+    { group: 'Quick Actions', icon: 'download', title: 'Download Resume PDF', sub: 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf', run: () => { const el = document.getElementById('download-resume-btn'); if (el) el.click(); } },
+    { group: 'Quick Actions', icon: 'mail', title: 'Copy Consultation Email', sub: 'gauravhareyramsinghyadav@gmail.com', run: () => copyEmailAddress('regular') },
+    { group: 'Quick Actions', icon: 'graduation-cap', title: 'Copy IIT Madras Email', sub: 'cs22b027@smail.iitm.ac.in', run: () => copyEmailAddress('college') },
+    { group: 'Quick Actions', icon: 'sun-moon', title: 'Toggle Dark / Light Theme', sub: 'Switch frosted glass appearance', run: () => { const btn = document.getElementById('theme-toggle'); if (btn) btn.click(); } },
+    { group: 'Jump to Section', icon: 'sparkles', title: 'Hero & Top Highlights', sub: 'CGPA 9.66 · AIR 87 Mains · AIR 412 Adv · 6G · STAR TA', run: () => jumpToSection('#hero') },
+    { group: 'Jump to Section', icon: 'user', title: 'About Me & 2017–2026 Journey', sub: 'Biography, Research Pillars & Milestone Ribbon', run: () => jumpToSection('#about') },
+    { group: 'Jump to Section', icon: 'trophy', title: 'Achievements & Honors', sub: '9 national & IIT Madras distinctions', run: () => jumpToSection('#achievements') },
+    { group: 'Jump to Section', icon: 'book-open', title: 'Publications & Research Papers', sub: '5 papers & downloadable PDF manuscripts', run: () => jumpToSection('#publications') },
+    { group: 'Jump to Section', icon: 'briefcase', title: 'Curriculum Vitae & Coursework', sub: 'Experience, Education, Tech Stack & IITM/IISc Courses', run: () => jumpToSection('#resume') },
+    { group: 'Jump to Section', icon: 'camera', title: 'Campus Diaries Photo Gallery', sub: '18 real photos from IIT Madras', run: () => jumpToSection('#gallery') },
+    { group: 'Jump to Section', icon: 'send', title: 'Consultation & Contact', sub: 'Dual emails & direct message studio', run: () => jumpToSection('#contact') }
+  ];
+
+  if (PORTFOLIO_DATA.publications) {
+    PORTFOLIO_DATA.publications.forEach(pub => {
+      list.push({
+        group: 'Research Papers',
+        icon: 'file-text',
+        title: pub.title,
+        sub: `${pub.year} · ${pub.type} · ${pub.venue}`,
+        run: () => {
+          if (pub.pdfUrl) {
+            openPdfViewer(pub.pdfUrl, pub.title, pub.venue, false);
+          } else {
+            jumpToSection('#publications');
+          }
+        }
+      });
+    });
+  }
+
+  return list;
+}
+
+function jumpToSection(hash) {
+  const el = document.querySelector(hash);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+window.openCommandPalette = function() {
+  // Never allow Command Palette while visitor gate is locked
+  if (document.body.classList.contains('visitor-locked')) return;
+  const modal = document.getElementById('command-palette-modal');
+  const input = document.getElementById('cmd-search-input');
+  if (!modal) return;
+  cmdItems = buildCommandItems();
+  cmdActiveIndex = 0;
+  if (input) input.value = '';
+  renderCommandResults('');
+  modal.classList.add('active');
+  setTimeout(() => { if (input) input.focus(); }, 50);
+};
+
+window.closeCommandPalette = function() {
+  const modal = document.getElementById('command-palette-modal');
+  if (modal) modal.classList.remove('active');
+};
+
+let filteredCmdItems = [];
+
+function renderCommandResults(query) {
+  const listEl = document.getElementById('cmd-results-list');
+  if (!listEl) return;
+
+  const q = (query || '').toLowerCase().trim();
+  filteredCmdItems = !q
+    ? cmdItems
+    : cmdItems.filter(it =>
+        it.title.toLowerCase().includes(q)
+        || it.sub.toLowerCase().includes(q)
+        || it.group.toLowerCase().includes(q)
+      );
+
+  if (cmdActiveIndex >= filteredCmdItems.length) cmdActiveIndex = 0;
+
+  if (filteredCmdItems.length === 0) {
+    listEl.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">No matching commands, sections, or papers.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filteredCmdItems.map((it, idx) => `
+    <button type="button" onclick="executeCommandItem(${idx})"
+            class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-transparent hover:bg-slate-900/5 dark:hover:bg-white/[0.06] transition-all cursor-pointer ${idx === cmdActiveIndex ? 'cmd-item-active' : ''}">
+      <div class="w-8 h-8 rounded-xl bg-blue-500/12 border border-blue-400/25 text-blue-600 dark:text-blue-300 flex items-center justify-center shrink-0">
+        <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-xs sm:text-[13px] font-semibold text-slate-900 dark:text-white truncate">${it.title}</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${it.sub}</div>
+      </div>
+      <span class="hidden sm:inline font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900/5 dark:bg-white/[0.06] text-slate-400 shrink-0">${it.group}</span>
+    </button>
+  `).join('');
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+window.executeCommandItem = function(idx) {
+  const item = filteredCmdItems[idx];
+  closeCommandPalette();
+  if (item && typeof item.run === 'function') item.run();
+};
+
+function initCommandPalette() {
+  const modal = document.getElementById('command-palette-modal');
+  const input = document.getElementById('cmd-search-input');
+  if (!modal) return;
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeCommandPalette();
+  });
+
+  if (input) {
+    input.addEventListener('input', (e) => {
+      cmdActiveIndex = 0;
+      renderCommandResults(e.target.value);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.classList.contains('active')) closeCommandPalette();
+      else openCommandPalette();
+      return;
+    }
+
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeCommandPalette();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filteredCmdItems.length) {
+        cmdActiveIndex = (cmdActiveIndex + 1) % filteredCmdItems.length;
+        renderCommandResults(input ? input.value : '');
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filteredCmdItems.length) {
+        cmdActiveIndex = (cmdActiveIndex - 1 + filteredCmdItems.length) % filteredCmdItems.length;
+        renderCommandResults(input ? input.value : '');
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCommandItem(cmdActiveIndex);
+    }
+  });
+}
+
+/* =========================================================================
+   15. In-Page Frosted-Glass PDF Reader Modal (CV & Research Manuscripts)
+   ========================================================================= */
+let activePdfIsResume = false;
+
+window.openPdfViewer = function(pdfUrl, title, subtitle = 'PDF Manuscript', isResume = false) {
+  if (document.body.classList.contains('visitor-locked')) return;
+  const modal = document.getElementById('pdf-viewer-modal');
+  const iframe = document.getElementById('pdf-modal-iframe');
+  const titleEl = document.getElementById('pdf-modal-title');
+  const subEl = document.getElementById('pdf-modal-subtitle');
+  const newTabEl = document.getElementById('pdf-modal-newtab');
+  const dlEl = document.getElementById('pdf-modal-download');
+  if (!modal || !iframe) return;
+
+  activePdfIsResume = !!isResume;
+  if (titleEl) titleEl.textContent = title || 'Document Preview';
+  if (subEl) subEl.textContent = subtitle || 'PDF Document';
+  if (newTabEl) newTabEl.href = pdfUrl;
+  if (dlEl) {
+    dlEl.href = pdfUrl;
+    dlEl.setAttribute('download', isResume ? 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf' : '');
+  }
+
+  iframe.src = `${pdfUrl}${pdfUrl.includes('#') ? '' : '#view=FitH'}`;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  if (window.lucide) window.lucide.createIcons();
+};
+
+window.closePdfViewer = function() {
+  const modal = document.getElementById('pdf-viewer-modal');
+  const iframe = document.getElementById('pdf-modal-iframe');
+  if (modal) modal.classList.remove('active');
+  if (iframe) iframe.src = 'about:blank';
+  document.body.style.overflow = '';
+};
+
+function initPdfViewer() {
+  const modal = document.getElementById('pdf-viewer-modal');
+  const dlEl = document.getElementById('pdf-modal-download');
+  if (!modal) return;
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closePdfViewer();
+  });
+
+  if (dlEl) {
+    dlEl.addEventListener('click', () => {
+      if (activePdfIsResume) {
+        sendVisitorLogEvent('CV Download', 'In-Page PDF Modal Download (resume.pdf)');
+        showToast("Downloading Gaurav's Resume PDF...", 'success');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closePdfViewer();
+    }
   });
 }

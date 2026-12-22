@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-22-v17",
+  "dataVersion": "2026-12-22-v18",
   "visitorTracking": {
     "enabled": true,
     "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
@@ -577,6 +577,140 @@ const PORTFOLIO_DATA = {
       }
     ]
   },
+  "journey": [
+    {
+      "year": "2017",
+      "title": "Junior Science Olympiad",
+      "badge": "Top 1000 / 5M",
+      "detail": "Certificate of Merit among 5,000,000 candidates nationwide.",
+      "color": "teal",
+      "icon": "medal"
+    },
+    {
+      "year": "2019",
+      "title": "PRMO Math Olympiad",
+      "badge": "State Rank 16",
+      "detail": "Awarded state scholarship in Pre-Regional Mathematics Olympiad.",
+      "color": "fuchsia",
+      "icon": "sigma"
+    },
+    {
+      "year": "2020–21",
+      "title": "KVPY & NSEP Top 1%",
+      "badge": "AIR 162 · VIJYOSHI",
+      "detail": "KVPY (SA) Fellow invited to IISc Bangalore + Statewise Top 1% in NSEP.",
+      "color": "violet",
+      "icon": "atom"
+    },
+    {
+      "year": "2022",
+      "title": "JEE Mains & Advanced",
+      "badge": "AIR 87 · Adv 412",
+      "detail": "Joined B.Tech CSE at IIT Madras (OBC-NCL Rank 117 in JEE Adv.).",
+      "color": "rose",
+      "icon": "flame"
+    },
+    {
+      "year": "2023",
+      "title": "India's 6G Research Lead",
+      "badge": "IITM Scholarship",
+      "detail": "Awarded Institute Research Scholarship heading 5-member 6G team.",
+      "color": "cyan",
+      "icon": "radio-tower"
+    },
+    {
+      "year": "2024",
+      "title": "Perfect 10/10 SPI & STAR TA",
+      "badge": "SPI 10 · 2× STAR TA",
+      "detail": "Perfect Sem 4 SPI & honored as STAR TA mentoring 70+ students/week.",
+      "color": "amber",
+      "icon": "star"
+    },
+    {
+      "year": "2025",
+      "title": "IISc Bangalore Intern",
+      "badge": "Distributed & AI",
+      "detail": "Summer Academic Research Intern in Distributed Software & Optimization.",
+      "color": "emerald",
+      "icon": "cpu"
+    },
+    {
+      "year": "2026",
+      "title": "IIT Madras Dept Rank #3",
+      "badge": "9.66 CGPA · S Grades",
+      "detail": "Rank 3 / 147 in CSE with AI & ML Minor and Top 1% S Grades.",
+      "color": "indigo",
+      "icon": "crown"
+    }
+  ],
+  "coursework": [
+    {
+      "track": "CSE Core",
+      "label": "Computer Science & Engineering (IIT Madras)",
+      "color": "indigo",
+      "icon": "terminal",
+      "courses": [
+        { "name": "Data Structures & Algorithms", "code": "CS2700" },
+        { "name": "Design & Analysis of Algorithms", "code": "Core" },
+        { "name": "Operating Systems", "code": "Core" },
+        { "name": "Database Management Systems", "code": "Core" },
+        { "name": "Computer Networks", "code": "Core" },
+        { "name": "Distributed Systems", "code": "Core" },
+        { "name": "Compiler Design", "code": "Core" },
+        { "name": "Theory of Computation", "code": "Core" },
+        { "name": "Computer Organization & Architecture", "code": "Core" },
+        { "name": "Discrete Mathematics", "code": "Core" },
+        { "name": "Paradigms of Programming", "code": "Core" },
+        { "name": "Software Engineering & Cloud Computing", "code": "Core" }
+      ]
+    },
+    {
+      "track": "AI & ML Minor",
+      "label": "Artificial Intelligence & Machine Learning",
+      "color": "violet",
+      "icon": "brain",
+      "courses": [
+        { "name": "Machine Learning", "code": "S Grade · Top 1%", "highlight": true },
+        { "name": "Deep Learning Models & Algorithms", "code": "CS7020" },
+        { "name": "Reinforcement Learning", "code": "AI Minor" },
+        { "name": "Computer Vision & Embedded AI", "code": "AI Minor" },
+        { "name": "Natural Language Processing (NLP)", "code": "AI Minor" },
+        { "name": "Pattern Recognition & Neural Networks", "code": "AI Minor" },
+        { "name": "Knowledge Representation & Reasoning", "code": "AI Minor" },
+        { "name": "Statistical Learning & Data Mining", "code": "AI Minor" },
+        { "name": "Generative AI Foundations", "code": "AI Minor" },
+        { "name": "Speech & Language Processing", "code": "AI Minor" },
+        { "name": "Probabilistic Graphical Models", "code": "2026" },
+        { "name": "Modern Complexity Theory & Advanced ML", "code": "2026" }
+      ]
+    },
+    {
+      "track": "IISc Bangalore",
+      "label": "IISc Summer Academic Research Courses",
+      "color": "cyan",
+      "icon": "flask-conical",
+      "courses": [
+        { "name": "Principles of Distributed Software", "code": "E0 209", "highlight": true },
+        { "name": "Computational Complexity Theory", "code": "E0 224", "highlight": true },
+        { "name": "Computational Methods of Optimization", "code": "E0 230", "highlight": true },
+        { "name": "Pattern Recognition & Neural Networks", "code": "IISc '25" }
+      ]
+    },
+    {
+      "track": "Mathematics",
+      "label": "Mathematics for CSE & AI (IIT Madras)",
+      "color": "amber",
+      "icon": "sigma",
+      "courses": [
+        { "name": "Mathematics (Calculus & Linear Algebra)", "code": "S Grade · Top 1%", "highlight": true },
+        { "name": "Linear Algebra via Matrices", "code": "MA 2101 · STAR TA", "highlight": true },
+        { "name": "Calculus", "code": "MA 1101 · STAR TA", "highlight": true },
+        { "name": "Probability & Statistics", "code": "Math" },
+        { "name": "Convex & Lagrangian Optimization", "code": "Math" },
+        { "name": "Numerical Methods & Graph Theory", "code": "Math" }
+      ]
+    }
+  ],
   "contact": {
     "heading": "Get in Touch",
     "subheading": "Open to research collaborations, consultation, higher studies inquiries, academic discussions, and exciting technology roles.",
