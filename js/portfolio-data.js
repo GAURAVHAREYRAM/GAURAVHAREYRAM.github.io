@@ -6,7 +6,13 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-09-v15",
+  "dataVersion": "2026-12-22-v16",
+  "visitorTracking": {
+    "enabled": true,
+    "endpointUrl": "",
+    "gateTitle": "Welcome to Gaurav's Portfolio",
+    "gateSubtitle": "Please enter your name and email or mobile number to access my profile, research manuscripts, and CV."
+  },
   "personal": {
     "name": "GAURAV HAREYRAM SINGH YADAV",
     "rollNumber": "CS22B027",

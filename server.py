@@ -23,11 +23,17 @@ import hashlib
 import secrets
 import base64
 import mimetypes
+import urllib.request
+import urllib.parse
+from datetime import datetime
 
 PORT = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(BASE_DIR, 'admin-config.json')
+VISITOR_LOGS_FILE = os.path.join(BASE_DIR, 'visitor-logs.json')
 DATA_JS_FILE = os.path.join(BASE_DIR, 'js', 'portfolio-data.js')
+
+PRIVATE_FILES = {'admin-config.json', 'visitor-logs.json'}
 
 # Active admin session tokens {token: timestamp}
 ACTIVE_SESSIONS = set()
@@ -66,9 +72,39 @@ def save_admin_config(config):
     with open(CONFIG_FILE, 'w', encoding='utf-8') as f:
         json.dump(config, f, indent=2)
 
+def load_local_visitor_logs():
+    if not os.path.exists(VISITOR_LOGS_FILE):
+        return []
+    try:
+        with open(VISITOR_LOGS_FILE, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+def save_local_visitor_logs(logs):
+    with open(VISITOR_LOGS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(logs, f, indent=2, ensure_ascii=False)
+
 class PortfolioRequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=BASE_DIR, **kwargs)
+
+    def do_GET(self):
+        url_path = self.path.split('?')[0]
+        clean_name = os.path.basename(url_path.lstrip('/'))
+
+        # Never expose private local files directly over HTTP
+        if clean_name in PRIVATE_FILES:
+            self.send_error(403, "Forbidden")
+            return
+
+        if url_path == '/api/visitor-logs':
+            self.handle_get_visitor_logs()
+        elif url_path == '/api/tracker-settings':
+            self.handle_get_tracker_settings()
+        else:
+            super().do_GET()
 
     def do_POST(self):
         url_path = self.path.split('?')[0]
@@ -83,6 +119,12 @@ class PortfolioRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_upload_file()
         elif url_path == '/api/change-password':
             self.handle_change_password()
+        elif url_path == '/api/visitor-log':
+            self.handle_record_visitor_log()
+        elif url_path == '/api/clear-visitor-logs':
+            self.handle_clear_visitor_logs()
+        elif url_path == '/api/tracker-settings':
+            self.handle_save_tracker_settings()
         else:
             self.send_error(404, "Endpoint not found")
 
@@ -227,6 +269,109 @@ const PORTFOLIO_DATA = {json_str};
         save_admin_config(config)
 
         self.send_json(200, {"success": True, "message": "Password updated successfully!"})
+
+    def handle_record_visitor_log(self):
+        data = self.read_json_body()
+        if not data:
+            self.send_json(400, {"success": False, "message": "Invalid payload"})
+            return
+
+        name = str(data.get('name', '')).strip()[:120]
+        contact = str(data.get('contact', '')).strip()[:120]
+        if not name or not contact:
+            self.send_json(400, {"success": False, "message": "Name and contact are required"})
+            return
+
+        entry = {
+            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "event": str(data.get('event', 'Website Visit'))[:80],
+            "name": name,
+            "contact": contact,
+            "contactType": str(data.get('contactType', 'Contact'))[:30],
+            "target": str(data.get('target', ''))[:160],
+            "device": str(data.get('device', ''))[:160],
+            "pageUrl": str(data.get('pageUrl', ''))[:200],
+            "referrer": str(data.get('referrer', 'Direct'))[:200],
+            "source": "Local"
+        }
+
+        logs = load_local_visitor_logs()
+        logs.insert(0, entry)
+        save_local_visitor_logs(logs[:1000])
+        self.send_json(200, {"success": True})
+
+    def handle_get_visitor_logs(self):
+        if not self.check_auth():
+            self.send_json(401, {"success": False, "message": "Unauthorized"})
+            return
+
+        local_logs = load_local_visitor_logs()
+        cloud_logs = []
+        cloud_error = None
+
+        # Optionally pull live logs from owner's private Google Apps Script endpoint
+        config = get_admin_config()
+        owner_read_key = str(config.get('ownerReadKey', '')).strip()
+        endpoint_url = ''
+        parsed_qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        if 'endpoint' in parsed_qs and parsed_qs['endpoint']:
+            endpoint_url = parsed_qs['endpoint'][0].strip()
+
+        if endpoint_url and owner_read_key and endpoint_url.startswith('https://'):
+            try:
+                sep = '&' if '?' in endpoint_url else '?'
+                fetch_url = f"{endpoint_url}{sep}key={urllib.parse.quote(owner_read_key)}"
+                req = urllib.request.Request(fetch_url, headers={'User-Agent': 'PortfolioAdmin/1.0'})
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    cloud_payload = json.loads(resp.read().decode('utf-8'))
+                    if cloud_payload.get('ok') and isinstance(cloud_payload.get('logs'), list):
+                        for item in cloud_payload['logs']:
+                            item['source'] = 'Live Site'
+                            cloud_logs.append(item)
+                    else:
+                        cloud_error = cloud_payload.get('error', 'Cloud tracker denied read access')
+            except Exception as exc:
+                cloud_error = str(exc)
+
+        combined = cloud_logs + local_logs
+        self.send_json(200, {
+            "success": True,
+            "logs": combined,
+            "cloudCount": len(cloud_logs),
+            "localCount": len(local_logs),
+            "cloudError": cloud_error
+        })
+
+    def handle_clear_visitor_logs(self):
+        if not self.check_auth():
+            self.send_json(401, {"success": False, "message": "Unauthorized"})
+            return
+        save_local_visitor_logs([])
+        self.send_json(200, {"success": True, "message": "Local visitor logs cleared."})
+
+    def handle_get_tracker_settings(self):
+        if not self.check_auth():
+            self.send_json(401, {"success": False, "message": "Unauthorized"})
+            return
+        config = get_admin_config()
+        self.send_json(200, {
+            "success": True,
+            "googleSheetUrl": config.get('googleSheetUrl', ''),
+            "hasOwnerReadKey": bool(config.get('ownerReadKey', ''))
+        })
+
+    def handle_save_tracker_settings(self):
+        if not self.check_auth():
+            self.send_json(401, {"success": False, "message": "Unauthorized"})
+            return
+        data = self.read_json_body() or {}
+        config = get_admin_config()
+        if 'googleSheetUrl' in data:
+            config['googleSheetUrl'] = str(data['googleSheetUrl']).strip()
+        if 'ownerReadKey' in data and str(data['ownerReadKey']).strip():
+            config['ownerReadKey'] = str(data['ownerReadKey']).strip()
+        save_admin_config(config)
+        self.send_json(200, {"success": True, "message": "Private tracker settings saved locally!"})
 
 def run_server():
     # Initialize admin config on first start

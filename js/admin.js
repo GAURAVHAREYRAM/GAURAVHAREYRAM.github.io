@@ -18,6 +18,19 @@ let pendingPaperPdf = null;
 let pendingPhotoData = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // Strictly lock Admin Portal to owner's local machine (never usable on public GitHub Pages)
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (!isLocalHost) {
+    const loginEl = document.getElementById('login-screen');
+    const dashEl = document.getElementById('dashboard-screen');
+    const blockEl = document.getElementById('public-block-screen');
+    if (loginEl) loginEl.classList.add('hidden');
+    if (dashEl) dashEl.classList.add('hidden');
+    if (blockEl) blockEl.classList.remove('hidden');
+    if (window.lucide) window.lucide.createIcons();
+    return;
+  }
+
   // Check if local Python API server is running
   await checkServerStatus();
 
@@ -156,6 +169,10 @@ window.switchTab = function(tabName) {
     activeContent.classList.remove('hidden');
   }
 
+  if (tabName === 'visitors') {
+    loadVisitorLogs();
+  }
+
   if (window.lucide) window.lucide.createIcons();
 };
 
@@ -186,6 +203,8 @@ function loadAdminData() {
   populateGalleryTab();
   populateResumeTab();
   populateNewsTab();
+  populateVisitorsTabSettings();
+  loadVisitorLogs();
 
   if (window.lucide) window.lucide.createIcons();
 }
@@ -795,3 +814,304 @@ function showToast(message, type = "success") {
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
+
+/* =========================================================================
+   12. Private Visitor & CV Download Analytics Dashboard (Owner Only)
+   ========================================================================= */
+let cachedVisitorLogs = [];
+let currentVisitorFilter = 'all';
+
+const GOOGLE_APPS_SCRIPT_TEMPLATE = `// =========================================================================
+// PRIVATE VISITOR & CV DOWNLOAD TRACKER (Google Apps Script)
+// 1. Open https://sheets.new -> Rename sheet -> Extensions -> Apps Script
+// 2. Paste this code -> Save -> Deploy -> New deployment -> Web app
+// 3. Execute as: "Me" | Who has access: "Anyone" -> Deploy -> Copy Web App URL
+// Only YOU can view this Google Sheet in your Google Drive.
+// =========================================================================
+const OWNER_READ_KEY = "CHANGE_THIS_TO_YOUR_SECRET_KEY";
+const ALERT_EMAIL = "gauravhareyramsinghyadav@gmail.com";
+
+function getLogSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName("VisitorLogs");
+  if (!sheet) {
+    sheet = ss.insertSheet("VisitorLogs");
+    sheet.appendRow(["Timestamp", "Event", "Name", "Contact (Email / Mobile)", "Contact Type", "Target / File", "Device", "Page URL", "Referrer"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const data = JSON.parse(raw);
+    const sheet = getLogSheet();
+    const ts = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+    const eventName = String(data.event || "Website Visit").slice(0, 80);
+    const name = String(data.name || "").trim().slice(0, 120);
+    const contact = String(data.contact || "").trim().slice(0, 120);
+    const contactType = String(data.contactType || "Contact").slice(0, 30);
+    const target = String(data.target || "").slice(0, 160);
+    const device = String(data.device || "").slice(0, 160);
+    const pageUrl = String(data.pageUrl || "").slice(0, 200);
+    const referrer = String(data.referrer || "Direct").slice(0, 200);
+
+    if (name && contact) {
+      sheet.appendRow([ts, eventName, name, contact, contactType, target, device, pageUrl, referrer]);
+      if (ALERT_EMAIL && eventName.indexOf("CV") === 0) {
+        MailApp.sendEmail(
+          ALERT_EMAIL,
+          "[Portfolio Alert] " + eventName + " by " + name,
+          "Event: " + eventName + "\\nName: " + name + "\\nContact (" + contactType + "): " + contact + "\\nTime (IST): " + ts + "\\nTarget: " + target + "\\nDevice: " + device
+        );
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  const key = (e && e.parameter && e.parameter.key) ? String(e.parameter.key) : "";
+  if (!OWNER_READ_KEY || OWNER_READ_KEY === "CHANGE_THIS_TO_YOUR_SECRET_KEY" || key !== OWNER_READ_KEY) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Unauthorized" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  const sheet = getLogSheet();
+  const rows = sheet.getDataRange().getValues();
+  rows.shift();
+  const logs = rows.reverse().map(function(r) {
+    return {
+      timestamp: r[0] || "",
+      event: r[1] || "",
+      name: r[2] || "",
+      contact: r[3] || "",
+      contactType: r[4] || "",
+      target: r[5] || "",
+      device: r[6] || "",
+      pageUrl: r[7] || "",
+      referrer: r[8] || ""
+    };
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, logs: logs })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+async function populateVisitorsTabSettings() {
+  if (!adminData.visitorTracking) {
+    adminData.visitorTracking = {
+      enabled: true,
+      endpointUrl: '',
+      gateTitle: "Welcome to Gaurav's Portfolio",
+      gateSubtitle: "Please enter your name and email or mobile number to access my profile, research manuscripts, and CV."
+    };
+  }
+  const enabledEl = document.getElementById('edit-tracking-enabled');
+  const endpointEl = document.getElementById('edit-tracking-endpoint');
+  if (enabledEl) enabledEl.checked = adminData.visitorTracking.enabled !== false;
+  if (endpointEl) endpointEl.value = adminData.visitorTracking.endpointUrl || '';
+
+  if (serverAvailable) {
+    try {
+      const res = await fetch('/api/tracker-settings', {
+        headers: { 'Authorization': `Bearer ${sessionStorage.getItem('admin_token') || ''}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const sheetInput = document.getElementById('edit-private-sheet-url');
+        const openBtn = document.getElementById('open-sheet-btn');
+        if (sheetInput) sheetInput.value = data.googleSheetUrl || '';
+        if (openBtn && data.googleSheetUrl) {
+          openBtn.href = data.googleSheetUrl;
+          openBtn.classList.remove('hidden');
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+window.loadVisitorLogs = async function() {
+  const tbody = document.getElementById('visitor-logs-tbody');
+  if (!serverAvailable) {
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="5" class="py-8 px-4 text-center text-amber-300">Start local server (<code>python server.py</code>) to view private visitor &amp; CV logs.</td></tr>';
+    }
+    return;
+  }
+
+  try {
+    const endpoint = (adminData && adminData.visitorTracking && adminData.visitorTracking.endpointUrl) || '';
+    const qs = endpoint ? `?endpoint=${encodeURIComponent(endpoint)}` : '';
+    const res = await fetch(`/api/visitor-logs${qs}`, {
+      headers: { 'Authorization': `Bearer ${sessionStorage.getItem('admin_token') || ''}` }
+    });
+    const data = await res.json();
+    if (!data.success) {
+      showToast(data.message || 'Could not load visitor logs', 'info');
+      return;
+    }
+
+    cachedVisitorLogs = Array.isArray(data.logs) ? data.logs : [];
+    const badge = document.getElementById('tab-badge-visitors');
+    if (badge) badge.textContent = cachedVisitorLogs.length;
+
+    updateVisitorKpis();
+    renderVisitorLogsTable();
+  } catch (err) {
+    console.warn('Error loading visitor logs:', err);
+  }
+};
+
+function updateVisitorKpis() {
+  const total = cachedVisitorLogs.length;
+  const uniqueContacts = new Set(cachedVisitorLogs.map(l => (l.contact || '').toLowerCase().trim()).filter(Boolean)).size;
+  const cvCount = cachedVisitorLogs.filter(l => (l.event || '').toLowerCase().includes('cv')).length;
+  const visitCount = cachedVisitorLogs.filter(l => (l.event || '').toLowerCase().includes('visit')).length;
+
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('kpi-total-events', total);
+  setTxt('kpi-unique-visitors', uniqueContacts);
+  setTxt('kpi-cv-downloads', cvCount);
+  setTxt('kpi-site-visits', visitCount);
+}
+
+window.setVisitorFilter = function(filter) {
+  currentVisitorFilter = filter;
+  document.querySelectorAll('.vfilter-btn').forEach(btn => {
+    const active = btn.getAttribute('data-vfilter') === filter;
+    btn.className = active
+      ? 'vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white cursor-pointer'
+      : 'vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+  });
+  renderVisitorLogsTable();
+};
+
+function escapeHtmlSafe(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+window.renderVisitorLogsTable = function() {
+  const tbody = document.getElementById('visitor-logs-tbody');
+  if (!tbody) return;
+
+  const q = ((document.getElementById('visitor-search-input') || {}).value || '').toLowerCase().trim();
+  const rows = cachedVisitorLogs.filter(item => {
+    const ev = (item.event || '').toLowerCase();
+    if (currentVisitorFilter === 'cv' && !ev.includes('cv')) return false;
+    if (currentVisitorFilter === 'visit' && !ev.includes('visit')) return false;
+    if (!q) return true;
+    return (item.name || '').toLowerCase().includes(q)
+      || (item.contact || '').toLowerCase().includes(q)
+      || ev.includes(q)
+      || (item.device || '').toLowerCase().includes(q);
+  });
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-slate-500">No visitor or CV download events recorded yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(item => {
+    const ev = item.event || 'Visit';
+    let badgeCls = 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+    if (ev.includes('Download')) badgeCls = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+    else if (ev.includes('View')) badgeCls = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+    else if (ev.includes('Print')) badgeCls = 'bg-violet-500/15 text-violet-300 border-violet-500/35';
+    else if (ev.includes('Return')) badgeCls = 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+    return `
+      <tr class="hover:bg-slate-900/50 transition-colors">
+        <td class="py-3 px-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">${escapeHtmlSafe(item.timestamp)}</td>
+        <td class="py-3 px-4 whitespace-nowrap">
+          <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border ${badgeCls}">${escapeHtmlSafe(ev)}</span>
+        </td>
+        <td class="py-3 px-4 font-semibold text-white">${escapeHtmlSafe(item.name)}</td>
+        <td class="py-3 px-4">
+          <span class="text-slate-200 font-mono text-[11.5px]">${escapeHtmlSafe(item.contact)}</span>
+          <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${escapeHtmlSafe(item.contactType || '')}</span>
+        </td>
+        <td class="py-3 px-4 text-slate-400 text-[11px]">
+          <div>${escapeHtmlSafe(item.target || '-')}</div>
+          <div class="text-[10px] text-slate-500">${escapeHtmlSafe(item.device || '')}</div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+};
+
+window.saveTrackerConfiguration = async function() {
+  if (!adminData.visitorTracking) adminData.visitorTracking = {};
+  const enabledEl = document.getElementById('edit-tracking-enabled');
+  const endpointEl = document.getElementById('edit-tracking-endpoint');
+  const sheetUrl = (document.getElementById('edit-private-sheet-url') || {}).value || '';
+  const readKey = (document.getElementById('edit-owner-read-key') || {}).value || '';
+
+  adminData.visitorTracking.enabled = enabledEl ? enabledEl.checked : true;
+  adminData.visitorTracking.endpointUrl = endpointEl ? endpointEl.value.trim() : '';
+
+  if (serverAvailable) {
+    try {
+      await fetch('/api/tracker-settings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${sessionStorage.getItem('admin_token') || ''}`
+        },
+        body: JSON.stringify({ googleSheetUrl: sheetUrl.trim(), ownerReadKey: readKey.trim() })
+      });
+    } catch (e) {}
+  }
+
+  await saveAllChanges();
+  populateVisitorsTabSettings();
+  loadVisitorLogs();
+};
+
+window.copyGoogleAppsScript = function() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(GOOGLE_APPS_SCRIPT_TEMPLATE).then(() => {
+      showToast('Google Apps Script copied! Paste it into Extensions -> Apps Script in your private Google Sheet.', 'success');
+    });
+  } else {
+    window.prompt('Copy Google Apps Script:', GOOGLE_APPS_SCRIPT_TEMPLATE);
+  }
+};
+
+window.exportVisitorLogsCsv = function() {
+  if (!cachedVisitorLogs.length) {
+    showToast('No logs to export yet.', 'info');
+    return;
+  }
+  const headers = ['Timestamp', 'Event', 'Name', 'Contact', 'ContactType', 'Target', 'Device', 'Referrer'];
+  const csvRows = [headers.join(',')].concat(cachedVisitorLogs.map(r =>
+    [r.timestamp, r.event, r.name, r.contact, r.contactType, r.target, r.device, r.referrer]
+      .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')
+  ));
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'gaurav_portfolio_visitor_cv_logs.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Exported visitor & CV logs as CSV!', 'success');
+};
+
+window.clearLocalVisitorLogs = async function() {
+  if (!confirm('Clear local test visitor logs on this computer? (Your private Google Sheet will NOT be affected.)')) return;
+  if (!serverAvailable) return;
+  try {
+    await fetch('/api/clear-visitor-logs', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${sessionStorage.getItem('admin_token') || ''}` }
+    });
+    showToast('Local test logs cleared.', 'info');
+    loadVisitorLogs();
+  } catch (e) {}
+};

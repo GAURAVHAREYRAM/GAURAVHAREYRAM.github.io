@@ -155,6 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryFilters();
   initLightbox();
   initContactForm();
+  initVisitorGateAndTracking(isLocalHost);
 
   // Show Owner Portal link only if running locally on owner's computer
   if (isLocalHost) {
@@ -1187,4 +1188,289 @@ function showToast(message, type = "success") {
     toast.classList.add('hiding');
     setTimeout(() => toast.remove(), 300);
   }, 3200);
+}
+
+/* =========================================================================
+   10. Visitor Access Security Gate & Private CV Download/View Tracking
+   ========================================================================= */
+const VISITOR_STORAGE_KEY = 'portfolio_visitor_profile_v1';
+const VISITOR_SESSION_KEY = 'portfolio_visitor_session_logged_v1';
+let pendingCvTrigger = null;
+
+function classifyContactInput(raw) {
+  const val = (raw || '').trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (emailRegex.test(val)) {
+    return { valid: true, type: 'Email', normalized: val.toLowerCase() };
+  }
+  const digitsOnly = val.replace(/[\s\-().+]/g, '');
+  if (/^\d{7,15}$/.test(digitsOnly) && /^[+\d][\d\s\-().]+$/.test(val)) {
+    return { valid: true, type: 'Mobile', normalized: val };
+  }
+  return { valid: false, type: null, normalized: val };
+}
+
+function getDeviceSummary() {
+  const ua = navigator.userAgent || '';
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  let browser = 'Browser';
+  if (/Edg\//i.test(ua)) browser = 'Edge';
+  else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
+  else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+  else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+  const os = /Windows/i.test(ua) ? 'Windows'
+    : /Android/i.test(ua) ? 'Android'
+    : /iPhone|iPad|iPod/i.test(ua) ? 'iOS'
+    : /Mac OS/i.test(ua) ? 'macOS'
+    : /Linux/i.test(ua) ? 'Linux' : 'Device';
+  return `${isMobile ? 'Mobile' : 'Desktop'} · ${os} · ${browser}`;
+}
+
+function getSavedVisitorProfile() {
+  try {
+    const raw = localStorage.getItem(VISITOR_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.name && parsed.contact) return parsed;
+  } catch (e) {}
+  return null;
+}
+
+function sendVisitorLogEvent(eventName, targetLabel = '') {
+  const profile = getSavedVisitorProfile();
+  if (!profile) return;
+
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const trackingCfg = (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.visitorTracking) || {};
+  const cloudEndpoint = (trackingCfg.endpointUrl || '').trim();
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    event: eventName,
+    name: profile.name,
+    contact: profile.contact,
+    contactType: profile.contactType || 'Contact',
+    target: targetLabel || window.location.pathname,
+    device: getDeviceSummary(),
+    pageUrl: window.location.href,
+    referrer: document.referrer || 'Direct'
+  };
+
+  const jsonBody = JSON.stringify(payload);
+
+  // 1. Send to private cloud collector (Google Apps Script -> Owner's Private Google Sheet)
+  if (cloudEndpoint && /^https?:\/\//i.test(cloudEndpoint)) {
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([jsonBody], { type: 'text/plain;charset=UTF-8' });
+        navigator.sendBeacon(cloudEndpoint, blob);
+      } else {
+        fetch(cloudEndpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: jsonBody
+        }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  // 2. Also send to local Python Admin Server when running on owner's machine (localhost)
+  if (isLocalHost) {
+    try {
+      fetch('/api/visitor-log', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: jsonBody
+      }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+function showVisitorGate(customSubtitle = null) {
+  const overlay = document.getElementById('visitor-gate-overlay');
+  const subtitleEl = document.getElementById('visitor-gate-subtitle');
+  if (!overlay) return;
+
+  const cfg = (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.visitorTracking) || {};
+  const titleEl = document.getElementById('visitor-gate-title');
+  if (titleEl && cfg.gateTitle) titleEl.textContent = cfg.gateTitle;
+  if (subtitleEl) {
+    subtitleEl.textContent = customSubtitle || cfg.gateSubtitle || 'Please enter your name and email or mobile number to view my profile, research papers, and CV.';
+  }
+
+  document.body.classList.add('visitor-locked');
+  overlay.classList.remove('hidden-gate');
+  if (window.lucide) window.lucide.createIcons();
+
+  const nameInput = document.getElementById('gate-visitor-name');
+  if (nameInput) setTimeout(() => nameInput.focus(), 120);
+}
+
+function hideVisitorGate() {
+  const overlay = document.getElementById('visitor-gate-overlay');
+  document.body.classList.remove('visitor-locked');
+  if (overlay) overlay.classList.add('hidden-gate');
+}
+
+function executeCvAction(el) {
+  if (!el) return;
+  const action = el.getAttribute('data-cv-action');
+  const source = el.getAttribute('data-cv-source') || 'Resume Button';
+
+  if (action === 'download') {
+    sendVisitorLogEvent('CV Download', `${source} (resume.pdf)`);
+    showToast('Downloading Gaurav\'s Resume PDF...', 'success');
+    // Programmatically trigger if resumed from pending gate
+    const href = el.getAttribute('href');
+    if (href) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = el.getAttribute('download') || 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  } else if (action === 'view') {
+    sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
+    const href = el.getAttribute('href');
+    if (href) window.open(href, '_blank', 'noopener,noreferrer');
+  } else if (action === 'print') {
+    sendVisitorLogEvent('CV Print', source);
+    setTimeout(() => window.print(), 120);
+  }
+}
+
+function initVisitorGateAndTracking(isLocalHost) {
+  const cfg = (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.visitorTracking) || { enabled: true };
+  if (cfg.enabled === false) return;
+
+  const form = document.getElementById('visitor-gate-form');
+  const nameInput = document.getElementById('gate-visitor-name');
+  const contactInput = document.getElementById('gate-visitor-contact');
+  const contactBadge = document.getElementById('gate-contact-badge');
+  const errorBox = document.getElementById('gate-error-box');
+  const errorText = document.getElementById('gate-error-text');
+  const ownerSkipWrap = document.getElementById('gate-owner-skip-wrap');
+  const ownerSkipBtn = document.getElementById('gate-owner-skip-btn');
+
+  // Reveal localhost-only owner preview bypass
+  if (isLocalHost && ownerSkipWrap && ownerSkipBtn) {
+    ownerSkipWrap.classList.remove('hidden');
+    ownerSkipBtn.addEventListener('click', () => {
+      hideVisitorGate();
+      showToast('Owner preview mode (local only)', 'info');
+    });
+  }
+
+  // Live Email / Mobile detection badge
+  if (contactInput && contactBadge) {
+    contactInput.addEventListener('input', () => {
+      const check = classifyContactInput(contactInput.value);
+      if (!contactInput.value.trim()) {
+        contactBadge.classList.add('hidden');
+        return;
+      }
+      contactBadge.classList.remove('hidden');
+      if (check.valid) {
+        contactBadge.textContent = `✓ ${check.type} detected`;
+        contactBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30';
+      } else {
+        contactBadge.textContent = 'Enter email or phone';
+        contactBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded-full font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/30';
+      }
+    });
+  }
+
+  // Check if visitor already verified in this browser
+  const existingProfile = getSavedVisitorProfile();
+  if (existingProfile) {
+    hideVisitorGate();
+    // Silently log a Return Visit once per browser session
+    if (!sessionStorage.getItem(VISITOR_SESSION_KEY)) {
+      sessionStorage.setItem(VISITOR_SESSION_KEY, '1');
+      sendVisitorLogEvent('Return Visit', window.location.hash || 'Portfolio Home');
+    }
+  } else {
+    showVisitorGate();
+  }
+
+  // Handle Visitor Gate Submit
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (errorBox) errorBox.classList.add('hidden');
+
+      const nameVal = (nameInput ? nameInput.value : '').trim();
+      const contactCheck = classifyContactInput(contactInput ? contactInput.value : '');
+
+      if (nameVal.length < 2) {
+        if (errorText) errorText.textContent = 'Please enter your full name (at least 2 characters).';
+        if (errorBox) errorBox.classList.remove('hidden');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!contactCheck.valid) {
+        if (errorText) errorText.textContent = 'Please enter a valid email address or mobile number (7–15 digits).';
+        if (errorBox) errorBox.classList.remove('hidden');
+        if (contactInput) contactInput.focus();
+        return;
+      }
+
+      const profile = {
+        name: nameVal,
+        contact: contactCheck.normalized,
+        contactType: contactCheck.type,
+        firstSeen: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(profile));
+        sessionStorage.setItem(VISITOR_SESSION_KEY, '1');
+      } catch (err) {}
+
+      sendVisitorLogEvent('Website Visit', window.location.hash || 'Portfolio Home');
+      hideVisitorGate();
+      showToast(`Welcome, ${nameVal}!`, 'success');
+
+      if (pendingCvTrigger) {
+        const triggerEl = pendingCvTrigger;
+        pendingCvTrigger = null;
+        setTimeout(() => executeCvAction(triggerEl), 220);
+      }
+    });
+  }
+
+  // Attach CV Download / View / Print listeners to every CV button across the site
+  document.querySelectorAll('[data-cv-action]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const action = el.getAttribute('data-cv-action');
+      const source = el.getAttribute('data-cv-source') || 'Resume Button';
+      const profile = getSavedVisitorProfile();
+
+      if (!profile) {
+        // Intercept if visitor somehow bypassed gate
+        e.preventDefault();
+        pendingCvTrigger = el;
+        showVisitorGate('Please enter your name and email or mobile number to download or view Gaurav\'s CV.');
+        return;
+      }
+
+      if (action === 'download') {
+        sendVisitorLogEvent('CV Download', `${source} (resume.pdf)`);
+        showToast('Downloading Gaurav\'s Resume PDF...', 'success');
+        // Allow native anchor download to proceed immediately
+      } else if (action === 'view') {
+        sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
+        // Allow native target="_blank" to open cleanly
+      } else if (action === 'print') {
+        e.preventDefault();
+        sendVisitorLogEvent('CV Print', source);
+        setTimeout(() => window.print(), 120);
+      }
+    });
+  });
 }

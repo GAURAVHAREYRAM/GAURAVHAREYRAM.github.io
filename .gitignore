@@ -1,5 +1,6 @@
-# Admin local secrets
+# Admin local secrets & private visitor logs (NEVER commit publicly)
 admin-config.json
+visitor-logs.json
 
 # Python cache
 __pycache__/

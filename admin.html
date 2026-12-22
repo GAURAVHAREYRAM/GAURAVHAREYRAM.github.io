@@ -34,6 +34,25 @@
 <body class="h-full bg-slate-950 font-sans antialiased text-slate-200">
 
   <!-- =======================================================================
+       0. PUBLIC HOST BLOCK SCREEN (Shown if opened on GitHub Pages)
+       ======================================================================= -->
+  <div id="public-block-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div class="max-w-md w-full p-8 rounded-3xl bg-slate-900/90 border border-rose-500/30 shadow-2xl text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-400 flex items-center justify-center">
+        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+      </div>
+      <h1 class="text-xl font-bold text-white">Restricted Owner-Only Portal</h1>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        The Admin Portal and Visitor Logs are strictly disabled on the public web and can only be accessed locally by the website owner.
+      </p>
+      <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Return to Portfolio</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        1. LOGIN GATEWAY SCREEN
        ======================================================================= -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
@@ -156,6 +175,12 @@
         <button onclick="switchTab('news')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors text-slate-400 hover:bg-slate-900 hover:text-white" data-tab="news">
           <i data-lucide="bell" class="w-4 h-4"></i>
           <span>Recent News</span>
+        </button>
+
+        <button onclick="switchTab('visitors')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors text-slate-400 hover:bg-slate-900 hover:text-white" data-tab="visitors">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Visitors &amp; CV Logs</span>
+          <span id="tab-badge-visitors" class="ml-auto px-2 py-0.5 rounded-full text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-800/70">0</span>
         </button>
 
         <button onclick="switchTab('security')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors text-slate-400 hover:bg-slate-900 hover:text-white" data-tab="security">
@@ -372,7 +397,152 @@
           <div id="admin-news-list" class="space-y-2"></div>
         </section>
 
-        <!-- TAB 6: SECURITY -->
+        <!-- TAB 6: VISITORS & CV DOWNLOAD LOGS (OWNER ONLY) -->
+        <section id="tab-visitors" class="tab-content hidden space-y-6">
+          <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>Private Visitor &amp; CV Download Logs</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">Only You</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">See everyone who visited your portfolio and everyone who downloaded, viewed, or printed your CV.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a id="open-sheet-btn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/35 transition-colors">
+                <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                <span>Open Google Sheet</span>
+              </a>
+              <button type="button" onclick="loadVisitorLogs()"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Refresh</span>
+              </button>
+              <button type="button" onclick="exportVisitorLogsCsv()"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Summary KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Total Events</span>
+              <p id="kpi-total-events" class="text-2xl font-extrabold text-white mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/90 border border-blue-500/25">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-blue-300">Unique Visitors</span>
+              <p id="kpi-unique-visitors" class="text-2xl font-extrabold text-blue-300 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-300">CV Downloads / Views</span>
+              <p id="kpi-cv-downloads" class="text-2xl font-extrabold text-emerald-300 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/25">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-violet-300">Website Visits</span>
+              <p id="kpi-site-visits" class="text-2xl font-extrabold text-violet-300 mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="setVisitorFilter('all')" data-vfilter="all" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white cursor-pointer">All Events</button>
+              <button type="button" onclick="setVisitorFilter('cv')" data-vfilter="cv" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">CV Downloads &amp; Views</button>
+              <button type="button" onclick="setVisitorFilter('visit')" data-vfilter="visit" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Website Visits</button>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="visitor-search-input" oninput="renderVisitorLogsTable()" placeholder="Search name, email, phone..."
+                     class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Visitor Logs Table -->
+          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 bg-slate-900/70 text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-4">Time</th>
+                    <th class="py-3 px-4">Event</th>
+                    <th class="py-3 px-4">Visitor Name</th>
+                    <th class="py-3 px-4">Email / Mobile</th>
+                    <th class="py-3 px-4">Target &amp; Device</th>
+                  </tr>
+                </thead>
+                <tbody id="visitor-logs-tbody" class="divide-y divide-slate-800/70">
+                  <tr>
+                    <td colspan="5" class="py-8 px-4 text-center text-slate-500">Loading visitor logs...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cloud Live Tracking Configuration (Private Google Sheet) -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-blue-500/25 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div>
+                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                  <i data-lucide="cloud" class="w-4 h-4 text-blue-400"></i>
+                  <span>Live GitHub Pages Tracker Setup (Private Google Sheet)</span>
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Connect a private Google Sheet (100% free, unlimited rows, only visible in your Google Drive) so live visitors on <code class="text-blue-300">gauravhareyram.github.io</code> are recorded automatically.
+                </p>
+              </div>
+              <button type="button" onclick="copyGoogleAppsScript()"
+                      class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Google Apps Script</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="md:col-span-2 flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <div>
+                  <span class="text-xs font-semibold text-white">Require Name + Email/Mobile Gate on Visit</span>
+                  <p class="text-[11px] text-slate-400">Asks visitors to verify before viewing your portfolio or downloading your CV.</p>
+                </div>
+                <input type="checkbox" id="edit-tracking-enabled" checked class="w-4 h-4 accent-blue-500 cursor-pointer" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Google Apps Script Web App URL (Public Write-Only Receiver)</label>
+                <input type="url" id="edit-tracking-endpoint" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Your Private Google Sheet URL (Stored Locally Only)</label>
+                <input type="url" id="edit-private-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..."
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Secret Owner Read Key (Optional · Stored Locally Only)</label>
+                <input type="password" id="edit-owner-read-key" placeholder="Matches OWNER_READ_KEY in your Apps Script"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <button type="button" onclick="clearLocalVisitorLogs()" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer">
+                Clear Local Test Logs
+              </button>
+              <button type="button" onclick="saveTrackerConfiguration()"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white cursor-pointer">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>Save Tracker Settings</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: SECURITY -->
         <section id="tab-security" class="tab-content hidden space-y-6">
           <div class="border-b border-slate-800 pb-4">
             <h3 class="text-lg font-bold text-white">Security & Master Password</h3>
@@ -526,7 +696,7 @@
   <div id="toast-container"></div>
 
   <!-- Scripts -->
-  <script src="js/portfolio-data.js?v=20261209-v11"></script>
-  <script src="js/admin.js?v=20261209-v11"></script>
+  <script src="js/portfolio-data.js?v=20261222-v16"></script>
+  <script src="js/admin.js?v=20261222-v16"></script>
 </body>
 </html>

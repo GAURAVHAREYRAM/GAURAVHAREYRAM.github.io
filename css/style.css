@@ -872,6 +872,78 @@ html.dark .pill-gradient-active {
 }
 
 /* ==========================================================================
+   VISITOR ACCESS SECURITY GATE (FROSTED LIQUID-GLASS OVERLAY)
+   ========================================================================== */
+body.visitor-locked {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+body.visitor-locked > *:not(#visitor-gate-overlay):not(#toast-container):not(.ambient-bg) {
+  filter: blur(18px) saturate(120%);
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.visitor-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), rgba(7, 10, 18, 0.82) 60%, rgba(5, 8, 16, 0.92) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  opacity: 1;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.visitor-gate-overlay.hidden-gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.visitor-gate-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 2rem;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 255, 0.72) 100%);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 32px 80px -20px rgba(15, 23, 42, 0.45),
+    0 0 48px -16px rgba(var(--dyn-accent-rgb), 0.35);
+  overflow: hidden;
+  animation: gatePopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html.dark .visitor-gate-card {
+  background: radial-gradient(120% 95% at 15% 100%, rgba(37, 99, 235, 0.28) 0%, rgba(14, 22, 42, 0.88) 54%, rgba(9, 13, 24, 0.96) 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(219, 234, 254, 0.35),
+    0 36px 90px -22px rgba(0, 0, 0, 0.85),
+    0 0 60px -18px rgba(59, 130, 246, 0.48);
+}
+
+@keyframes gatePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
    PRINT / CV STYLESHEET (@media print)
    ========================================================================== */
 @media print {
@@ -886,6 +958,7 @@ html.dark .pill-gradient-active {
   #gallery,
   #contact,
   #toast-container,
+  #visitor-gate-overlay,
   .scroll-mood-pill,
   .no-print,
   button,
