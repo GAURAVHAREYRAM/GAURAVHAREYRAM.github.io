@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-22-v19",
+  "dataVersion": "2026-12-22-v20",
   "visitorTracking": {
     "enabled": true,
     "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
@@ -53,6 +53,16 @@ const PORTFOLIO_DATA = {
         "name": "LinkedIn",
         "icon": "linkedin",
         "url": "https://www.linkedin.com/in/gaurav-hareyram-singh-yadav-26bb5440b/"
+      },
+      {
+        "name": "Kaggle",
+        "icon": "kaggle",
+        "url": "https://www.kaggle.com/gauravsinghyad"
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "huggingface",
+        "url": "https://huggingface.co/Gaurav-s-y"
       },
       {
         "name": "Consultation Mail",
