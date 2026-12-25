@@ -49,11 +49,8 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- PDF.js for Protected View-Only In-Site Canvas CV Rendering (No Download Toolbar) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261225-v24" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-v25" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -241,6 +238,7 @@
             <div class="portrait-frame transition-transform duration-500 group-hover:-translate-y-1.5">
               <div class="relative aspect-[4/3] w-full rounded-[1.5rem] overflow-hidden bg-slate-950">
                 <img id="hero-avatar" src="assets/img/profile-iitm.jpg" alt="GAURAV HAREYRAM SINGH YADAV at IIT Madras"
+                     fetchpriority="high" decoding="async"
                      class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
                 <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"></div>
                 <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex items-center justify-between gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 text-white">
@@ -504,27 +502,6 @@
 
       </div>
 
-      <!-- Filterable IIT Madras & IISc Bangalore Coursework Matrix -->
-      <div class="mt-6 glass-subpanel p-5 sm:p-6 reveal-up">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-600 dark:text-violet-300 shrink-0">
-              <i data-lucide="book-marked" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white tracking-tight">Key Coursework (IIT Madras &amp; IISc Bangalore)</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Core CSE, AI &amp; ML Minor, IISc Graduate Courses, and Mathematics (Top 1% S Grades highlighted)</p>
-            </div>
-          </div>
-          <div id="coursework-tabs" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-            <!-- Rendered dynamically -->
-          </div>
-        </div>
-        <div id="coursework-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-
       </div>
     </div>
   </section>
@@ -596,7 +573,7 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400">2017 Olympiads → JEE → IIT Madras CSE → IISc Bangalore → 2026</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
+          <div class="hidden md:flex items-center gap-2 self-start sm:self-auto">
             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">Drag or click</span>
             <button type="button" id="journey-scroll-left" onclick="scrollJourneyRibbon(-1)" aria-label="Scroll journey left"
                     class="glass-tile w-8 h-8 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-blue-500 cursor-pointer">
@@ -609,7 +586,7 @@
           </div>
         </div>
 
-        <div id="journey-ribbon-container" class="journey-scroll-rail flex gap-4 overflow-x-auto pb-3 scroll-smooth select-none">
+        <div id="journey-ribbon-container" class="journey-scroll-rail grid grid-cols-1 gap-3.5 md:flex md:flex-row md:gap-4 md:overflow-x-auto md:pb-3 md:scroll-smooth select-none">
           <!-- Rendered dynamically from portfolio-data.js -->
         </div>
       </div>
@@ -1328,7 +1305,7 @@
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261225-v22"></script>
-  <script src="js/app.js?v=20261225-v22"></script>
+  <script src="js/portfolio-data.js?v=20261226-v25"></script>
+  <script src="js/app.js?v=20261226-v25"></script>
 </body>
 </html>

@@ -174,7 +174,7 @@ function getAwardGiantEmblem(award) {
 
 function renderBgLayers(bg, giantEmblem = null, giantColor = '#60a5fa') {
   const imgTag = bg && bg.src
-    ? `<img src="${bg.src}" alt="" aria-hidden="true" loading="lazy" class="block-bg-media ${bg.photo ? 'block-bg-photo' : ''}" /><div class="block-bg-scrim" aria-hidden="true"></div>`
+    ? `<img src="${bg.src}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="block-bg-media ${bg.photo ? 'block-bg-photo' : ''}" /><div class="block-bg-scrim" aria-hidden="true"></div>`
     : '';
   const giantTag = giantEmblem
     ? `<span class="block-bg-giant ${giantEmblem.size}" style="color: ${giantColor};" aria-hidden="true">${giantEmblem.text}</span>`
@@ -1060,7 +1060,7 @@ function renderGallery() {
          onclick="openLightbox(${index})">
       <div class="relative rounded-[0.8rem] sm:rounded-[1.2rem] overflow-hidden bg-slate-950">
         <div class="aspect-square sm:aspect-[4/3] overflow-hidden bg-slate-950">
-          <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+          <img src="${photo.src}" alt="${photo.title}" loading="lazy" decoding="async"
                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
         </div>
 
@@ -1569,7 +1569,7 @@ function renderJourneyRibbon() {
       : 'JSO';
     const jGiant = { text: jGlyphText, size: jGlyphText.length > 2 ? 'text-[4.6rem]' : 'text-[6.2rem]' };
     return `
-      <div class="color-card ${theme.card} shrink-0 w-[250px] sm:w-[270px] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+      <div class="color-card ${theme.card} w-full md:shrink-0 md:w-[270px] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5">
         ${renderBgLayers(jBg, jGiant, theme.wave)}
         <div class="flex items-center justify-between gap-2">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${theme.pill}">${m.year}</span>
@@ -1913,6 +1913,26 @@ function initCommandPalette() {
 let activePdfIsResume = false;
 let activeProtectedPdfUrl = '';
 let protectedCvZoom = 1.0;
+let pdfJsLoadPromise = null;
+
+function ensurePdfJsLoaded() {
+  if (typeof window.pdfjsLib !== 'undefined') {
+    return Promise.resolve(window.pdfjsLib);
+  }
+  if (pdfJsLoadPromise) return pdfJsLoadPromise;
+  pdfJsLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.async = true;
+    script.onload = () => {
+      if (typeof window.pdfjsLib !== 'undefined') resolve(window.pdfjsLib);
+      else reject(new Error('pdfjsLib missing after load'));
+    };
+    script.onerror = () => reject(new Error('Failed to load PDF.js'));
+    document.head.appendChild(script);
+  });
+  return pdfJsLoadPromise;
+}
 
 async function renderProtectedCvPages(pdfUrl, zoomFactor = 1.0) {
   const pagesEl = document.getElementById('pdf-canvas-pages');
@@ -1922,10 +1942,12 @@ async function renderProtectedCvPages(pdfUrl, zoomFactor = 1.0) {
 
   if (zoomLabel) zoomLabel.textContent = `${Math.round(zoomFactor * 100)}%`;
   statusEl.classList.remove('hidden');
-  statusEl.textContent = 'Rendering protected view-only CV...';
+  statusEl.textContent = 'Loading protected view-only CV...';
   pagesEl.innerHTML = '';
 
-  if (typeof window.pdfjsLib === 'undefined') {
+  try {
+    await ensurePdfJsLoaded();
+  } catch (loadErr) {
     statusEl.textContent = 'Unable to load the protected CV renderer. Please check your internet connection and refresh.';
     return;
   }
