@@ -49,7 +49,7 @@ html {
 
 @media (max-width: 639px) {
   html {
-    font-size: 15.5px;
+    font-size: 15px;
   }
 }
 
@@ -102,6 +102,20 @@ body {
 
 /* Mobile-Only GPU Turbo Mode & Zero-Cutoff Layout (Desktop >= 768px 100% unchanged!) */
 @media (max-width: 767px) {
+  /* Mobile-ONLY crisp readable font (DM Sans) — PC (>= 768px) stays 100% untouched! */
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  p:not(.font-display):not(.font-mono),
+  li:not(.font-display):not(.font-mono) {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    letter-spacing: -0.008em;
+    line-height: 1.56;
+  }
+
   .ambient-orb {
     filter: blur(60px);
     opacity: 0.34;
@@ -199,13 +213,42 @@ body {
 }
 
 @media (max-width: 639px) {
+  section {
+    padding-top: 1.15rem !important;
+    padding-bottom: 1.15rem !important;
+  }
+  #hero {
+    padding-top: 5.25rem !important;
+  }
+  .max-w-6xl {
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+  }
   .glass-section {
-    padding: 1rem !important;
-    border-radius: 1.5rem;
+    padding: 0.9rem !important;
+    border-radius: 1.4rem;
   }
   .glass-subpanel {
+    padding: 0.8rem !important;
+    border-radius: 1.2rem;
+  }
+  .bento-card,
+  .color-card {
+    padding: 0.9rem !important;
+    border-radius: 1.2rem;
+  }
+  .luxe-card {
+    min-height: 128px !important;
     padding: 0.95rem !important;
-    border-radius: 1.35rem;
+    border-radius: 1.25rem;
+  }
+  .timeline-track::before {
+    left: 5px;
+  }
+  #scroll-mood-pill {
+    left: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    opacity: 0.9;
   }
 }
 

@@ -676,12 +676,12 @@ function renderNews() {
     const theme = getColorTheme(newsPalette[idx % newsPalette.length], idx);
     const bg = getContextualBackdrop(item.text);
     return `
-      <div class="glass-tile overflow-hidden flex items-start gap-3.5 p-4 rounded-2xl">
+      <div class="glass-tile overflow-hidden flex flex-col sm:flex-row items-start gap-2 sm:gap-3.5 p-3.5 sm:p-4 rounded-2xl">
         ${renderBgLayers(bg)}
-        <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
+        <span class="shrink-0 font-mono px-2.5 py-0.5 sm:py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
           ${item.date}
         </span>
-        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">${item.text}</p>
+        <p class="w-full text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">${item.text}</p>
       </div>
     `;
   }).join('');
@@ -914,9 +914,9 @@ function renderResume() {
       const theme = getColorTheme(expPalette[idx % expPalette.length], idx);
       const expBg = getContextualBackdrop(`${item.role} ${item.company}`);
       return `
-        <div class="relative pl-8">
-          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
-          <div class="bento-card rounded-3xl p-5 sm:p-6">
+        <div class="relative pl-5 sm:pl-8">
+          <div class="absolute left-0 top-5 w-3 h-3 sm:w-4 sm:h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
+          <div class="bento-card rounded-3xl p-4 sm:p-6">
             ${renderBgLayers(expBg)}
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
               <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.role}</h4>
@@ -949,9 +949,9 @@ function renderResume() {
         ? { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.jpg', photo: true }
         : getContextualBackdrop(`${item.degree} ${item.description}`);
       return `
-        <div class="relative pl-8">
-          <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
-          <div class="bento-card rounded-3xl p-5 sm:p-6">
+        <div class="relative pl-5 sm:pl-8">
+          <div class="absolute left-0 top-5 w-3 h-3 sm:w-4 sm:h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
+          <div class="bento-card rounded-3xl p-4 sm:p-6">
             ${renderBgLayers(eduBg)}
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
               <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.degree}</h4>
@@ -1002,15 +1002,18 @@ function renderResume() {
       const giant = getAwardGiantEmblem(award);
       const compactGiant = { text: giant.text, size: 'text-[4.6rem]' };
       return `
-        <div class="color-card ${theme.card} rounded-2xl p-4 flex items-start gap-3">
+        <div class="color-card ${theme.card} rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3">
           ${renderBgLayers(awardBg, compactGiant, theme.wave)}
-          <div class="w-9 h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="${iconName}" class="w-4 h-4"></i>
+          <div class="flex items-center justify-between w-full sm:w-auto gap-2 shrink-0 sm:mt-0.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">
+              <i data-lucide="${iconName}" class="w-4 h-4"></i>
+            </div>
+            <span class="sm:hidden font-mono text-[10px] px-2 py-0.5 rounded-full border ${theme.pill} font-semibold">${award.year}</span>
           </div>
-          <div class="min-w-0 flex-1">
+          <div class="min-w-0 w-full flex-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h5 class="font-display text-sm font-bold text-slate-950 dark:text-white leading-snug">${award.title}</h5>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border ${theme.pill} font-semibold">${award.year}</span>
+              <span class="hidden sm:inline font-mono text-[10px] px-2 py-0.5 rounded-full border ${theme.pill} font-semibold">${award.year}</span>
             </div>
             <p class="text-xs font-semibold ${theme.issuer} mt-0.5">${award.issuer}</p>
             <p class="text-xs text-slate-600 dark:text-slate-300/85 mt-1 leading-relaxed">${award.detail}</p>
