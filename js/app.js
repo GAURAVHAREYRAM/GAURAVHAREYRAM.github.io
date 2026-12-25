@@ -113,6 +113,75 @@ function getColorTheme(colorName, fallbackIdx = 0) {
   return COLOR_THEMES[COLOR_ORDER[fallbackIdx % COLOR_ORDER.length]];
 }
 
+// Contextual Blurred Backdrop Image & Giant Emblem Mapper (for Every Block)
+function getContextualBackdrop(text = '', fallback = 'assets/img/blocks/bg-research-pillars.jpg') {
+  const s = String(text || '').toLowerCase();
+  if (s.includes('brain') || s.includes('tumor') || s.includes('mri') || s.includes('cnn')) {
+    return { src: 'assets/img/blocks/bg-brain-mri.jpg', photo: false };
+  }
+  if (s.includes('6g') || s.includes('6-g') || s.includes('wireless') || s.includes('networking')) {
+    return { src: 'assets/img/blocks/bg-6g-network.jpg', photo: false };
+  }
+  if (s.includes('hospital') || s.includes('patient') || s.includes('hashmap') || s.includes('trie') || s.includes('dbms')) {
+    return { src: 'assets/img/blocks/bg-dbms-trie.jpg', photo: false };
+  }
+  if (s.includes('edtech') || s.includes('adaptive') || s.includes('quiz')) {
+    return { src: 'assets/img/blocks/bg-edtech.jpg', photo: false };
+  }
+  if (s.includes('distributed') || s.includes('iisc') || s.includes('cluster') || s.includes('complexity')) {
+    return { src: 'assets/img/blocks/bg-distributed.jpg', photo: false };
+  }
+  if (s.includes('machine learning') || s.includes('ai & ml') || s.includes('neural') || s.includes('artificial intelligence') || s.includes('deep learning') || s.includes('pace') || s.includes('compilers education')) {
+    return { src: 'assets/img/blocks/bg-ai-neural.jpg', photo: false };
+  }
+  if (s.includes('math') || s.includes('calculus') || s.includes('linear algebra') || s.includes('ramanujan') || s.includes('prmo') || s.includes('star ta') || s.includes('teaching')) {
+    return { src: 'assets/img/blocks/bg-math-matrix.jpg', photo: false };
+  }
+  if (s.includes('core computer') || s.includes('operating') || s.includes('architecture') || s.includes('systems')) {
+    return { src: 'assets/img/blocks/bg-systems-arch.jpg', photo: false };
+  }
+  if (s.includes('web') || s.includes('framework') || s.includes('react') || s.includes('django')) {
+    return { src: 'assets/img/blocks/bg-web-stack.jpg', photo: false };
+  }
+  if (s.includes('developer tools') || s.includes('docker') || s.includes('cloud') || s.includes('linux')) {
+    return { src: 'assets/img/blocks/bg-devops-cloud.jpg', photo: false };
+  }
+  if (s.includes('physics') || s.includes('nsep') || s.includes('kvpy') || s.includes('science') || s.includes('jso') || s.includes('intermediate')) {
+    return { src: 'assets/img/blocks/bg-physics-science.jpg', photo: false };
+  }
+  if (s.includes('programming') || s.includes('cse') || s.includes('computer science') || s.includes('matriculation')) {
+    return { src: 'assets/img/blocks/bg-code-cse.jpg', photo: false };
+  }
+  if (s.includes('iit madras') || s.includes('iitm') || s.includes('department rank')) {
+    return { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.jpg', photo: true };
+  }
+  return { src: fallback, photo: false };
+}
+
+function getAwardGiantEmblem(award) {
+  const t = ((award && award.title) || '').toLowerCase();
+  if (t.includes('department rank 3')) return { text: '3', size: 'text-[8.5rem] sm:text-[9.5rem]' };
+  if (t.includes('star ta')) return { text: '★', size: 'text-[7.5rem] sm:text-[8.5rem]' };
+  if (t.includes('jee advanced')) return { text: '117', size: 'text-[6.2rem] sm:text-[7rem]' };
+  if (t.includes('jee mains')) return { text: '87', size: 'text-[7.2rem] sm:text-[8rem]' };
+  if (t.includes('kvpy')) return { text: '162', size: 'text-[6.2rem] sm:text-[7rem]' };
+  if (t.includes('6g')) return { text: '6G', size: 'text-[7rem] sm:text-[7.8rem]' };
+  if (t.includes('ramanujan')) return { text: 'Σ', size: 'text-[8rem] sm:text-[9rem]' };
+  if (t.includes('physics') || t.includes('nsep')) return { text: '1%', size: 'text-[6.8rem] sm:text-[7.6rem]' };
+  if (t.includes('junior science') || t.includes('jso')) return { text: 'JSO', size: 'text-[5.5rem] sm:text-[6.2rem]' };
+  return { text: '★', size: 'text-[7rem]' };
+}
+
+function renderBgLayers(bg, giantEmblem = null, giantColor = '#60a5fa') {
+  const imgTag = bg && bg.src
+    ? `<img src="${bg.src}" alt="" aria-hidden="true" loading="lazy" class="block-bg-media ${bg.photo ? 'block-bg-photo' : ''}" /><div class="block-bg-scrim" aria-hidden="true"></div>`
+    : '';
+  const giantTag = giantEmblem
+    ? `<span class="block-bg-giant ${giantEmblem.size}" style="color: ${giantColor};" aria-hidden="true">${giantEmblem.text}</span>`
+    : '';
+  return imgTag + giantTag;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   if (isLocalHost) {
@@ -553,9 +622,12 @@ function renderAchievementsShowcase() {
   grid.innerHTML = awards.map((award, idx) => {
     const theme = getColorTheme(award.color, idx);
     const iconName = award.icon || 'award';
+    const bg = getContextualBackdrop(`${award.title} ${award.issuer} ${award.detail}`);
+    const giant = getAwardGiantEmblem(award);
 
     return `
       <div class="color-card ${theme.card} rounded-3xl p-6 flex flex-col justify-between gap-4">
+        ${renderBgLayers(bg, giant, theme.wave)}
         <svg class="luxe-wave w-full h-full opacity-55 dark:opacity-80" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,204 C85,186 168,214 252,184 C284,173 306,180 320,188 L320,220 L0,220 Z" fill="${theme.wave}" fill-opacity="0.16" />
           <path d="M0,213 C110,198 195,182 278,200 C298,204 312,200 320,195 L320,220 L0,220 Z" fill="${theme.wave}" fill-opacity="0.12" />
@@ -602,8 +674,10 @@ function renderNews() {
 
   container.innerHTML = PORTFOLIO_DATA.news.map((item, idx) => {
     const theme = getColorTheme(newsPalette[idx % newsPalette.length], idx);
+    const bg = getContextualBackdrop(item.text);
     return `
-      <div class="glass-tile flex items-start gap-3.5 p-4 rounded-2xl">
+      <div class="glass-tile overflow-hidden flex items-start gap-3.5 p-4 rounded-2xl">
+        ${renderBgLayers(bg)}
         <span class="shrink-0 font-mono px-2.5 py-1 text-[11px] font-semibold rounded-full border ${theme.pill}">
           ${item.date}
         </span>
@@ -678,9 +752,11 @@ function renderPublications() {
     }).join(', ');
 
     const badgeStyle = getBadgeStyle(pub.type);
+    const pubBg = getContextualBackdrop(`${pub.title} ${pub.venue} ${pub.abstract}`);
 
     return `
       <article class="bento-card rounded-3xl p-6 sm:p-7 group">
+        ${renderBgLayers(pubBg)}
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${badgeStyle}">
@@ -836,10 +912,12 @@ function renderResume() {
   if (expContainer && r.experience) {
     expContainer.innerHTML = r.experience.map((item, idx) => {
       const theme = getColorTheme(expPalette[idx % expPalette.length], idx);
+      const expBg = getContextualBackdrop(`${item.role} ${item.company}`);
       return `
         <div class="relative pl-8">
           <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
           <div class="bento-card rounded-3xl p-5 sm:p-6">
+            ${renderBgLayers(expBg)}
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
               <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.role}</h4>
               <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
@@ -867,10 +945,14 @@ function renderResume() {
   if (eduContainer && r.education) {
     eduContainer.innerHTML = r.education.map((item, idx) => {
       const theme = getColorTheme(eduPalette[idx % eduPalette.length], idx);
+      const eduBg = idx === 0
+        ? { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.jpg', photo: true }
+        : getContextualBackdrop(`${item.degree} ${item.description}`);
       return `
         <div class="relative pl-8">
           <div class="absolute left-0 top-5 w-4 h-4 rounded-full ${theme.dot} ring-4 ring-white/80 dark:ring-zinc-900"></div>
           <div class="bento-card rounded-3xl p-5 sm:p-6">
+            ${renderBgLayers(eduBg)}
             <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
               <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white leading-snug">${item.degree}</h4>
               <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theme.pill} shrink-0">
@@ -890,8 +972,10 @@ function renderResume() {
   if (skillsContainer && r.skills) {
     skillsContainer.innerHTML = r.skills.map((group, idx) => {
       const theme = getColorTheme(group.color, idx);
+      const skillBg = getContextualBackdrop(group.category);
       return `
         <div class="color-card ${theme.card} rounded-3xl p-5">
+          ${renderBgLayers(skillBg)}
           <h5 class="font-mono text-[11px] font-bold ${theme.issuer} uppercase tracking-widest mb-3.5 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full ${theme.dot}"></span>
             ${group.category}
@@ -914,8 +998,12 @@ function renderResume() {
     awardsContainer.innerHTML = r.awards.map((award, idx) => {
       const theme = getColorTheme(award.color, idx);
       const iconName = award.icon || 'award';
+      const awardBg = getContextualBackdrop(`${award.title} ${award.issuer}`);
+      const giant = getAwardGiantEmblem(award);
+      const compactGiant = { text: giant.text, size: 'text-[4.6rem]' };
       return `
         <div class="color-card ${theme.card} rounded-2xl p-4 flex items-start gap-3">
+          ${renderBgLayers(awardBg, compactGiant, theme.wave)}
           <div class="w-9 h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0 mt-0.5">
             <i data-lucide="${iconName}" class="w-4 h-4"></i>
           </div>
@@ -1470,8 +1558,19 @@ function renderJourneyRibbon() {
 
   container.innerHTML = items.map((m, idx) => {
     const theme = getColorTheme(m.color, idx);
+    const jBg = getContextualBackdrop(`${m.title} ${m.badge} ${m.detail}`);
+    const jGlyphText = m.title.includes('Rank #3') ? '3'
+      : m.title.includes('6G') ? '6G'
+      : m.title.includes('JEE') ? '87'
+      : m.title.includes('KVPY') ? '162'
+      : m.title.includes('PRMO') ? '16'
+      : m.title.includes('SPI') ? '10'
+      : m.title.includes('IISc') ? 'IISc'
+      : 'JSO';
+    const jGiant = { text: jGlyphText, size: jGlyphText.length > 2 ? 'text-[4.6rem]' : 'text-[6.2rem]' };
     return `
       <div class="color-card ${theme.card} shrink-0 w-[250px] sm:w-[270px] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+        ${renderBgLayers(jBg, jGiant, theme.wave)}
         <div class="flex items-center justify-between gap-2">
           <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${theme.pill}">${m.year}</span>
           <div class="w-8 h-8 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">
@@ -1572,8 +1671,15 @@ function renderCourseworkMatrix() {
 
   gridEl.innerHTML = visible.map((g, idx) => {
     const theme = getColorTheme(g.color, idx);
+    const cwBg = getContextualBackdrop(`${g.track} ${g.label}`);
+    const cwGlyph = g.track.includes('CSE') ? '</>'
+      : g.track.includes('AI') ? 'AI'
+      : g.track.includes('IISc') ? 'IISc'
+      : 'Σ';
+    const cwGiant = { text: cwGlyph, size: cwGlyph.length > 2 ? 'text-[5.2rem]' : 'text-[7.2rem]' };
     return `
       <div class="color-card ${theme.card} rounded-3xl p-5 flex flex-col gap-3.5">
+        ${renderBgLayers(cwBg, cwGiant, theme.wave)}
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl border ${theme.iconBox} flex items-center justify-center shrink-0">

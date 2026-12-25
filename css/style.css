@@ -1084,6 +1084,105 @@ html.dark .visitor-gate-card {
   }
 }
 
+/* ==========================================================================
+   THEMATIC BLURRED BLOCK BACKDROPS & GIANT BLURRED EMBLEMS (Every Block)
+   ========================================================================== */
+.block-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  filter: blur(2.5px) saturate(135%);
+  transform: scale(1.06);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+html.dark .block-bg-media {
+  opacity: 0.34;
+  filter: blur(2px) saturate(145%) brightness(0.92);
+}
+
+.block-bg-photo {
+  opacity: 0.16;
+  filter: blur(5.5px) saturate(125%);
+}
+
+html.dark .block-bg-photo {
+  opacity: 0.23;
+  filter: blur(5px) saturate(130%) brightness(0.75);
+}
+
+.bento-card:hover > .block-bg-media,
+.color-card:hover > .block-bg-media,
+.glass-tile:hover > .block-bg-media {
+  transform: scale(1.12);
+  opacity: 0.28;
+}
+
+html.dark .bento-card:hover > .block-bg-media,
+html.dark .color-card:hover > .block-bg-media,
+html.dark .glass-tile:hover > .block-bg-media {
+  opacity: 0.44;
+}
+
+html.dark .bento-card:hover > .block-bg-photo {
+  opacity: 0.3;
+}
+
+/* Soft edge scrim so card text always stays crisp over blurred artwork */
+.block-bg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 58%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+html.dark .block-bg-scrim {
+  background: linear-gradient(135deg, rgba(8, 12, 24, 0.72) 0%, rgba(8, 12, 24, 0.38) 58%, rgba(8, 12, 24, 0.18) 100%);
+}
+
+/* Giant Blurred Emblem / Rank Watermark (e.g. Big Blurred "3" on Dept Rank #3) */
+.block-bg-giant {
+  position: absolute;
+  right: 0.65rem;
+  bottom: -0.65rem;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  opacity: 0.2;
+  filter: blur(2.2px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease;
+}
+
+html.dark .block-bg-giant {
+  opacity: 0.24;
+  filter: blur(2.4px);
+}
+
+.color-card:hover > .block-bg-giant,
+.bento-card:hover > .block-bg-giant {
+  transform: scale(1.06) translateY(-3px);
+  opacity: 0.32;
+  filter: blur(1.6px);
+}
+
+/* Ensure card content always sits cleanly above blurred backdrops */
+.bento-card > :not(.block-bg-media):not(.block-bg-scrim):not(.block-bg-giant):not(.luxe-wave),
+.color-card > :not(.block-bg-media):not(.block-bg-scrim):not(.block-bg-giant):not(.luxe-wave),
+.glass-tile > :not(.block-bg-media):not(.block-bg-scrim):not(.block-bg-giant):not(.luxe-wave) {
+  position: relative;
+  z-index: 2;
+}
+
 /* Protected View-Only CV Canvas Pages */
 .protected-cv-page-wrap {
   position: relative;
@@ -1165,7 +1264,10 @@ html.dark .visitor-gate-card {
   }
 
   .luxe-wave,
-  .luxe-watermark {
+  .luxe-watermark,
+  .block-bg-media,
+  .block-bg-scrim,
+  .block-bg-giant {
     display: none !important;
   }
 
