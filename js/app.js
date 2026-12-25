@@ -1766,7 +1766,7 @@ function buildCommandItems() {
     { group: 'Jump to Section', icon: 'trophy', title: 'Achievements & Honors', sub: '9 national & IIT Madras distinctions', run: () => jumpToSection('#achievements') },
     { group: 'Jump to Section', icon: 'book-open', title: 'Publications & Research Papers', sub: '5 papers & downloadable PDF manuscripts', run: () => jumpToSection('#publications') },
     { group: 'Jump to Section', icon: 'briefcase', title: 'Curriculum Vitae & Coursework', sub: 'Experience, Education, Tech Stack & IITM/IISc Courses', run: () => jumpToSection('#resume') },
-    { group: 'Jump to Section', icon: 'camera', title: 'Campus Diaries Photo Gallery', sub: '18 real photos from IIT Madras', run: () => jumpToSection('#gallery') },
+    { group: 'Jump to Section', icon: 'camera', title: 'Campus Diaries Photo Gallery', sub: '21 real photos from IIT Madras', run: () => jumpToSection('#gallery') },
     { group: 'Jump to Section', icon: 'send', title: 'Consultation & Contact', sub: 'Dual emails & direct message studio', run: () => jumpToSection('#contact') }
   ];
 

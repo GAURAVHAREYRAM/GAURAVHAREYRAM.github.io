@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-26-v26",
+  "dataVersion": "2026-12-26-v27",
   "visitorTracking": {
     "enabled": true,
     "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
@@ -441,6 +441,30 @@ const PORTFOLIO_DATA = {
       "Hostel"
     ],
     "photos": [
+      {
+        "id": "campus-16",
+        "category": "Campus Diaries",
+        "title": "Rain-Washed Pink Blossom Avenue",
+        "caption": "Pink flowering canopy scattering petals across a gleaming rain-slicked IIT Madras campus road after a monsoon shower.",
+        "src": "assets/img/campus-diaries/campus-16-monsoon-blossoms.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-17",
+        "category": "Campus Diaries",
+        "title": "Spotted Deer & Fawn at Night",
+        "caption": "A gentle night scene at IIT Madras — a spotted deer and fawn grazing peacefully under the warm campus lights.",
+        "src": "assets/img/campus-diaries/campus-17-night-deer-fawn.jpg",
+        "date": "2025"
+      },
+      {
+        "id": "campus-18",
+        "category": "Campus Diaries",
+        "title": "Antlered Stag on the Campus Lawn",
+        "caption": "A majestic antlered spotted stag grazing on the lush IIT Madras lawn with palms and student cycles lined behind.",
+        "src": "assets/img/campus-diaries/campus-18-antlered-stag-lawn.jpg",
+        "date": "2025"
+      },
       {
         "id": "campus-09",
         "category": "Campus Diaries",
