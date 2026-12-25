@@ -52,22 +52,10 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   background-color: var(--dyn-bg);
   overflow-x: hidden;
   transition: background-color 0.2s linear;
   -webkit-tap-highlight-color: transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* Refined Editorial Polish for Inside Body Paragraphs & List Content (Headings Untouched) */
-p:not(.font-display):not(.font-mono),
-li:not(.font-display):not(.font-mono) {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  letter-spacing: -0.008em;
-  line-height: 1.72;
 }
 
 /* Hide scrollbars on horizontal swipeable pill rails (mobile) */
