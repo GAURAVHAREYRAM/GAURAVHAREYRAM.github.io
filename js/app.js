@@ -535,9 +535,10 @@ function renderPersonal() {
     `).join('');
   }
 
-  const resumeDownloadBtn = document.getElementById('download-resume-btn');
-  if (resumeDownloadBtn && p.resumePdf) {
-    resumeDownloadBtn.href = p.resumePdf;
+  // Keep Hero View CV button strictly view-only (no direct PDF href)
+  const resumeBtn = document.getElementById('download-resume-btn');
+  if (resumeBtn && p.resumePdf) {
+    resumeBtn.setAttribute('data-cv-url', p.resumePdf);
   }
 }
 
@@ -1322,32 +1323,22 @@ function hideVisitorGate() {
   if (overlay) overlay.classList.add('hidden-gate');
 }
 
+function getResumePdfPath() {
+  return (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.personal && PORTFOLIO_DATA.personal.resumePdf)
+    || 'assets/docs/resume.pdf?v=20261209-v15';
+}
+
 function executeCvAction(el) {
   if (!el) return;
-  const action = el.getAttribute('data-cv-action');
   const source = el.getAttribute('data-cv-source') || 'Resume Button';
-
-  if (action === 'download') {
-    sendVisitorLogEvent('CV Download', `${source} (resume.pdf)`);
-    showToast('Downloading Gaurav\'s Resume PDF...', 'success');
-    // Programmatically trigger if resumed from pending gate
-    const href = el.getAttribute('href');
-    if (href) {
-      const a = document.createElement('a');
-      a.href = href;
-      a.download = el.getAttribute('download') || 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  } else if (action === 'view') {
-    sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
-    const href = el.getAttribute('href');
-    if (href) openPdfViewer(href, "GAURAV HAREYRAM SINGH YADAV — Curriculum Vitae", "Official IIT Madras Resume PDF", true);
-  } else if (action === 'print') {
-    sendVisitorLogEvent('CV Print', source);
-    setTimeout(() => window.print(), 120);
-  }
+  // CV is strictly View-Only inside the website (no downloading / no printing)
+  sendVisitorLogEvent('CV View (In-Site)', `${source} (Protected Viewer)`);
+  openPdfViewer(
+    getResumePdfPath(),
+    'GAURAV HAREYRAM SINGH YADAV — Curriculum Vitae',
+    'Protected In-Site View Only · Downloads Disabled',
+    true
+  );
 }
 
 function initVisitorGateAndTracking(isLocalHost) {
@@ -1451,35 +1442,20 @@ function initVisitorGateAndTracking(isLocalHost) {
     });
   }
 
-  // Attach CV Download / View / Print listeners to every CV button across the site
+  // Attach Protected View-Only CV listeners to every CV button across the site
   document.querySelectorAll('[data-cv-action]').forEach((el) => {
     el.addEventListener('click', (e) => {
-      const action = el.getAttribute('data-cv-action');
-      const source = el.getAttribute('data-cv-source') || 'Resume Button';
+      e.preventDefault();
       const profile = getSavedVisitorProfile();
 
       if (!profile) {
         // Intercept if visitor somehow bypassed gate
-        e.preventDefault();
         pendingCvTrigger = el;
-        showVisitorGate('Please enter your name and email or mobile number to download or view Gaurav\'s CV.');
+        showVisitorGate('Please enter your name and email or mobile number to view Gaurav\'s CV inside the site.');
         return;
       }
 
-      if (action === 'download') {
-        sendVisitorLogEvent('CV Download', `${source} (resume.pdf)`);
-        showToast('Downloading Gaurav\'s Resume PDF...', 'success');
-        // Allow native anchor download to proceed immediately
-      } else if (action === 'view') {
-        e.preventDefault();
-        sendVisitorLogEvent('CV View', `${source} (resume.pdf)`);
-        const href = el.getAttribute('href');
-        if (href) openPdfViewer(href, "GAURAV HAREYRAM SINGH YADAV — Curriculum Vitae", "Official IIT Madras Resume PDF", true);
-      } else if (action === 'print') {
-        e.preventDefault();
-        sendVisitorLogEvent('CV Print', source);
-        setTimeout(() => window.print(), 120);
-      }
+      executeCvAction(el);
     });
   });
 }
@@ -1670,8 +1646,7 @@ let cmdActiveIndex = 0;
 
 function buildCommandItems() {
   const list = [
-    { group: 'Quick Actions', icon: 'eye', title: 'View Resume PDF (In-Page)', sub: 'Open official IIT Madras CV right inside this page', run: () => { const el = document.querySelector('[data-cv-action="view"]'); if (el) el.click(); } },
-    { group: 'Quick Actions', icon: 'download', title: 'Download Resume PDF', sub: 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf', run: () => { const el = document.getElementById('download-resume-btn'); if (el) el.click(); } },
+    { group: 'Quick Actions', icon: 'eye', title: 'View Resume (In-Site Protected)', sub: 'View official IIT Madras CV inside protected viewer (no download)', run: () => { const el = document.getElementById('download-resume-btn'); if (el) el.click(); } },
     { group: 'Quick Actions', icon: 'mail', title: 'Copy Consultation Email', sub: 'gauravhareyramsinghyadav@gmail.com', run: () => copyEmailAddress('regular') },
     { group: 'Quick Actions', icon: 'graduation-cap', title: 'Copy IIT Madras Email', sub: 'cs22b027@smail.iitm.ac.in', run: () => copyEmailAddress('college') },
     { group: 'Quick Actions', icon: 'bar-chart-2', title: 'Open Kaggle Profile', sub: 'kaggle.com/gauravsinghyad', run: () => window.open('https://www.kaggle.com/gauravsinghyad', '_blank', 'noopener,noreferrer') },
@@ -1824,64 +1799,214 @@ function initCommandPalette() {
 }
 
 /* =========================================================================
-   15. In-Page Frosted-Glass PDF Reader Modal (CV & Research Manuscripts)
+   15. In-Page Frosted-Glass PDF Reader Modal
+       - Resume / CV: STRICTLY VIEW-ONLY Protected Canvas Renderer (PDF.js)
+         No Download, No Print, No New Tab, No Right-Click, Visitor Watermark
+       - Public Research Manuscripts: Standard In-Page Reader + Download
    ========================================================================= */
 let activePdfIsResume = false;
+let activeProtectedPdfUrl = '';
+let protectedCvZoom = 1.0;
+
+async function renderProtectedCvPages(pdfUrl, zoomFactor = 1.0) {
+  const pagesEl = document.getElementById('pdf-canvas-pages');
+  const statusEl = document.getElementById('pdf-canvas-status');
+  const zoomLabel = document.getElementById('pdf-zoom-label');
+  if (!pagesEl || !statusEl) return;
+
+  if (zoomLabel) zoomLabel.textContent = `${Math.round(zoomFactor * 100)}%`;
+  statusEl.classList.remove('hidden');
+  statusEl.textContent = 'Rendering protected view-only CV...';
+  pagesEl.innerHTML = '';
+
+  if (typeof window.pdfjsLib === 'undefined') {
+    statusEl.textContent = 'Unable to load the protected CV renderer. Please check your internet connection and refresh.';
+    return;
+  }
+
+  try {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const loadingTask = window.pdfjsLib.getDocument({
+      url: pdfUrl,
+      disableAutoFetch: false,
+      disableStream: false
+    });
+    const pdf = await loadingTask.promise;
+    const visitor = getSavedVisitorProfile();
+    const watermarkText = visitor
+      ? `VIEW ONLY · ${visitor.name} (${visitor.contact}) · gauravhareyram.github.io`
+      : 'VIEW ONLY · PROTECTED CV · gauravhareyram.github.io';
+
+    const containerWidth = Math.min(860, Math.max(300, (pagesEl.parentElement.clientWidth || 760) - 32));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const fitScale = (containerWidth / baseViewport.width) * zoomFactor;
+      const viewport = page.getViewport({ scale: fitScale });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'protected-cv-page-wrap bg-white';
+      wrap.style.width = `${Math.floor(viewport.width)}px`;
+      wrap.style.height = `${Math.floor(viewport.height)}px`;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      // Stamp subtle diagonal view-only watermark directly onto canvas pixels
+      ctx.save();
+      ctx.globalAlpha = 0.085;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `600 ${Math.max(12, Math.round(viewport.width * 0.022))}px Inter, sans-serif`;
+      ctx.translate(viewport.width / 2, viewport.height / 2);
+      ctx.rotate(-Math.PI / 6);
+      ctx.textAlign = 'center';
+      for (let y = -viewport.height; y <= viewport.height; y += Math.max(130, viewport.height * 0.22)) {
+        ctx.fillText(watermarkText, 0, y);
+      }
+      ctx.restore();
+
+      // Transparent protective overlay blocks right-click save & drag
+      const shield = document.createElement('div');
+      shield.className = 'protected-cv-shield';
+      shield.addEventListener('contextmenu', (e) => e.preventDefault());
+      shield.addEventListener('dragstart', (e) => e.preventDefault());
+
+      wrap.appendChild(canvas);
+      wrap.appendChild(shield);
+      pagesEl.appendChild(wrap);
+    }
+
+    statusEl.classList.add('hidden');
+  } catch (err) {
+    console.error('Protected CV render error:', err);
+    statusEl.textContent = 'Could not render protected CV preview right now. Please refresh and try again.';
+  }
+}
+
+window.adjustProtectedCvZoom = function(delta) {
+  if (!activePdfIsResume || !activeProtectedPdfUrl) return;
+  protectedCvZoom = Math.min(1.8, Math.max(0.6, +(protectedCvZoom + delta).toFixed(2)));
+  renderProtectedCvPages(activeProtectedPdfUrl, protectedCvZoom);
+};
 
 window.openPdfViewer = function(pdfUrl, title, subtitle = 'PDF Manuscript', isResume = false) {
   if (document.body.classList.contains('visitor-locked')) return;
   const modal = document.getElementById('pdf-viewer-modal');
   const iframe = document.getElementById('pdf-modal-iframe');
+  const canvasWrap = document.getElementById('pdf-canvas-container');
   const titleEl = document.getElementById('pdf-modal-title');
   const subEl = document.getElementById('pdf-modal-subtitle');
   const newTabEl = document.getElementById('pdf-modal-newtab');
   const dlEl = document.getElementById('pdf-modal-download');
-  if (!modal || !iframe) return;
+  const badgeEl = document.getElementById('pdf-protected-badge');
+  const zoomEl = document.getElementById('pdf-zoom-controls');
+  if (!modal) return;
 
   activePdfIsResume = !!isResume;
   if (titleEl) titleEl.textContent = title || 'Document Preview';
   if (subEl) subEl.textContent = subtitle || 'PDF Document';
-  if (newTabEl) newTabEl.href = pdfUrl;
-  if (dlEl) {
-    dlEl.href = pdfUrl;
-    dlEl.setAttribute('download', isResume ? 'Gaurav_Hareyram_Singh_Yadav_Resume.pdf' : '');
-  }
 
-  iframe.src = `${pdfUrl}${pdfUrl.includes('#') ? '' : '#view=FitH'}`;
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  if (window.lucide) window.lucide.createIcons();
+  if (activePdfIsResume) {
+    // STRICT VIEW-ONLY MODE FOR CV: Hide Download, Hide New Tab, Hide Browser PDF Toolbar!
+    activeProtectedPdfUrl = pdfUrl;
+    protectedCvZoom = 1.0;
+    document.body.classList.add('cv-protected-open');
+    if (iframe) {
+      iframe.src = 'about:blank';
+      iframe.classList.add('hidden');
+    }
+    if (canvasWrap) canvasWrap.classList.remove('hidden');
+    if (newTabEl) newTabEl.classList.add('hidden');
+    if (dlEl) dlEl.classList.add('hidden');
+    if (badgeEl) {
+      badgeEl.classList.remove('hidden');
+      badgeEl.classList.add('sm:inline-flex');
+    }
+    if (zoomEl) {
+      zoomEl.classList.remove('hidden');
+      zoomEl.classList.add('inline-flex');
+    }
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (window.lucide) window.lucide.createIcons();
+    renderProtectedCvPages(pdfUrl, protectedCvZoom);
+  } else {
+    // Public Research Paper Manuscripts (Standard Reader)
+    document.body.classList.remove('cv-protected-open');
+    if (canvasWrap) canvasWrap.classList.add('hidden');
+    if (iframe) {
+      iframe.classList.remove('hidden');
+      iframe.src = `${pdfUrl}${pdfUrl.includes('#') ? '' : '#view=FitH'}`;
+    }
+    if (newTabEl) {
+      newTabEl.classList.remove('hidden');
+      newTabEl.href = pdfUrl;
+    }
+    if (dlEl) {
+      dlEl.classList.remove('hidden');
+      dlEl.href = pdfUrl;
+      dlEl.setAttribute('download', '');
+    }
+    if (badgeEl) badgeEl.classList.add('hidden');
+    if (zoomEl) {
+      zoomEl.classList.add('hidden');
+      zoomEl.classList.remove('inline-flex');
+    }
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (window.lucide) window.lucide.createIcons();
+  }
 };
 
 window.closePdfViewer = function() {
   const modal = document.getElementById('pdf-viewer-modal');
   const iframe = document.getElementById('pdf-modal-iframe');
+  const pagesEl = document.getElementById('pdf-canvas-pages');
   if (modal) modal.classList.remove('active');
   if (iframe) iframe.src = 'about:blank';
+  if (pagesEl) pagesEl.innerHTML = '';
+  activePdfIsResume = false;
+  document.body.classList.remove('cv-protected-open');
   document.body.style.overflow = '';
 };
 
 function initPdfViewer() {
   const modal = document.getElementById('pdf-viewer-modal');
-  const dlEl = document.getElementById('pdf-modal-download');
   if (!modal) return;
 
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closePdfViewer();
   });
 
-  if (dlEl) {
-    dlEl.addEventListener('click', () => {
-      if (activePdfIsResume) {
-        sendVisitorLogEvent('CV Download', 'In-Page PDF Modal Download (resume.pdf)');
-        showToast("Downloading Gaurav's Resume PDF...", 'success');
-      }
-    });
-  }
+  // Block right-click & Save/Print keyboard shortcuts while protected CV viewer is open
+  modal.addEventListener('contextmenu', (e) => {
+    if (activePdfIsResume) e.preventDefault();
+  });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') {
       closePdfViewer();
+      return;
+    }
+    if (activePdfIsResume && (e.ctrlKey || e.metaKey)) {
+      const k = e.key.toLowerCase();
+      if (k === 's' || k === 'p' || k === 'u') {
+        e.preventDefault();
+        showToast('CV is View-Only inside the site (downloading & printing disabled).', 'info');
+      }
     }
   });
 }

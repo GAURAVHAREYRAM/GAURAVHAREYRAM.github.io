@@ -49,8 +49,11 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- PDF.js for Protected View-Only In-Site Canvas CV Rendering (No Download Toolbar) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <!-- Custom Modern Design System -->
-  <link rel="stylesheet" href="css/style.css?v=20261222-v19" />
+  <link rel="stylesheet" href="css/style.css?v=20261225-v21" />
 </head>
 
 <body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 min-h-screen flex flex-col">
@@ -113,10 +116,10 @@
             <kbd class="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/70 dark:bg-white/10 text-slate-500 dark:text-slate-300 border border-slate-200/80 dark:border-white/10">Ctrl K</kbd>
           </button>
 
-          <a href="assets/docs/resume.pdf?v=20261209-v15" download="Gaurav_Hareyram_Singh_Yadav_Resume.pdf" data-cv-action="download" data-cv-source="Navbar CV Button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition-opacity">
-            <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i>
-            <span>CV</span>
-          </a>
+          <button type="button" data-cv-action="view" data-cv-source="Navbar View CV Button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition-opacity cursor-pointer">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>View CV</span>
+          </button>
 
           <!-- Theme Toggle Desktop -->
           <button id="theme-toggle" class="hidden md:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors cursor-pointer" title="Toggle Theme">
@@ -146,10 +149,10 @@
         <a href="#gallery" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Campus Diaries</a>
         <a href="#contact" class="nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/5 dark:hover:bg-white/5">Contact</a>
         <div class="pt-2 mt-1 border-t border-zinc-200/70 dark:border-white/10">
-          <a href="assets/docs/resume.pdf?v=20261209-v15" download="Gaurav_Hareyram_Singh_Yadav_Resume.pdf" data-cv-action="download" data-cv-source="Mobile Menu CV Button" class="btn-glow w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download Resume (PDF)</span>
-          </a>
+          <button type="button" data-cv-action="view" data-cv-source="Mobile Menu View CV Button" class="btn-glow w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold cursor-pointer">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>View Resume (In-Site Only)</span>
+          </button>
         </div>
       </div>
     </div>
@@ -206,11 +209,11 @@
 
           <!-- Tactile Action Row -->
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-7 sm:mb-8">
-            <a id="download-resume-btn" href="assets/docs/resume.pdf?v=20261209-v15" download="Gaurav_Hareyram_Singh_Yadav_Resume.pdf" data-cv-action="download" data-cv-source="Hero Download CV Button"
-               class="btn-glow inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold active:scale-[0.97]">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download CV</span>
-            </a>
+            <button id="download-resume-btn" type="button" data-cv-action="view" data-cv-source="Hero View CV Button"
+               class="btn-glow inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold active:scale-[0.97] cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              <span>View CV</span>
+            </button>
 
             <a href="#achievements"
                class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white/85 dark:bg-white/[0.07] hover:bg-white dark:hover:bg-white/[0.12] text-slate-800 dark:text-white border border-slate-200/90 dark:border-white/10 backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-[0.97]">
@@ -755,23 +758,17 @@
           </p>
         </div>
 
-        <!-- Print, View & Download Actions -->
+        <!-- View-Only In-Site Protected CV Action (No Download / No Print) -->
         <div class="flex flex-wrap items-center gap-2.5">
-          <a href="assets/docs/resume.pdf?v=20261209-v15" target="_blank" rel="noopener noreferrer" data-cv-action="view" data-cv-source="CV Section View PDF"
-             class="glass-tile inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all">
+          <span class="glass-tile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>View-Only Protected</span>
+          </span>
+          <button type="button" data-cv-action="view" data-cv-source="CV Section View CV Button"
+             class="btn-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer">
             <i data-lucide="eye" class="w-4 h-4"></i>
-            <span>View PDF</span>
-          </a>
-          <button type="button" data-cv-action="print" data-cv-source="CV Section Print CV"
-                  class="glass-tile inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all cursor-pointer">
-            <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>Print CV</span>
+            <span>View Resume (In-Site)</span>
           </button>
-          <a href="assets/docs/resume.pdf?v=20261209-v15" download="Gaurav_Hareyram_Singh_Yadav_Resume.pdf" data-cv-action="download" data-cv-source="CV Section Download PDF"
-             class="btn-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download PDF</span>
-          </a>
         </div>
       </div>
 
@@ -1241,7 +1238,7 @@
       <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200/80 dark:border-white/10">
         <i data-lucide="search" class="w-4 h-4 text-blue-500 dark:text-blue-400 shrink-0"></i>
         <input type="text" id="cmd-search-input" autocomplete="off"
-               placeholder="Jump to section, search papers, courses, copy email, download CV..."
+               placeholder="Jump to section, search papers, courses, copy email, view CV..."
                class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none" />
         <button type="button" onclick="closeCommandPalette()"
                 class="font-mono text-[10px] px-2 py-1 rounded-lg bg-slate-900/5 dark:bg-white/10 text-slate-500 dark:text-slate-300 hover:bg-slate-900/10 cursor-pointer">
@@ -1274,6 +1271,20 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Shown ONLY for Protected View-Only CV -->
+          <span id="pdf-protected-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span>View-Only</span>
+          </span>
+          <div id="pdf-zoom-controls" class="hidden items-center gap-1 bg-white/10 border border-white/15 rounded-full px-1.5 py-1">
+            <button type="button" onclick="adjustProtectedCvZoom(-0.2)" aria-label="Zoom out"
+                    class="w-6 h-6 rounded-full hover:bg-white/15 text-white flex items-center justify-center cursor-pointer text-xs font-bold">−</button>
+            <span id="pdf-zoom-label" class="font-mono text-[11px] text-slate-200 px-1.5">100%</span>
+            <button type="button" onclick="adjustProtectedCvZoom(0.2)" aria-label="Zoom in"
+                    class="w-6 h-6 rounded-full hover:bg-white/15 text-white flex items-center justify-center cursor-pointer text-xs font-bold">+</button>
+          </div>
+
+          <!-- Shown ONLY for Public Research Paper Manuscripts (Hidden for CV!) -->
           <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -1291,7 +1302,16 @@
         </div>
       </div>
       <div class="flex-1 bg-slate-900 relative overflow-hidden">
+        <!-- Standard PDF iframe (used ONLY for public research papers) -->
         <iframe id="pdf-modal-iframe" src="about:blank" title="In-page PDF Document Reader" class="w-full h-full border-0 bg-slate-900"></iframe>
+
+        <!-- Protected View-Only Canvas Reader (used for CV — ZERO download/print toolbar!) -->
+        <div id="pdf-canvas-container" class="hidden w-full h-full overflow-y-auto overflow-x-auto bg-slate-950/95 p-3 sm:p-6 select-none" oncontextmenu="return false;" ondragstart="return false;">
+          <div id="pdf-canvas-status" class="py-16 text-center text-xs font-mono text-slate-400">
+            Rendering protected view-only CV...
+          </div>
+          <div id="pdf-canvas-pages" class="flex flex-col items-center gap-5 max-w-4xl mx-auto"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1300,7 +1320,7 @@
   <div id="toast-container"></div>
 
   <!-- Application Scripts -->
-  <script src="js/portfolio-data.js?v=20261222-v20"></script>
-  <script src="js/app.js?v=20261222-v20"></script>
+  <script src="js/portfolio-data.js?v=20261225-v21"></script>
+  <script src="js/app.js?v=20261225-v21"></script>
 </body>
 </html>
