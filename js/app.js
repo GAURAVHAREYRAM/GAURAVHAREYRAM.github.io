@@ -114,46 +114,46 @@ function getColorTheme(colorName, fallbackIdx = 0) {
 }
 
 // Contextual Blurred Backdrop Image & Giant Emblem Mapper (for Every Block)
-function getContextualBackdrop(text = '', fallback = 'assets/img/blocks/bg-research-pillars.jpg') {
+function getContextualBackdrop(text = '', fallback = 'assets/img/blocks/bg-research-pillars.webp') {
   const s = String(text || '').toLowerCase();
   if (s.includes('brain') || s.includes('tumor') || s.includes('mri') || s.includes('cnn')) {
-    return { src: 'assets/img/blocks/bg-brain-mri.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-brain-mri.webp', photo: false };
   }
   if (s.includes('6g') || s.includes('6-g') || s.includes('wireless') || s.includes('networking')) {
-    return { src: 'assets/img/blocks/bg-6g-network.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-6g-network.webp', photo: false };
   }
   if (s.includes('hospital') || s.includes('patient') || s.includes('hashmap') || s.includes('trie') || s.includes('dbms')) {
-    return { src: 'assets/img/blocks/bg-dbms-trie.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-dbms-trie.webp', photo: false };
   }
   if (s.includes('edtech') || s.includes('adaptive') || s.includes('quiz')) {
-    return { src: 'assets/img/blocks/bg-edtech.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-edtech.webp', photo: false };
   }
   if (s.includes('distributed') || s.includes('iisc') || s.includes('cluster') || s.includes('complexity')) {
-    return { src: 'assets/img/blocks/bg-distributed.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-distributed.webp', photo: false };
   }
   if (s.includes('machine learning') || s.includes('ai & ml') || s.includes('neural') || s.includes('artificial intelligence') || s.includes('deep learning') || s.includes('pace') || s.includes('compilers education')) {
-    return { src: 'assets/img/blocks/bg-ai-neural.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-ai-neural.webp', photo: false };
   }
   if (s.includes('math') || s.includes('calculus') || s.includes('linear algebra') || s.includes('ramanujan') || s.includes('prmo') || s.includes('star ta') || s.includes('teaching')) {
-    return { src: 'assets/img/blocks/bg-math-matrix.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-math-matrix.webp', photo: false };
   }
   if (s.includes('core computer') || s.includes('operating') || s.includes('architecture') || s.includes('systems')) {
-    return { src: 'assets/img/blocks/bg-systems-arch.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-systems-arch.webp', photo: false };
   }
   if (s.includes('web') || s.includes('framework') || s.includes('react') || s.includes('django')) {
-    return { src: 'assets/img/blocks/bg-web-stack.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-web-stack.webp', photo: false };
   }
   if (s.includes('developer tools') || s.includes('docker') || s.includes('cloud') || s.includes('linux')) {
-    return { src: 'assets/img/blocks/bg-devops-cloud.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-devops-cloud.webp', photo: false };
   }
   if (s.includes('physics') || s.includes('nsep') || s.includes('kvpy') || s.includes('science') || s.includes('jso') || s.includes('intermediate')) {
-    return { src: 'assets/img/blocks/bg-physics-science.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-physics-science.webp', photo: false };
   }
   if (s.includes('programming') || s.includes('cse') || s.includes('computer science') || s.includes('matriculation')) {
-    return { src: 'assets/img/blocks/bg-code-cse.jpg', photo: false };
+    return { src: 'assets/img/blocks/bg-code-cse.webp', photo: false };
   }
   if (s.includes('iit madras') || s.includes('iitm') || s.includes('department rank')) {
-    return { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.jpg', photo: true };
+    return { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.webp', photo: true };
   }
   return { src: fallback, photo: false };
 }
@@ -946,7 +946,7 @@ function renderResume() {
     eduContainer.innerHTML = r.education.map((item, idx) => {
       const theme = getColorTheme(eduPalette[idx % eduPalette.length], idx);
       const eduBg = idx === 0
-        ? { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.jpg', photo: true }
+        ? { src: 'assets/img/campus-diaries/campus-09-innovation-hub-night.webp', photo: true }
         : getContextualBackdrop(`${item.degree} ${item.description}`);
       return `
         <div class="relative pl-5 sm:pl-8">

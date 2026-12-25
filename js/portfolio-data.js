@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_DATA = {
-  "dataVersion": "2026-12-26-v27",
+  "dataVersion": "2026-12-26-v28",
   "visitorTracking": {
     "enabled": true,
     "endpointUrl": "https://script.google.com/macros/s/AKfycbxNjplwGsQBOfh3DwSvouDKgyfINBL1Da2vj7gJrv2NMVmS-7OOHvSXFU4B0RFC00pMww/exec",
@@ -22,7 +22,7 @@ const PORTFOLIO_DATA = {
     "location": "Chennai, Tamil Nadu, India",
     "email": "gauravhareyramsinghyadav@gmail.com",
     "collegeEmail": "cs22b027@smail.iitm.ac.in",
-    "avatar": "assets/img/profile-iitm.jpg",
+    "avatar": "assets/img/profile-iitm.webp",
     "resumePdf": "assets/docs/resume.pdf?v=20261209-v15",
     "bioSummary": "Final-year Computer Science undergraduate at IIT Madras (CGPA: 9.66 / 10.0, Dept Rank 3) pursuing a Minor in AI & ML. Passionate about Deep Learning, Computer Vision, Embedded Intelligent Systems, Distributed Architectures, and Optimization.",
     "aboutLong": [
@@ -446,7 +446,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Rain-Washed Pink Blossom Avenue",
         "caption": "Pink flowering canopy scattering petals across a gleaming rain-slicked IIT Madras campus road after a monsoon shower.",
-        "src": "assets/img/campus-diaries/campus-16-monsoon-blossoms.jpg",
+        "src": "assets/img/campus-diaries/campus-16-monsoon-blossoms.webp",
         "date": "2025"
       },
       {
@@ -454,7 +454,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Spotted Deer & Fawn at Night",
         "caption": "A gentle night scene at IIT Madras — a spotted deer and fawn grazing peacefully under the warm campus lights.",
-        "src": "assets/img/campus-diaries/campus-17-night-deer-fawn.jpg",
+        "src": "assets/img/campus-diaries/campus-17-night-deer-fawn.webp",
         "date": "2025"
       },
       {
@@ -462,7 +462,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Antlered Stag on the Campus Lawn",
         "caption": "A majestic antlered spotted stag grazing on the lush IIT Madras lawn with palms and student cycles lined behind.",
-        "src": "assets/img/campus-diaries/campus-18-antlered-stag-lawn.jpg",
+        "src": "assets/img/campus-diaries/campus-18-antlered-stag-lawn.webp",
         "date": "2025"
       },
       {
@@ -470,7 +470,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Sudha & Shankar Innovation Hub at Night",
         "caption": "Nighttime glow of the geodesic dome and student bicycle bays outside the IIT Madras Innovation Hub.",
-        "src": "assets/img/campus-diaries/campus-09-innovation-hub-night.jpg",
+        "src": "assets/img/campus-diaries/campus-09-innovation-hub-night.webp",
         "date": "2025"
       },
       {
@@ -478,7 +478,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "KCB Cascading Stream at Night",
         "caption": "Illuminated water garden and frangipani blossoms leading toward the iconic KCB building at IIT Madras.",
-        "src": "assets/img/campus-diaries/campus-08-kcb-night-stream.jpg",
+        "src": "assets/img/campus-diaries/campus-08-kcb-night-stream.webp",
         "date": "2025"
       },
       {
@@ -486,7 +486,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Stag Among the Cycles",
         "caption": "An iconic IIT Madras moment — a spotted buck strolling calmly right between parked student bicycles.",
-        "src": "assets/img/campus-diaries/campus-14-deer-bicycles.jpg",
+        "src": "assets/img/campus-diaries/campus-14-deer-bicycles.webp",
         "date": "2025"
       },
       {
@@ -494,7 +494,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Spotted Buck by the Forest Edge",
         "caption": "A majestic spotted stag grazing peacefully along the wooded roadside inside the IIT Madras campus.",
-        "src": "assets/img/campus-diaries/campus-12-spotted-buck.jpg",
+        "src": "assets/img/campus-diaries/campus-12-spotted-buck.webp",
         "date": "2025"
       },
       {
@@ -502,7 +502,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Lotus Pond Outside Innovation Hub",
         "caption": "Rain-kissed lotus pads and purple lilies blooming right in front of the Sudha & Shankar Innovation Hub.",
-        "src": "assets/img/campus-diaries/campus-01-lotus-pond.jpg",
+        "src": "assets/img/campus-diaries/campus-01-lotus-pond.webp",
         "date": "2025"
       },
       {
@@ -510,7 +510,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Monsoon Reflections on Campus",
         "caption": "Rain-washed cycling avenue mirrored beneath overarching banyan branches after a Chennai downpour.",
-        "src": "assets/img/campus-diaries/campus-03-monsoon-lane.jpg",
+        "src": "assets/img/campus-diaries/campus-03-monsoon-lane.webp",
         "date": "2025"
       },
       {
@@ -518,7 +518,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Golden Hour Botanical Gardens",
         "caption": "Warm afternoon sunbeams across manicured rose beds and reflecting pools during my summer internship.",
-        "src": "assets/img/campus-diaries/campus-15-garden-golden-hour.jpg",
+        "src": "assets/img/campus-diaries/campus-15-garden-golden-hour.webp",
         "date": "2025"
       },
       {
@@ -526,7 +526,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Hostel Lane & Bicycles",
         "caption": "Quiet palm-lined hostel street with rows of student bicycles and blooming pink flowers.",
-        "src": "assets/img/campus-diaries/campus-02-hostel-bicycles.jpg",
+        "src": "assets/img/campus-diaries/campus-02-hostel-bicycles.webp",
         "date": "2025"
       },
       {
@@ -534,7 +534,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Academic Block at Blue Hour",
         "caption": "Crisp twilight over the modern academic wing as campus pathway lights flicker on for evening study.",
-        "src": "assets/img/campus-diaries/campus-05-academic-dusk.jpg",
+        "src": "assets/img/campus-diaries/campus-05-academic-dusk.webp",
         "date": "2025"
       },
       {
@@ -542,7 +542,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Morning Sunburst Over the Hostels",
         "caption": "Early morning sun streaming through tall emerald canopy trees beside the hostel corridor.",
-        "src": "assets/img/campus-diaries/campus-11-morning-sunburst.jpg",
+        "src": "assets/img/campus-diaries/campus-11-morning-sunburst.webp",
         "date": "2025"
       },
       {
@@ -550,7 +550,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Evening Garden Lights",
         "caption": "Late evening walk past vibrant flowering shrubs and warm lights across the IIT Madras lawns.",
-        "src": "assets/img/campus-diaries/campus-06-night-garden.jpg",
+        "src": "assets/img/campus-diaries/campus-06-night-garden.webp",
         "date": "2025"
       },
       {
@@ -558,7 +558,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Midnight Bougainvillea",
         "caption": "Crimson bougainvillea illuminated against the quiet night sky on campus.",
-        "src": "assets/img/campus-diaries/campus-07-midnight-bougainvillea.jpg",
+        "src": "assets/img/campus-diaries/campus-07-midnight-bougainvillea.webp",
         "date": "2025"
       },
       {
@@ -566,7 +566,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Main Gate Deer Crossing",
         "caption": "A spotted deer pausing along the palm-lined boulevard near the IIT Madras entrance.",
-        "src": "assets/img/campus-diaries/campus-13-main-gate-deer.jpg",
+        "src": "assets/img/campus-diaries/campus-13-main-gate-deer.webp",
         "date": "2025"
       },
       {
@@ -574,7 +574,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Campus Cat in the Canopy",
         "caption": "A serene white cat resting high among the tangled forest branches of IIT Madras.",
-        "src": "assets/img/campus-diaries/campus-04-campus-cat.jpg",
+        "src": "assets/img/campus-diaries/campus-04-campus-cat.webp",
         "date": "2025"
       },
       {
@@ -582,7 +582,7 @@ const PORTFOLIO_DATA = {
         "category": "Campus Diaries",
         "title": "Afternoon Shade Companions",
         "caption": "Two campus macaques resting peacefully together beneath the dappled shade of a banyan tree.",
-        "src": "assets/img/campus-diaries/campus-10-campus-macaques.jpg",
+        "src": "assets/img/campus-diaries/campus-10-campus-macaques.webp",
         "date": "2025"
       },
       {
@@ -590,7 +590,7 @@ const PORTFOLIO_DATA = {
         "category": "DOT",
         "title": "Dot..😍",
         "caption": "My favorite campus buddy at IIT Madras.",
-        "src": "assets/img/whatsapp-dot.jpeg",
+        "src": "assets/img/whatsapp-dot.webp",
         "date": "2023"
       },
       {
@@ -598,7 +598,7 @@ const PORTFOLIO_DATA = {
         "category": "DOT",
         "title": "Meet DOT..😍.. my best Buddy.",
         "caption": "I clicked this image when I first met DOT.. and he ran away...🦌🦌",
-        "src": "assets/img/deer.jpeg",
+        "src": "assets/img/deer.webp",
         "date": "2023"
       },
       {
@@ -606,7 +606,7 @@ const PORTFOLIO_DATA = {
         "category": "Hostel",
         "title": "😁 First Day at College Hostel...",
         "caption": "Beginning the journey at IIT Madras.",
-        "src": "assets/img/whatsapp-hostel.jpeg",
+        "src": "assets/img/whatsapp-hostel.webp",
         "date": "2022"
       }
     ]
